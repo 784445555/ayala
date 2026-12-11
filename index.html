@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>AYALA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  calm, tender product UI for a tired relative: few hues, air, big targets
+   IDEA   a quiet home console: one glance at the person, one swipe to react
+   PICTURE warm splash illustrations; the live motor-skills clip at the pill table; the watch face; the district map
+   COLOUR milk #F8F9FA, white cards, sage green confirms, soft coral alarms, warm amber AI hints; splash peach to lavender
+   TYPE   Golos Text 600 for titles, 400/500 for text
+   LAYOUT phone column 390–430px; on desktop the same column framed as a device */
+:root{color-scheme:light;--bg:#F8F9FA;--card:#fff;--ink:#1D2621;--mut:#65706A;--line:#E6EAE7;--g:#2E7D32;--g2:#4CAF50;--gs:#E9F4EA;--r:#D32F2F;--rs:#FCEDEC;--a:#F59E0B;--ad:#B26A00;--as:#FEF5E4;--b:#2F6FB0;--bs:#E8F0F9;--v:#6B5B9A;--vs:#EFEBF8;--sh:0 1px 2px rgba(25,45,35,.05),0 6px 18px rgba(25,45,35,.06)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:#E7ECE8;color:var(--ink);font:16px/1.45 'Golos Text',system-ui,-apple-system,'Segoe UI',sans-serif;display:flex;justify-content:center;overflow:hidden;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+input,textarea,select{font:inherit;font-size:16px;color:inherit}
+.app{position:relative;width:100%;max-width:430px;height:100%;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:520px){body{align-items:center}.app{height:min(calc(100% - 40px),900px);border-radius:34px;box-shadow:0 24px 70px rgba(30,55,40,.18);border:1px solid #DCE3DE}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) 8px max(16px,env(safe-area-inset-left,0px))}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--gs);color:var(--g);display:grid;place-items:center;flex:none}
+.brand b{display:block;font-size:13px;font-weight:500;color:var(--mut)}
+.brand h1{margin:0;font-size:22px;line-height:1.1;font-weight:600;letter-spacing:-.01em}
+.net{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--g);background:var(--gs);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.net i{width:8px;height:8px;border-radius:50%;background:var(--g2)}
+.view{flex:1;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding:6px max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+.tab{border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:6px 0;font-size:13px;font-weight:500;color:var(--mut);min-height:54px;position:relative;border-radius:14px}
+.tab svg{width:24px;height:24px}
+.tab.on{color:var(--g)}
+.tab.on .ti{background:var(--gs)}
+.ti{padding:3px 14px;border-radius:999px;display:grid;place-items:center}
+.badge{position:absolute;top:2px;left:calc(50% + 8px);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--r);color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center;border:2px solid #fff}
+.card{background:var(--card);border-radius:22px;box-shadow:var(--sh);padding:16px;margin-bottom:14px}
+.row{display:flex;align-items:center;gap:12px}
+.between{justify-content:space-between}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+h2{font-size:19px;line-height:1.2;font-weight:600;margin:0 0 4px;letter-spacing:-.01em}
+h3{font-size:16px;font-weight:600;margin:0}
+.sec{font-size:15px;font-weight:600;margin:20px 2px 10px;color:var(--mut);display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.sec small{font-weight:400;font-size:13px}
+.btn{border:0;border-radius:16px;min-height:52px;padding:12px 16px;display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:600;font-size:16px;background:#EEF1EF;width:100%;transition:transform .12s,background .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.55}
+.btn:focus-visible,.chip:focus-visible,.tab:focus-visible,.vbtn:focus-visible{outline:3px solid #9CCFA0;outline-offset:2px}
+.btn svg{width:20px;height:20px;flex:none}
+.b-g{background:var(--g);color:#fff}
+.b-r{background:var(--r);color:#fff}
+.b-gs{background:var(--gs);color:var(--g)}
+.b-as{background:var(--as);color:var(--ad)}
+.b-line{background:#fff;border:1.5px solid var(--line)}
+.b-sm{min-height:44px;font-size:15px;border-radius:14px;padding:8px 14px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:8px 14px;font-size:15px;font-weight:500;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex:none}
+.chip svg{width:18px;height:18px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);background:#EEF1EF;border-radius:14px;padding:4px;gap:4px}
+.seg button{border:0;background:none;border-radius:11px;min-height:40px;font-size:14px;font-weight:500;color:var(--mut);padding:6px 8px;line-height:1.2}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:500;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.pill svg{width:14px;height:14px}
+.p-g{background:var(--gs);color:var(--g)}.p-r{background:var(--rs);color:var(--r)}.p-a{background:var(--as);color:var(--ad)}.p-n{background:#EEF1EF;color:var(--mut)}.p-b{background:var(--bs);color:var(--b)}.p-v{background:var(--vs);color:var(--v)}
+.prof{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center}
+.ava{width:64px;height:64px;border-radius:20px;overflow:hidden;background:#E3EEE4;flex:none}
+.ava svg{display:block;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+.stat{background:var(--bg);border-radius:16px;padding:10px}
+.stat b{display:block;font-size:18px;font-weight:600;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mut)}
+.meter{height:8px;border-radius:9px;background:#E8ECE9;overflow:hidden}
+.meter b{display:block;height:100%;border-radius:9px;background:var(--g2);transition:width .6s}
+.ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.ic svg{width:22px;height:22px}
+.ic.s{width:36px;height:36px;border-radius:12px}
+.ic.s svg{width:19px;height:19px}
+/* camera */
+.cam{position:relative;border-radius:18px;overflow:hidden;background:#2b302b;aspect-ratio:16/10}
+.cam svg.sc{position:absolute;inset:0;width:100%;height:100%}
+.cam::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),radial-gradient(ellipse at center,transparent 55%,rgba(0,0,0,.35));pointer-events:none}
+.ov{position:absolute;left:10px;right:10px;top:10px;display:flex;justify-content:space-between;gap:8px;z-index:2;font-size:13px;color:#fff}
+.ov span{background:rgba(0,0,0,.45);padding:3px 8px;border-radius:8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.rec{display:inline-flex;align-items:center;gap:6px;font-weight:600}
+.rec i{width:8px;height:8px;border-radius:50%;background:#ff4d4d;animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.2}}
+.prog{position:absolute;left:10px;right:10px;bottom:10px;z-index:3;display:flex;align-items:center;gap:8px;color:#fff;font-size:13px;font-variant-numeric:tabular-nums}
+.prog .bar{flex:1;height:4px;background:rgba(255,255,255,.3);border-radius:4px;overflow:hidden}
+.prog .bar b{display:block;height:100%;background:#fff;width:0}
+.pp{width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1D2621;display:grid;place-items:center;flex:none}
+.pp svg{width:18px;height:18px}
+.bigplay{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;border:0;background:rgba(255,255,255,.9);z-index:3;display:grid;place-items:center;color:#1D2621}
+.bigplay svg{width:28px;height:28px}
+.tag{position:absolute;left:10px;bottom:10px;z-index:2;font-size:13px;color:#fff;background:rgba(0,0,0,.45);padding:3px 8px;border-radius:8px}
+.cam.paused *{animation-play-state:paused!important}
+.hand{animation:reach 5s ease-in-out infinite}
+@keyframes reach{0%,100%{transform:translate(0,0)}40%,55%{transform:translate(-46px,-6px)}}
+.sway{animation:sway 6s ease-in-out infinite}
+@keyframes sway{50%{transform:translate(4px,1px)}}
+.mhand{animation:mh 7.5s ease-in-out infinite}
+@keyframes mh{0%,100%{transform:translate(90px,-80px)}30%,44%{transform:translate(0,0)}75%{transform:translate(104px,-46px)}}
+.mpill{animation:mp 7.5s ease-in-out infinite}
+@keyframes mp{0%,44%{transform:translate(0,0);opacity:1}75%{transform:translate(104px,-46px);opacity:1}80%,94%{opacity:0;transform:translate(104px,-46px)}95%{opacity:0;transform:translate(0,0)}100%{opacity:1;transform:translate(0,0)}}
+.trem{animation:trem .22s linear infinite}
+@keyframes trem{50%{transform:translate(1.2px,-.8px)}}
+.motor{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px}
+.motor div{background:var(--bg);border-radius:12px;padding:8px;font-size:13px;color:var(--mut)}
+.motor b{display:block;color:var(--ink);font-size:15px;font-weight:600}
+/* response card */
+.resp{border:2px solid #F3C9C6;overflow:hidden;transition:max-height .45s ease,opacity .35s,margin .45s,padding .45s;max-height:2400px}
+.resp.closing{max-height:0;opacity:0;padding-top:0;padding-bottom:0;margin-bottom:0}
+.alhead{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px}
+.voice{margin-top:12px;background:var(--as);color:#7A4A00;border:0;border-radius:18px;min-height:58px;width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font-size:17px;font-weight:600}
+.voice svg{width:24px;height:24px}
+.vpanel{background:#FFFBF2;border:1px solid #F6E2B8;border-radius:18px;padding:8px;margin-top:8px;display:grid;gap:6px}
+.vopt{border:0;background:#fff;border-radius:14px;text-align:left;padding:12px;min-height:48px;display:flex;align-items:center;gap:10px;font-size:15px;line-height:1.3}
+.vopt svg{width:20px;height:20px;color:var(--ad);flex:none}
+.wave{display:flex;align-items:center;gap:3px;height:28px}
+.wave i{width:4px;border-radius:3px;background:var(--a);height:30%;animation:wv 1s ease-in-out infinite}
+.wave.still i{animation:none}
+@keyframes wv{50%{height:100%}}
+.decide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:14px}
+.decide .btn{min-height:64px;font-size:17px;border-radius:18px;line-height:1.15;text-align:left}
+.decide .btn svg{width:26px;height:26px}
+.novid{display:flex;gap:12px;align-items:center;background:#F1F3F2;border:1.5px dashed #C9D1CC;border-radius:18px;padding:14px}
+.recbtn{width:84px;height:84px;border-radius:50%;border:0;background:var(--r);color:#fff;display:grid;place-items:center;margin:6px auto 0;box-shadow:0 8px 20px rgba(211,47,47,.25);position:relative}
+.recbtn svg{width:34px;height:34px}
+.recbtn.on::before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid var(--r);animation:ring 1.1s ease-out infinite}
+.qchips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.qchips .chip{white-space:normal;text-align:left;line-height:1.25}
+.saved{display:flex;gap:12px;align-items:center;background:var(--gs);border-radius:20px;padding:14px;margin-bottom:14px;animation:pop .4s ease}
+.saved.no{background:var(--rs)}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}}
+/* swipe cards */
+.swwrap{position:relative;margin-bottom:10px;border-radius:20px;transition:height .3s ease,margin .3s ease,opacity .3s}
+.swbg{position:absolute;inset:0;border-radius:20px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;font-weight:600;font-size:15px;opacity:0}
+.swbg span{display:flex;align-items:center;gap:6px}
+.swbg svg{width:20px;height:20px}
+.swwrap[data-dir=r] .swbg{background:var(--g);color:#fff;justify-content:flex-start}
+.swwrap[data-dir=l] .swbg{background:#7E8983;color:#fff;justify-content:flex-end}
+.swwrap[data-dir=r] .swbg .l,.swwrap[data-dir=l] .swbg .r{display:none}
+.swc{position:relative;background:#fff;border-radius:20px;box-shadow:var(--sh);padding:14px;display:flex;gap:12px;align-items:flex-start;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.swc.anim{transition:transform .3s ease}
+.swc .grow{flex:1}
+.swc small{display:block;color:var(--mut);font-size:14px}
+.sev3{box-shadow:inset 4px 0 0 var(--r),var(--sh)}
+.sev2{box-shadow:inset 4px 0 0 var(--a),var(--sh)}
+.hint{font-size:13px;color:var(--mut);display:flex;align-items:center;gap:6px;margin:-4px 2px 10px}
+.hint svg{width:16px;height:16px}
+.snack{position:absolute;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:31;background:var(--ink);color:#fff;border-radius:16px;padding:8px 8px 8px 14px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s;overflow:hidden}
+.snack .grow{flex:1}
+.snack button{border:0;background:#fff;color:var(--ink);border-radius:12px;min-height:40px;padding:6px 14px;font-weight:600}
+.snack i{position:absolute;left:0;bottom:0;height:3px;background:#8FD694;animation:shrink 4s linear forwards}
+@keyframes shrink{from{width:100%}to{width:0}}
+/* lists */
+.list{display:grid}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line);background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left}
+.li:first-child{border-top:0}
+.li .t{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;min-width:52px}
+.li .grow{flex:1}
+.li .grow small{display:block;color:var(--mut);font-size:14px}
+.chev{color:#A9B2AD;width:20px;height:20px;flex:none}
+/* history */
+.search{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:0 12px;min-height:50px;margin:12px 0}
+.search svg{width:20px;height:20px;color:var(--mut);flex:none}
+.search input{border:0;outline:0;background:none;flex:1;min-height:46px}
+.search:focus-within{border-color:var(--g2);box-shadow:0 0 0 3px #CFE7D1}
+.flab{font-size:13px;color:var(--mut);margin:10px 2px 6px}
+.hgrp{font-size:14px;font-weight:600;color:var(--mut);margin:18px 4px 8px;display:flex;justify-content:space-between}
+.hi{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;padding:12px;border:0;background:#fff;border-radius:18px;box-shadow:var(--sh);width:100%;text-align:left;margin-bottom:8px;position:relative}
+.hi .tt{font-weight:500;line-height:1.3}
+.hi small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+.hi .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center}
+.hi .nt{margin-top:8px;font-size:14px;background:var(--as);color:#6b4a10;border-radius:10px;padding:6px 10px}
+.star{width:44px;height:44px;border-radius:14px;border:0;background:none;display:grid;place-items:center;color:#A9B2AD;margin:-6px -6px 0 0}
+.star.on{color:var(--a)}
+.star.on svg{fill:var(--a)}
+.star svg{width:22px;height:22px}
+.empty{text-align:center;padding:30px 16px;color:var(--mut)}
+.empty svg{width:40px;height:40px;color:#B7C2BC}
+/* devices */
+.disp{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.cell{aspect-ratio:1;border-radius:8px;background:#EEF1EF;border:1.5px dashed #D5DBD7}
+.cell.f{background:var(--gs);border:1.5px solid #B9DDBB}
+.cell.f::after{content:"";display:block;width:42%;height:42%;margin:29% auto 0;border-radius:50%;background:var(--g2)}
+.dlabels{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;font-size:13px;color:var(--mut);text-align:center;margin-bottom:4px}
+.beacon{position:relative}
+.beacon.on::before{content:"";position:absolute;inset:-4px;border-radius:20px;border:3px solid var(--a);animation:ring 1s ease-out infinite}
+@keyframes ring{to{transform:scale(1.06);opacity:0}}
+.slot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:14px 0;border-top:1px solid var(--line)}
+.slot:first-of-type{border-top:0}
+.slot .tm{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1}
+.slot .tm small{display:block;font-size:13px;color:var(--mut);font-weight:500;margin-top:4px}
+.vbtn{width:44px;height:44px;border-radius:14px;border:0;background:#EEF1EF;display:grid;place-items:center;color:var(--ink);flex:none}
+.vbtn svg{width:20px;height:20px}
+.watch{display:grid;grid-template-columns:140px minmax(0,1fr);gap:16px;align-items:center}
+.watch svg{width:140px;height:auto;display:block}
+.hb{animation:hb 1s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+@keyframes hb{15%{transform:scale(1.25)}30%{transform:scale(1)}}
+.wrows{display:grid;gap:8px}
+.wrow{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.wrow b{font-weight:600;white-space:nowrap}
+.map{border-radius:22px;overflow:hidden;position:relative;background:#EAF0E6;aspect-ratio:390/330}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.trkr{transition:transform 2.4s cubic-bezier(.4,0,.2,1)}
+.pulse{transform-origin:center;transform-box:fill-box;animation:pl 2s ease-out infinite}
+@keyframes pl{from{transform:scale(.6);opacity:.7}to{transform:scale(2.2);opacity:0}}
+.mapban{position:absolute;left:10px;right:10px;top:10px;z-index:2;background:var(--r);color:#fff;border-radius:14px;padding:10px 12px;display:flex;gap:10px;align-items:center;font-size:15px;line-height:1.3;animation:pop .4s}
+.mapban svg{width:22px;height:22px;flex:none}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;cursor:pointer}
+.sw input{position:absolute;opacity:0}
+.tg{width:52px;height:32px;border-radius:99px;background:#D6DDD8;position:relative;flex:none;transition:.2s}
+.tg::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);transition:.2s}
+.sw input:checked+.tg{background:var(--g)}
+.sw.red input:checked+.tg{background:var(--r)}
+.sw input:checked+.tg::after{left:23px}
+.sw input:focus-visible+.tg{outline:3px solid #9CCFA0}
+.sos{background:var(--r);color:#fff;border:0;border-radius:24px;width:100%;min-height:84px;display:flex;align-items:center;justify-content:center;gap:12px;font-size:20px;font-weight:700;box-shadow:0 10px 24px rgba(211,47,47,.28)}
+.sos svg{width:30px;height:30px}
+/* care */
+.risk{background:linear-gradient(160deg,#FFF6E6,#FFFDF8);border:1px solid #F7DFAF}
+.gauge{height:12px;border-radius:9px;background:linear-gradient(90deg,#4CAF50,#F59E0B 60%,#D32F2F);position:relative;margin:14px 0 6px}
+.gauge i{position:absolute;top:-5px;width:6px;height:22px;border-radius:4px;background:var(--ink);border:2px solid #fff}
+.fac{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 0;border-top:1px solid #F3E6CC;font-size:15px}
+.fac .meter{grid-column:1/-1;height:6px}
+.check{display:flex;gap:12px;align-items:flex-start;padding:11px 0;border-top:1px solid var(--line);cursor:pointer;font-size:15px;line-height:1.35;position:relative}
+.check:first-child{border-top:0}
+.check input{position:absolute;opacity:0}
+.box{width:26px;height:26px;border-radius:9px;border:2px solid #C9D1CC;flex:none;display:grid;place-items:center;color:#fff;transition:.2s}
+.check input:checked+.box{background:var(--g);border-color:var(--g)}
+.check input:focus-visible+.box{outline:3px solid #9CCFA0}
+.check input:checked~span{color:var(--mut);text-decoration:line-through}
+.box svg{width:16px;height:16px}
+.faces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.face{border:1.5px solid var(--line);background:#fff;border-radius:14px;min-height:52px;display:grid;place-items:center;color:var(--mut)}
+.face svg{width:28px;height:28px}
+.face.on{border-color:var(--g2);background:var(--gs);color:var(--g)}
+.trk{padding:14px 0;border-top:1px solid var(--line)}
+.trk:first-of-type{border-top:0}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--g2) var(--v,50%),#E6EAE7 var(--v,50%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--g);margin-top:-10px;box-shadow:0 2px 6px rgba(0,0,0,.15)}
+input[type=range]::-moz-range-track{height:8px;border-radius:8px;background:#E6EAE7}
+input[type=range]::-moz-range-progress{height:8px;border-radius:8px;background:var(--g2)}
+input[type=range]::-moz-range-thumb{width:24px;height:24px;border-radius:50%;background:#fff;border:3px solid var(--g)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:13px;color:var(--mut)}
+.week b{display:block;height:46px;border-radius:12px;margin-bottom:4px;position:relative;background:#EEF1EF}
+.week b i{position:absolute;left:0;right:0;bottom:0;border-radius:12px}
+textarea{width:100%;min-height:88px;border:1.5px solid var(--line);border-radius:16px;padding:12px;resize:vertical;background:#fff}
+textarea:focus,select:focus,input[type=text]:focus,input[type=date]:focus{outline:3px solid #CFE7D1;border-color:var(--g2)}
+select,input[type=text],input[type=date]{border:1.5px solid var(--line);border-radius:14px;min-height:48px;padding:8px 12px;background:#fff;width:100%}
+.photo{border-radius:18px;overflow:hidden;background:#EFE6D6;padding:10px;transform:rotate(-1deg);box-shadow:0 6px 16px rgba(80,60,30,.15)}
+.photo svg{display:block;width:100%;height:auto;border-radius:6px}
+.ans{display:grid;gap:8px;margin-top:12px}
+.memo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;perspective:800px}
+.mc{border:0;padding:0;aspect-ratio:3/4;background:none;position:relative;transform-style:preserve-3d;transition:transform .45s}
+.mc.open,.mc.done{transform:rotateY(180deg)}
+.mc>span{position:absolute;inset:0;border-radius:16px;display:grid;place-items:center;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.mc .bk{background:linear-gradient(150deg,#DDEFE0,#C7E3CB)}
+.mc .bk svg{width:26px;height:26px;color:#9BC8A0}
+.mc .fr{background:#fff;border:2px solid var(--line);transform:rotateY(180deg)}
+.mc .fr svg{width:44%;height:44%}
+.mc.done .fr{border-color:var(--g2);background:var(--gs)}
+/* profile */
+.docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.doc{border:0;padding:0;background:#fff;border-radius:18px;box-shadow:var(--sh);overflow:hidden;text-align:left}
+.doc img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#F1F3F2}
+.doc div{padding:10px 12px}
+.doc b{display:block;font-size:14px;font-weight:600;line-height:1.25}
+.doc small{font-size:13px;color:var(--mut)}
+.upl{display:flex;align-items:center;justify-content:center;gap:10px;min-height:64px;border:2px dashed #BFD9C2;background:#F4FAF4;border-radius:18px;color:var(--g);font-weight:600;cursor:pointer;padding:12px;text-align:center;margin-bottom:12px}
+.upl input{position:absolute;width:1px;height:1px;opacity:0}
+.upl:focus-within{outline:3px solid #9CCFA0}
+.upl svg{width:24px;height:24px;flex:none}
+.link{display:flex;gap:8px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:6px 6px 6px 12px}
+.link input{border:0;background:none;min-height:40px;padding:0;flex:1;font-size:15px;color:var(--b)}
+.link.off input{color:var(--mut);text-decoration:line-through}
+.radio{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;background:#fff;position:relative}
+.radio input{position:absolute;opacity:0}
+.radio .dotr{width:22px;height:22px;border-radius:50%;border:2px solid #C9D1CC;flex:none;margin-top:1px}
+.radio:has(input:checked){border-color:var(--g2);background:var(--gs)}
+.radio input:checked+.dotr{border:7px solid var(--g)}
+.radio small{display:block;color:var(--mut);font-size:14px}
+.viewer img{width:100%;border-radius:16px;display:block;background:#fff;max-height:60vh;object-fit:contain}
+/* sheet, toast */
+.shade{position:absolute;inset:0;background:rgba(20,30,25,.4);z-index:20;display:flex;align-items:flex-end;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.sheet{background:var(--bg);width:100%;max-height:92%;overflow-y:auto;border-radius:26px 26px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{transform:translateY(40%)}}
+.grab{width:42px;height:5px;border-radius:5px;background:#CCD4CF;margin:0 auto 10px}
+.x{width:44px;height:44px;border-radius:14px;border:0;background:#EEF1EF;display:grid;place-items:center;flex:none}
+.x svg{width:20px;height:20px}
+.kv{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 12px;font-size:15px}
+.kv dt{color:var(--mut)}.kv dd{margin:0}
+.toast{position:absolute;left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:30;background:var(--ink);color:#fff;border-radius:16px;padding:12px 14px;display:flex;gap:10px;align-items:center;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.2);animation:pop .3s}
+.toast svg{width:20px;height:20px;color:#8FD694;flex:none}
+.note{font-size:13px;color:var(--mut);text-align:center;margin:14px 0 0}
+/* splash */
+.splash{position:absolute;inset:0;z-index:60;display:grid;grid-template-rows:minmax(0,1fr) auto;background:#FFF7EE;cursor:pointer;transition:opacity .5s,transform .5s}
+.splash.out{opacity:0;transform:scale(1.03);pointer-events:none}
+.sp-art{position:relative;overflow:hidden}
+.sp-art svg{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .9s ease}
+.sp-art svg.on{opacity:1}
+.sp-top{position:absolute;left:0;right:0;top:0;z-index:2;display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top,0px) + 16px) 16px 0}
+.sp-brand{display:flex;align-items:center;gap:8px;font-weight:600;color:#5A3E36;background:rgba(255,255,255,.7);padding:6px 12px 6px 6px;border-radius:999px}
+.sp-brand span{width:30px;height:30px;border-radius:50%;background:#fff;display:grid;place-items:center;color:#C9705A}
+.sp-brand svg{width:18px;height:18px}
+.skip{border:0;background:rgba(255,255,255,.8);border-radius:999px;min-height:44px;padding:8px 16px;font-weight:600;color:#5A3E36}
+.sp-low{background:linear-gradient(180deg,#FFE3CC 0%,#F9CDBA 38%,#E6CDE6 78%,#D9CFF0 100%);padding:28px 24px calc(28px + env(safe-area-inset-bottom,0px));margin-top:-40px;position:relative;z-index:1;border-radius:36px 36px 0 0}
+.phr{min-height:3.4em;display:flex;align-items:center;font-size:clamp(26px,7.4vw,32px);line-height:1.12;font-weight:600;letter-spacing:-.015em;color:#3A2A3E;text-wrap:balance;transition:opacity .45s,transform .45s}
+.phr.fade{opacity:0;transform:translateY(8px)}
+.sp-dots{display:flex;gap:6px;margin:18px 0 16px}
+.sp-dots i{height:6px;width:6px;border-radius:6px;background:rgba(58,42,62,.25);transition:width .4s,background .4s}
+.sp-dots i.on{width:26px;background:#3A2A3E}
+.sp-low p{margin:0;color:#5B4A5E;font-size:15px}
+.steam{animation:steam 3s ease-in-out infinite}
+@keyframes steam{50%{transform:translateY(-6px);opacity:.5}}
+/* language switcher */
+.hr{display:flex;align-items:center;gap:8px;flex:none}
+.lng{border:0;background:#EEF1EF;color:var(--ink);border-radius:999px;min-height:36px;padding:6px 10px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:600;flex:none}
+.lng svg{width:16px;height:16px;flex:none}
+.lng:focus-visible,.lmenu button:focus-visible{outline:3px solid #9CCFA0;outline-offset:2px}
+.sp-r{display:flex;align-items:center;gap:8px}
+.lng.sp{background:rgba(255,255,255,.8);color:#5A3E36;min-height:44px;padding:8px 14px;font-size:15px}
+.lng.sp svg{width:18px;height:18px}
+.lmenu{position:absolute;z-index:80;top:calc(env(safe-area-inset-top,0px) + 60px);right:max(16px,env(safe-area-inset-right,0px));background:#fff;border-radius:18px;box-shadow:0 14px 40px rgba(25,45,35,.2);border:1px solid var(--line);padding:6px;display:grid;gap:2px;min-width:200px;animation:pop .2s}
+.lmenu button{border:0;background:none;border-radius:12px;min-height:46px;padding:8px 12px;display:flex;align-items:center;gap:12px;font-size:16px;text-align:left;width:100%}
+.lmenu button:hover{background:var(--bg)}
+.lmenu button b{font-size:12px;font-weight:600;color:var(--mut);width:22px}
+.lmenu button[aria-checked=true]{background:var(--gs);color:var(--g);font-weight:600}
+.lmenu button[aria-checked=true] b{color:var(--g)}
+@media(max-width:400px){.net{padding:6px 8px}.brand h1{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app" id="app">
+  <header class="top">
+    <div class="brand"><div class="logo" id="logo"></div><div><b>AYALA</b><h1 id="ttl">Главное</h1></div></div>
+    <div class="hr"><button class="lng" type="button" data-lang-btn aria-label="Язык" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-lang-code data-notr>RU</span></button><div class="net"><i></i>Онлайн</div></div>
+  </header>
+  <main class="view" id="view"></main>
+  <nav class="tabs" id="tabs" aria-label="Разделы"></nav>
+  <div id="sheet"></div>
+  <div id="toast" hidden></div>
+  <div id="snack" hidden></div>
+  <div class="lmenu" id="lmenu" role="menu" hidden data-notr><button type="button" role="menuitemradio" data-lang="ru" aria-checked="false"><b>RU</b>Русский</button><button type="button" role="menuitemradio" data-lang="tr" aria-checked="false"><b>TR</b>Türkçe</button><button type="button" role="menuitemradio" data-lang="kk" aria-checked="false"><b>KZ</b>Қазақша</button><button type="button" role="menuitemradio" data-lang="en" aria-checked="false"><b>EN</b>English</button></div>
+  <div class="splash" id="splash" role="button" tabindex="0" aria-label="Открыть приложение">
+    <div class="sp-art" id="spArt"></div>
+    <div class="sp-top"><div class="sp-brand"><span id="spLogo"></span>AYALA</div><div class="sp-r"><button class="lng sp" type="button" data-lang-btn aria-label="Язык" aria-haspopup="menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span data-lang-code data-notr>RU</span></button><button class="skip" id="skip">Пропустить</button></div></div>
+    <div class="sp-low"><div class="phr" id="phr">Не забывай маму</div><div class="sp-dots" id="spDots"></div><p>Нажмите в любом месте, чтобы войти</p></div>
+  </div>
+</div>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+/* AYALA i18n: the app renders Russian; this layer swaps text nodes and labels for the chosen language */
+const LS=['ru','tr','kk','en'],CODE={ru:'RU',tr:'TR',kk:'KZ',en:'EN'};
+let lang='ru';try{const s=localStorage.getItem('ayala-lang');if(LS.includes(s))lang=s}catch(e){}
+const RAW=`Язык|Dil|Тіл|Language
+Главное|Ana sayfa|Басты бет|Home
+Онлайн|Çevrimiçi|Желіде|Online
+Разделы|Bölümler|Бөлімдер|Sections
+История|Geçmiş|Тарих|History
+Устройства|Cihazlar|Құрылғылар|Devices
+Забота|Bakım|Күтім|Care
+Профиль|Profil|Профиль|Profile
+История событий|Olay geçmişi|Оқиғалар тарихы|Event history
+Устройства и часы|Cihazlar|Құрылғылар|Devices & watch
+Забота и ИИ|Bakım ve YZ|Күтім және ЖИ|Care & AI
+Открыть приложение|Uygulamayı aç|Қолданбаны ашу|Open the app
+Пропустить|Geç|Өткізу|Skip
+Не забывай маму|Anneni unutma|Анаңды ұмытпа|Don't forget Mom
+Нажмите в любом месте, чтобы войти|Girmek için herhangi bir yere dokunun|Кіру үшін кез келген жерді басыңыз|Tap anywhere to enter
+Мы знаем самые прекрасные стороны любви|Sevginin en güzel yanlarını biliyoruz|Біз махаббаттың ең әдемі қырларын білеміз|We know the most beautiful sides of love
+Знай, что тебя ждут дома|Evde seni beklediklerini bil|Үйде сені күтетінін біл|Know that someone is waiting for you at home
+Мир прекрасен, потому что в нём есть ты|Dünya güzel, çünkü sen varsın|Әлем әдемі, өйткені онда сен барсың|The world is beautiful because you're in it
+Всё к лучшему|Her şeyde bir hayır var|Бәрі жақсылыққа|All for the best
+Помни|Hatırla|Есіңде сақта|Remember
+Мама|Annem|Анам|Mom
+Галина Петровна, # лет|Galina Petrovna, # yaşında|Галина Петровна, # жаста|Galina Petrovna, #
+Галина Петровна|Galina Petrovna|Галина Петровна|Galina Petrovna
+Дома · Кухня|Evde · Mutfak|Үйде · Ас үй|At home · Kitchen
+Часы на руке|Saat bilekte|Сағат қолда|Watch on wrist
+Часы сняты|Saat çıkarıldı|Сағат шешілген|Watch off
+Вне геозоны|Güvenli bölge dışında|Қауіпсіз аймақтан тыс|Outside safe zone
+# ч # м|# sa # dk|# сағ # м|# h # m
+# ч # мин|# sa # dk|# сағ # мин|# h # min
+# ч # мин сегодня|bugün # sa # dk|бүгін # сағ # мин|# h # min today
+Сон|Uyku|Ұйқы|Sleep
+# из #|#/#|#/#|# of #
+Таблетки|İlaçlar|Дәрілер|Pills
+# уд/мин|# atım/dk|# соқ/мин|# bpm
+Пульс с часов|Saatten nabız|Сағаттан пульс|Pulse from watch
+Подход с видео|Yaklaşma: videolu|Келу: бейнемен|Approach with video
+Подход без видео|Yaklaşma: videosuz|Келу: бейнесіз|Approach without video
+Подошла к столу с таблетками|İlaç masasına yaklaştı|Дәрі үстеліне келді|Came to the pill table
+# мин назад|# dk önce|# мин бұрын|# min ago
+Запись|Kayıt|Жазба|Rec
+Эфир|Canlı|Эфир|Live
+Моторика · крупно|Motor beceri · yakın plan|Моторика · жақын план|Motor skills · close-up
+Пауза|Duraklat|Кідірту|Pause
+Воспроизвести|Oynat|Ойнату|Play
+Видео моторики, # с|Motor beceri videosu, # sn|Моторика бейнесі, # с|Motor skills video, # s
+Прямой эфир|Canlı yayın|Тікелей эфир|Live view
+Уверенный|Sağlam|Сенімді|Steady
+захват|kavrama|ұстау|grip
+Лёгкий|Hafif|Жеңіл|Mild
+тремор, # Гц|titreme, # Hz|тремор, # Гц|tremor, # Hz
+# с|# sn|# с|# s
+до глотка|yutmaya kadar|жұтқанға дейін|to swallow
+Воспроизвести голос близкого|Yakınının sesini çal|Жақынның даусын қосу|Play a loved one's voice
+Остановить|Durdur|Тоқтату|Stop
+Воспроизведено|Çalındı|Ойнатылды|Played
+Воспроизводится на колонке (Кухня)…|Hoparlörde çalıyor (Mutfak)…|Колонкада ойнатылуда (Ас үй)…|Playing on the speaker (Kitchen)…
+Записать свою фразу|Kendi cümleni kaydet|Өз фразаңызды жазу|Record your own phrase
+Выпила|İçti|Ішті|Taken
+Не выпила / выплюнула|İçmedi / tükürdü|Ішпеді / түкірді|Not taken / spat out
+Видео не записано|Video kaydedilmedi|Бейне жазылмады|No video recorded
+Боковая камера офлайн с #:#. Отправьте маме сообщение на колонку и часы.|Yan kamera #:# itibarıyla çevrimdışı. Annene hoparlöre ve saate mesaj gönder.|Бүйірлік камера #:# бастап желіден тыс. Анаңызға колонка мен сағатқа хабарлама жіберіңіз.|Side camera offline since #:#. Send Mom a message to the speaker and watch.
+Сообщение-напоминание|Hatırlatma mesajı|Еске салу хабарламасы|Reminder message
+Колонка + часы|Hoparlör + saat|Колонка + сағат|Speaker + watch
+Новое сообщение|Yeni mesaj|Жаңа хабарлама|New message
+Голосовое|Sesli|Дауыстық|Voice
+Текст|Metin|Мәтін|Text
+Голосовое, #:#|Sesli mesaj, #:#|Дауыстық, #:#|Voice message, #:#
+Начать запись|Kaydı başlat|Жазуды бастау|Start recording
+Остановить запись|Kaydı durdur|Жазуды тоқтату|Stop recording
+Идёт запись · #:#|Kaydediliyor · #:#|Жазылуда · #:#|Recording · #:#
+Нажмите, чтобы записать голосовое|Sesli mesaj kaydetmek için dokunun|Дауыстық хабарлама жазу үшін басыңыз|Tap to record a voice message
+В прототипе запись имитируется|Prototipte kayıt simüle edilir|Прототипте жазу имитацияланады|Recording is simulated in the prototype
+Прослушать|Dinle|Тыңдау|Listen
+Перезаписать|Yeniden kaydet|Қайта жазу|Re-record
+Отправить|Gönder|Жіберу|Send
+Мама, выпей таблетку и запей водой|Anneciğim, ilacını iç ve suyla yut|Анашым, дәріңді ішіп, сумен жұт|Mom, take your pill with some water
+Таблетка в открытой ячейке, слева|İlaç açık gözde, solda|Дәрі ашық ұяшықта, сол жақта|The pill is in the open cell, on the left
+Я позвоню через # минут|# dakika sonra arayacağım|# минуттан кейін қоңырау шаламын|I'll call in # minutes
+Своё сообщение|Kendi mesajın|Өз хабарламаңыз|Your own message
+Текст сообщения|Mesaj metni|Хабарлама мәтіні|Message text
+Воспроизведено на колонке «Кухня» в #:#|“Mutfak” hoparlöründe çalındı, #:#|«Ас үй» колонкасында ойнатылды, #:#|Played on the “Kitchen” speaker at #:#
+* · дублировано на часы. Демо-режим.|* · saate de gönderildi. Demo modu.|* · сағатқа да жіберілді. Демо режим.|* · also sent to the watch. Demo mode.
+Сохранено в историю|Geçmişe kaydedildi|Тарихқа сақталды|Saved to history
+Сохранено в историю с видеофрагментом|Video klibiyle geçmişe kaydedildi|Бейнеүзіндімен тарихқа сақталды|Saved to history with a video clip
+Открыть историю|Geçmişi aç|Тарихты ашу|Open history
+Приём подтверждён · # из #|Doz onaylandı · #/#|Қабылдау расталды · #/#|Dose confirmed · # of #
+Приём подтверждён с запястья · # из #|Doz bilekten onaylandı · #/#|Қабылдау білектен расталды · #/#|Dose confirmed from wrist · # of #
+Уведомления|Bildirimler|Хабарламалар|Notifications
+# новых|# yeni|# жаңа|# new
+Свайп вправо — отметить, влево — скрыть|Sağa kaydır: işaretle, sola: gizle|Оңға сырғыту — белгілеу, солға — жасыру|Swipe right to mark, left to hide
+Отмечено|İşaretlendi|Белгіленді|Marked
+Скрыто|Gizlendi|Жасырылды|Hidden
+Вернуть|Geri al|Қайтару|Undo
+Срочно|Acil|Шұғыл|Urgent
+Важно|Önemli|Маңызды|Important
+Всё спокойно|Her şey sakin|Бәрі тыныш|All calm
+Следующий приём|Sonraki doz|Келесі қабылдау|Next dose
+Все приёмы на сегодня отмечены|Bugünkü tüm dozlar işaretlendi|Бүгінгі барлық қабылдау белгіленді|All of today's doses are marked
+Все приёмы на сегодня уже отмечены|Bugünkü tüm dozlar zaten işaretli|Бүгінгі барлық қабылдау белгіленіп қойған|All of today's doses are already marked
+Все приёмы уже отмечены|Tüm dozlar zaten işaretli|Барлық қабылдау белгіленіп қойған|All doses are already marked
+Часы сняты с руки|Saat bilekten çıkarıldı|Сағат қолдан шешілді|Watch taken off
+Спальня, на тумбочке · #:#|Yatak odası, komodinin üstünde · #:#|Жатын бөлме, тумбочка үстінде · #:#|Bedroom, on the nightstand · #:#
+Лежат в спальне на тумбочке|Yatak odasında komodinin üstünde|Жатын бөлмедегі тумбочка үстінде жатыр|Lying on the bedroom nightstand
+Мало воды с утра|Sabahtan beri az su|Таңнан бері су аз ішілді|Little water since morning
+Мало воды|Az su|Су аз|Low water intake
+Выпито # л из # л · #:#|# L / # L içildi · #:#|# л / # л ішілді · #:#|# L of # L drunk · #:#
+Выпито # л из # л|# L / # L içildi|# л / # л ішілді|# L of # L drunk
+Моторика: лёгкий тремор|Motor beceri: hafif titreme|Моторика: жеңіл тремор|Motor skills: mild tremor
+Правая рука, захват # с · клип|Sağ el, kavrama # sn · klip|Оң қол, ұстау # с · клип|Right hand, grip # s · clip
+Прогулка в геозоне завершена|Güvenli bölgedeki yürüyüş bitti|Қауіпсіз аймақтағы серуен аяқталды|Walk within the safe zone finished
+# км · вернулась в #:#|# km · dönüş #:#|# км · #:# қайтты|# km · back at #:#
+Прогулка в геозоне|Güvenli bölgede yürüyüş|Қауіпсіз аймақта серуен|Walk within the safe zone
+# км, вернулась домой|# km, eve döndü|# км, үйге оралды|# km, back home
+Поиск по истории|Geçmişte ara|Тарихтан іздеу|Search history
+Поиск: таблетки, дверь, пульс…|Ara: ilaç, kapı, nabız…|Іздеу: дәрі, есік, пульс…|Search: pills, door, pulse…
+Все события · #|Tüm olaylar · #|Барлық оқиға · #|All events · #
+Сохранённые · #|Kaydedilenler · #|Сақталғандар · #|Saved · #
+Сортировка|Sıralama|Сұрыптау|Sort
+Сначала важные|Önce önemliler|Алдымен маңыздылары|Important first
+По типу|Türe göre|Түрі бойынша|By type
+По статусу|Duruma göre|Күйі бойынша|By status
+Сначала новые|Önce yeniler|Алдымен жаңалары|Newest first
+Сначала старые|Önce eskiler|Алдымен ескілері|Oldest first
+Тип события|Olay türü|Оқиға түрі|Event type
+Все|Tümü|Барлығы|All
+Моторика|Motor beceri|Моторика|Motor skills
+Комнаты|Odalar|Бөлмелер|Rooms
+Часы|Saat|Сағат|Watch
+Статус|Durum|Күйі|Status
+Любой|Herhangi|Кез келген|Any
+Требует внимания|Dikkat gerekiyor|Назар аударуды қажет етеді|Needs attention
+Выполнено|Tamamlandı|Орындалды|Done
+Пропущено|Kaçırıldı|Өткізілді|Missed
+Тревожные|Endişe verici|Алаңдатарлық|Alarming
+Важные|Önemli|Маңызды|Important
+Обычные|Olağan|Әдеттегі|Routine
+Сбросить фильтры|Filtreleri sıfırla|Сүзгілерді тазалау|Reset filters
+Здесь будут закреплённые эпизоды и заметки. Нажмите звёздочку у события.|Sabitlenen olaylar ve notlar burada görünecek. Bir olayın yıldızına dokunun.|Мұнда бекітілген оқиғалар мен жазбалар болады. Оқиғадағы жұлдызшаны басыңыз.|Pinned episodes and notes will appear here. Tap the star on an event.
+Ничего не найдено. Измените фильтры или запрос.|Hiçbir şey bulunamadı. Filtreleri veya aramayı değiştirin.|Ештеңе табылмады. Сүзгілерді немесе сұрауды өзгертіңіз.|Nothing found. Change the filters or the query.
+Сохранить|Kaydet|Сақтау|Save
+Сохранено|Kaydedildi|Сақталды|Saved
+Убрать из сохранённых|Kaydedilenlerden çıkar|Сақталғандардан алып тастау|Remove from saved
+Убрано из сохранённых|Kaydedilenlerden çıkarıldı|Сақталғандардан алынды|Removed from saved
+Сегодня|Bugün|Бүгін|Today
+Вчера|Dün|Кеше|Yesterday
+Сегодня, #:#|Bugün, #:#|Бүгін, #:#|Today, #:#
+Вчера, #:#|Dün, #:#|Кеше, #:#|Yesterday, #:#
+# января|# Ocak|# қаңтар|# January
+# февраля|# Şubat|# ақпан|# February
+# марта|# Mart|# наурыз|# March
+# апреля|# Nisan|# сәуір|# April
+# мая|# Mayıs|# мамыр|# May
+# июня|# Haziran|# маусым|# June
+# июля|# Temmuz|# шілде|# July
+# августа|# Ağustos|# тамыз|# August
+# сентября|# Eylül|# қыркүйек|# September
+# октября|# Ekim|# қазан|# October
+# ноября|# Kasım|# қараша|# November
+# декабря|# Aralık|# желтоқсан|# December
+Утренний приём: выпила|Sabah dozu: içti|Таңғы қабылдау: ішті|Morning dose: taken
+Дневной приём: выпила|Öğle dozu: içti|Күндізгі қабылдау: ішті|Afternoon dose: taken
+Вечерний приём: выпила|Akşam dozu: içti|Кешкі қабылдау: ішті|Evening dose: taken
+Дневной приём: выплюнула|Öğle dozu: tükürdü|Күндізгі қабылдау: түкіріп тастады|Afternoon dose: spat out
+Утро приём|Sabah dozu|Таңғы қабылдау|Morning dose
+День приём|Öğle dozu|Күндізгі қабылдау|Afternoon dose
+Вечер приём|Akşam dozu|Кешкі қабылдау|Evening dose
+выпила|içti|ішті|taken
+не выпила|içmedi|ішпеді|not taken
+подтверждён с часов|saatten onaylandı|сағаттан расталды|confirmed from the watch
+видео нет, отправлено сообщение|video yok, mesaj gönderildi|бейне жоқ, хабарлама жіберілді|no video, message sent
+Утро|Sabah|Таң|Morning
+День|Öğle|Күндіз|Afternoon
+Вечер|Akşam|Кеш|Evening
+утро|sabah|таң|morning
+день|öğle|күндіз|afternoon
+вечер|akşam|кеш|evening
+Мемантин # мг, Аспирин Кардио # мг|Memantin # mg, Aspirin Cardio # mg|Мемантин # мг, Аспирин Кардио # мг|Memantine # mg, Aspirin Cardio # mg
+Мемантин # мг, Мелатонин # мг|Memantin # mg, Melatonin # mg|Мемантин # мг, Мелатонин # мг|Memantine # mg, Melatonin # mg
+Мемантин, Мелатонин|Memantin, Melatonin|Мемантин, Мелатонин|Memantine, Melatonin
+Мемантин, Аспирин Кардио|Memantin, Aspirin Cardio|Мемантин, Аспирин Кардио|Memantine, Aspirin Cardio
+Донепезил # мг|Donepezil # mg|Донепезил # мг|Donepezil # mg
+Тест моторики при взятии таблетки|İlaç alırken motor beceri testi|Дәріні алу кезіндегі моторика тесті|Motor test while taking the pill
+Захват уверенный, лёгкий тремор правой руки|Kavrama sağlam, sağ elde hafif titreme|Ұстауы сенімді, оң қолда жеңіл тремор|Steady grip, mild right-hand tremor
+Тест моторики|Motor beceri testi|Моторика тесті|Motor test
+Захват # с, тремор лёгкий|Kavrama # sn, hafif titreme|Ұстау # с, жеңіл тремор|Grip # s, mild tremor
+Проснулась, вышла из спальни|Uyandı, yatak odasından çıktı|Оянып, жатын бөлмеден шықты|Woke up, left the bedroom
+Камера «Спальня»|“Yatak odası” kamerası|«Жатын бөлме» камерасы|“Bedroom” camera
+Входная дверь открыта|Giriş kapısı açıldı|Кіреберіс есік ашылды|Front door opened
+Курьер с продуктами, # мин|Market kuryesi, # dk|Азық-түлік курьері, # мин|Grocery courier, # min
+Признаки беспокойства|Huzursuzluk belirtileri|Мазасыздық белгілері|Signs of restlessness
+Синдром заката, ходьба по коридору # мин|Gün batımı sendromu, koridorda # dk yürüme|Күн бату синдромы, дәлізде # мин жүру|Sundowning, pacing the hallway for # min
+Помог голос Анны в спальне, успокоилась за # минут|Yatak odasında Anna'nın sesi yardımcı oldu, # dakikada sakinleşti|Жатын бөлмеде Аннаның даусы көмектесті, # минутта тынышталды|Anna's voice in the bedroom helped; calmed down in # minutes
+Сказать врачу: третий отказ от донепезила за неделю|Doktora söyle: bu hafta üçüncü kez donepezili reddetti|Дәрігерге айту: аптасына донепезилден үшінші бас тарту|Tell the doctor: third donepezil refusal this week
+Пульс # после прогулки|Yürüyüş sonrası nabız #|Серуеннен кейін пульс #|Pulse # after the walk
+Через # минут нормализовался до #|# dakika sonra normale döndü: #|# минуттан кейін қалпына келді: #|Back to {1} after {0} minutes
+Раздражение, отказ от ужина|Sinirlilik, akşam yemeğini reddetti|Ашушаңдық, кешкі астан бас тартты|Irritable, refused dinner
+Свет в гостиной был выключен|Oturma odasının ışığı kapalıydı|Қонақ бөлмеде жарық сөндірулі болды|The living room light was off
+Вышла за геозону на # минут|# dakikalığına güvenli bölgeden çıktı|# минутқа қауіпсіз аймақтан шықты|Left the safe zone for # minutes
+Дошла до остановки, вернулась сама|Durağa kadar yürüdü, kendi döndü|Аялдамаға дейін барып, өзі қайтты|Walked to the bus stop, came back on her own
+Закрыть|Kapat|Жабу|Close
+Боковая · Кухня|Yan · Mutfak|Бүйірлік · Ас үй|Side · Kitchen
+Обзорная · Кухня|Genel · Mutfak|Шолу · Ас үй|Overview · Kitchen
+Тревожное|Endişe verici|Алаңдатарлық|Alarming
+Заметка для себя или врача|Kendin veya doktor için not|Өзіңізге не дәрігерге арналған жазба|Note for yourself or the doctor
+Что произошло, что помогло|Ne oldu, ne yardımcı oldu|Не болды, не көмектесті|What happened, what helped
+Записать заметку|Not ekle|Жазба қосу|Add note
+Заметка сохранена|Not kaydedildi|Жазба сақталды|Note saved
+Отметить выполненным|Tamamlandı olarak işaretle|Орындалды деп белгілеу|Mark as done
+Фрагмент # сек · хранится # дней|# sn klip · # gün saklanır|# сек үзінді · # күн сақталады|# s clip · kept for # days
+Смотреть клип|Klibi izle|Клипті көру|Watch clip
+Диспенсер|Dağıtıcı|Диспенсер|Dispenser
+Камеры|Kameralar|Камералар|Cameras
+Часы мамы|Annemin saati|Анамның сағаты|Mom's watch
+На руке · подключены|Bilekte · bağlı|Қолда · қосулы|On wrist · connected
+Сняты с руки|Bilekten çıkarıldı|Қолдан шешілген|Taken off
+Заряд|Şarj|Заряд|Battery
+#% · ~# дня|%# · ~# gün|#% · ~# күн|#% · ~# days
+Пульс|Nabız|Пульс|Pulse
+Шаги|Adım|Қадам|Steps
+Связь|Bağlantı|Желі|Network
+Приём подтверждён с запястья|Doz bilekten onaylandı|Қабылдау білектен расталды|Dose confirmed from wrist
+Нажата SOS на часах|Saatte SOS'a basıldı|Сағатта SOS басылды|SOS pressed on the watch
+Симулятор данных с часов|Saat verisi simülatörü|Сағат деректерінің симуляторы|Watch data simulator
+Меняет статус, создаёт уведомления и записи в истории|Durumu değiştirir, bildirim ve geçmiş kayıtları oluşturur|Күйді өзгертеді, хабарламалар мен тарих жазбаларын жасайды|Changes status, creates notifications and history entries
+Ношение|Takma|Тағу|Wearing
+На руке|Bilekte|Қолда|On wrist
+Не на руке|Bilekte değil|Қолда емес|Not on wrist
+Сняты|Çıkarıldı|Шешілген|Off
+В норме, #|Normal, #|Қалыпты, #|Normal, #
+Повышен, #|Yüksek, #|Жоғары, #|High, #
+Пульс за день|Günlük nabız|Күндізгі пульс|Pulse today
+#–#, средний #|#–#, ortalama #|#–#, орташа #|#–#, avg #
+Сон по часам|Saate göre uyku|Сағат бойынша ұйқы|Sleep per watch
+#:#–#:#, # пробуждения|#:#–#:#, # uyanma|#:#–#:#, # рет оянды|#:#–#:#, # wake-ups
+Падения|Düşmeler|Құлаулар|Falls
+Не зафиксированы|Kaydedilmedi|Тіркелмеді|None detected
+Умный диспенсер|Akıllı ilaç dağıtıcı|Ақылды диспенсер|Smart dispenser
+Исправен|Çalışıyor|Жұмыс істейді|Working
+Пн|Pzt|Дс|Mon
+Вт|Sal|Сс|Tue
+Ср|Çar|Ср|Wed
+Чт|Per|Бс|Thu
+Пт|Cum|Жм|Fri
+Сб|Cmt|Сн|Sat
+Вс|Paz|Жс|Sun
+Сег.|Bugün|Бүгін|Today
+Заполнено # из # ячеек|# / # göz dolu|# / # ұяшық толы|# of # cells filled
+хватит на # дн.|# gün yeter|# күнге жетеді|enough for # days
+Пора пополнить|Doldurma zamanı|Толтыратын уақыт келді|Time to refill
+Маяк звучит на диспенсере…|Dağıtıcıda işaret sesi çalıyor…|Диспенсерде маяк дыбысталуда…|Beacon sounding on the dispenser…
+Тестовая выдача / звуковой маяк|Test dağıtımı / sesli işaret|Сынақ беру / дыбыстық маяк|Test dispense / sound beacon
+Сегодня · принято # из #|Bugün · alınan #/#|Бүгін · қабылданды #/#|Today · # of # taken
+Выпито #:#|İçildi #:#|Ішілді #:#|Taken #:#
+Выпито|İçildi|Ішілді|Taken
+Не выпила|İçmedi|Ішпеді|Not taken
+Ожидает|Bekliyor|Күтуде|Pending
+Весь журнал приёмов в истории|Tüm doz kaydı geçmişte|Барлық қабылдау журналы тарихта|Full dose log in history
+Кухня|Mutfak|Ас үй|Kitchen
+Спальня|Yatak odası|Жатын бөлме|Bedroom
+Коридор|Koridor|Дәліз|Hallway
+# камера · широкий обзор|# kamera · geniş açı|# камера · кең шолу|# camera · wide view
+# камеры · + боковая|# kamera · + yan|# камера · + бүйірлік|# cameras · + side
+Мама за столом|Annem masada|Анам үстел басында|Mom at the table
+Боковая · диспенсер|Yan · dağıtıcı|Бүйірлік · диспенсер|Side · dispenser
+Руки и ячейки крупно|Eller ve gözler yakın planda|Қолдар мен ұяшықтар жақын планда|Hands and cells close-up
+Боковая камера снимает руки крупно: из неё ИИ делает видео моторики и подтверждает приём.|Yan kamera elleri yakından çeker: YZ bundan motor beceri videosu çıkarır ve dozu onaylar.|Бүйірлік камера қолдарды жақыннан түсіреді: ЖИ одан моторика бейнесін жасап, қабылдауды растайды.|The side camera films the hands close up: AI makes a motor skills video from it and confirms the dose.
+Для маленькой кухни: одна камера видит стол и диспенсер, но не моторику рук.|Küçük mutfak için: tek kamera masayı ve dağıtıcıyı görür, ama el hareketlerini görmez.|Шағын ас үйге: бір камера үстел мен диспенсерді көреді, бірақ қол моторикасын көрмейді.|For a small kitchen: one camera sees the table and the dispenser, but not hand movements.
+Отдыхает · дыхание ровное|Dinleniyor · nefes düzenli|Демалып жатыр · тынысы біркелкі|Resting · breathing steady
+Колонка «Спальня»|“Yatak odası” hoparlörü|«Жатын бөлме» колонкасы|“Bedroom” speaker
+Онлайн · громкость #%|Çevrimiçi · ses %#|Желіде · дыбыс #%|Online · volume #%
+Воспроизводится в спальне…|Yatak odasında çalıyor…|Жатын бөлмеде ойнатылуда…|Playing in the bedroom…
+Голосовое сообщение в спальню|Yatak odasına sesli mesaj|Жатын бөлмеге дауыстық хабарлама|Voice message to the bedroom
+Коридор · дверь|Koridor · kapı|Дәліз · есік|Hallway · door
+Дверь закрыта на замок|Kapı kilitli|Есік құлыпталған|Door locked
+Дверь закрыта|Kapı kapalı|Есік жабық|Door closed
+Последнее открытие #:# · курьер|Son açılış #:# · kurye|Соңғы ашылуы #:# · курьер|Last opened #:# · courier
+Парк Дружбы|Dostluk Parkı|Достық саябағы|Friendship Park
+ул. Садовая|Sadovaya Sk.|Садовая к-сі|Sadovaya St
+Аптека|Eczane|Дәріхана|Pharmacy
+# м|# m|# м|# m
+Безопасная зона # м|Güvenli bölge # m|Қауіпсіз аймақ # м|Safe zone # m
+Часы с GPS|GPS'li saat|GPS сағаты|GPS watch
+Смартфон дома|Akıllı telefon evde|Смартфон үйде|Smartphone at home
+Симулировать выход за геозону|Güvenli bölgeden çıkışı simüle et|Қауіпсіз аймақтан шығуды симуляциялау|Simulate leaving the safe zone
+демонстрация тревожного уведомления|acil durum bildirimi gösterimi|дабыл хабарламасының көрсетілімі|demo of an alert notification
+SOS: человек пропал|SOS: kayıp kişi|SOS: адам жоғалды|SOS: person missing
+Карта схематичная, адреса и координаты — демо-данные.|Harita şematiktir, adresler ve koordinatlar demo verisidir.|Карта сызбалық, мекенжайлар мен координаттар — демо деректер.|The map is schematic; addresses and coordinates are demo data.
+Мама вышла за геозону|Annem güvenli bölgenin dışına çıktı|Анам қауіпсіз аймақтан шықты|Mom left the safe zone
+# м от дома, идёт на восток|Evden # m, doğuya gidiyor|Үйден # м, шығысқа қарай жүріп барады|# m from home, heading east
+# м от дома, ул. Садовая|Evden # m, Sadovaya Sk.|Үйден # м, Садовая к-сі|# m from home, Sadovaya St
+# м от дома · идёт на восток|Evden # m · doğuya gidiyor|Үйден # м · шығысқа қарай жүріп барады|# m from home · heading east
+Вышла за геозону|Güvenli bölgeden çıktı|Қауіпсіз аймақтан шықты|Left the safe zone
+Push: мама вышла за безопасную зону|Push: annem güvenli bölgeden çıktı|Push: анам қауіпсіз аймақтан шықты|Push: Mom left the safe zone
+Ориентировка: человек пропал|Kayıp ilanı: kişi kayboldu|Іздеу хабарламасы: адам жоғалды|Missing person alert
+# лет · рост # см|# yaşında · boy # cm|# жаста · бойы # см|# years old · height # cm
+Деменция, может быть дезориентирована|Demans, yönünü kaybetmiş olabilir|Деменция, бағдарын жоғалтуы мүмкін|Dementia, may be disoriented
+Приметы|Eşkâl|Белгілері|Description
+Короткие седые волосы, очки, синее пальто, бежевая сумка|Kısa beyaz saç, gözlük, mavi palto, bej çanta|Қысқа ақ шаш, көзілдірік, көк пальто, бежевый сөмке|Short grey hair, glasses, blue coat, beige bag
+Поведение|Davranış|Мінез-құлқы|Behaviour
+Ищет дорогу «домой на Садовую». Говорить спокойно, не торопить|“Sadovaya'daki evine” giden yolu arıyor. Sakin konuşun, acele ettirmeyin|«Садоваядағы үйге» жол іздейді. Сабырлы сөйлеңіз, асықтырмаңыз|Looking for the way “home to Sadovaya”. Speak calmly, don't rush her
+Последняя точка|Son konum|Соңғы нүкте|Last location
+ул. Садовая, # · #:# · часы #%|Sadovaya Sk., # · #:# · saat %#|Садовая к-сі, # · #:# · сағат #%|Sadovaya St, # · #:# · watch #%
+Контакт семьи|Aile iletişimi|Отбасы байланысы|Family contact
+Анна (дочь), +# # #-#-#|Anna (kızı), +# # #-#-#|Анна (қызы), +# # #-#-#|Anna (daughter), +# # #-#-#
+Отправить близким и в городские службы|Yakınlara ve şehir hizmetlerine gönder|Жақындарға және қалалық қызметтерге жіберу|Send to family and city services
+Ориентировка подготовлена|Kayıp ilanı hazırlandı|Іздеу хабарламасы дайын|Alert prepared
+Близкие (#), экстренный чат района, городские службы. В демо отправка имитируется. Экстренный номер: #.|Yakınlar (#), mahalle acil durum sohbeti, şehir hizmetleri. Demoda gönderim simüle edilir. Acil durum numarası: #.|Жақындар (#), аудандық шұғыл чат, қалалық қызметтер. Демода жіберу имитацияланады. Шұғыл нөмір: #.|Family (#), neighbourhood emergency chat, city services. Sending is simulated in the demo. Emergency number: #.
+Анализ|Analiz|Талдау|Analysis
+Голос|Ses|Дауыс|Voice
+Дневник|Günlük|Күнделік|Diary
+Упражнения|Egzersizler|Жаттығулар|Exercises
+ИИ-анализ · #:#|YZ analizi · #:#|ЖИ талдауы · #:#|AI analysis · #:#
+Высокий риск синдрома заката|Yüksek gün batımı sendromu riski|Күн бату синдромының қаупі жоғары|High risk of sundowning
+Освещённость снижена, днём был пропуск воды и долгий дневной сон.|Aydınlatma düşük, gün içinde az su içti ve uzun bir gündüz uykusu vardı.|Жарық төмен, күндіз су аз ішілді және ұзақ күндізгі ұйқы болды.|Lighting is low; she drank too little water today and had a long nap.
+Спокойно|Sakin|Тыныш|Calm
+Высокий|Yüksek|Жоғары|High
+Освещённость в гостиной|Oturma odası aydınlatması|Қонақ бөлмедегі жарық|Living room lighting
+# лк, норма от #|# lx, normal: # ve üzeri|# лк, норма # бастап|# lx, normal from #
+Вода за день|Günlük su|Күндізгі су|Water today
+# л из # л|# L / # L|# л / # л|# L of # L
+Дневной сон|Gündüz uykusu|Күндізгі ұйқы|Daytime nap
+# ч # мин, обычно # ч|# sa # dk, genelde # sa|# сағ # мин, әдетте # сағ|# h # min, usually # h
+Время суток|Günün saati|Тәулік уақыты|Time of day
+#:#, окно синдрома заката|#:#, gün batımı sendromu aralığı|#:#, күн бату синдромы уақыты|#:#, sundowning window
+Что сделать сейчас · # из #|Şimdi ne yapmalı · #/#|Қазір не істеу керек · #/#|What to do now · # of #
+Не спорить и не переубеждать. Соглашаться, говорить коротко и тихо|Tartışmayın, ikna etmeye çalışmayın. Onaylayın, kısa ve sessiz konuşun|Дауласпаңыз, көндіруге тырыспаңыз. Келісіңіз, қысқа әрі ақырын сөйлеңіз|Don't argue or try to convince. Agree, speak briefly and softly
+Проверить физический дискомфорт: боль, туалет, голод, жажду|Fiziksel rahatsızlığı kontrol edin: ağrı, tuvalet, açlık, susuzluk|Физикалық жайсыздықты тексеріңіз: ауырсыну, дәретхана, аштық, шөлдеу|Check for physical discomfort: pain, toilet, hunger, thirst
+Приглушить резкий свет и включить мягкий тёплый|Sert ışığı kısın, yumuşak sıcak ışığı açın|Қатты жарықты бәсеңдетіп, жұмсақ жылы жарықты қосыңыз|Dim harsh light and turn on soft warm light
+Убрать шум: выключить телевизор, закрыть окно|Gürültüyü azaltın: televizyonu kapatın, pencereyi kapatın|Шуды азайтыңыз: теледидарды өшіріп, терезені жабыңыз|Cut the noise: turn off the TV, close the window
+Включить успокаивающий голос близкого в спальне|Yatak odasında yakınının sakinleştirici sesini açın|Жатын бөлмеде жақынның тыныштандыратын даусын қосыңыз|Play a loved one's calming voice in the bedroom
+Отметить вспышку тревоги или агрессии|Kaygı veya saldırganlık atağını işaretle|Мазасыздық не агрессия ұстамасын белгілеу|Log an anxiety or aggression episode
+Отмечена вспышка тревоги. Видео с камер прикреплено.|Kaygı atağı işaretlendi. Kamera videosu eklendi.|Мазасыздық ұстамасы белгіленді. Камера бейнесі тіркелді.|Anxiety episode logged. Camera video attached.
+Вспышка тревоги|Kaygı atağı|Мазасыздық ұстамасы|Anxiety episode
+Отмечено вручную, видео прикреплено|Elle işaretlendi, video eklendi|Қолмен белгіленді, бейне тіркелді|Logged manually, video attached
+Дневник для врача|Doktor için günlük|Дәрігерге арналған күнделік|Diary for the doctor
+Сохранено в дневник для врача|Doktor günlüğüne kaydedildi|Дәрігер күнделігіне сақталды|Saved to the doctor's diary
+Тревога, хотела «идти домой». Успокоилась за # минут после голоса дочери в спальне.|Kaygı, “eve gitmek” istedi. Yatak odasında kızının sesini duyunca # dakikada sakinleşti.|Мазасыздық, «үйге барғысы» келді. Жатын бөлмеде қызының даусын естіп, # минутта тынышталды.|Anxious, wanted to “go home”. Calmed down in # minutes after hearing her daughter's voice in the bedroom.
+Раздражение, отказ от ужина. Свет в гостиной был выключен.|Sinirlilik, akşam yemeğini reddetti. Oturma odasının ışığı kapalıydı.|Ашушаңдық, кешкі астан бас тартты. Қонақ бөлмеде жарық сөндірулі болды.|Irritable, refused dinner. The living room light was off.
+Голос: дочь Анна|Ses: kızı Anna|Дауыс: қызы Анна|Voice: daughter Anna
+Модель активна · обучена на # мин записи|Model aktif · # dk kayıtla eğitildi|Модель белсенді · # мин жазбамен оқытылған|Model active · trained on # min of recordings
+Сценарии для колонок|Hoparlör senaryoları|Колонкаларға арналған сценарийлер|Speaker scripts
+«*» · голос дочери|“*” · kızının sesi|«*» · қызының даусы|“*” · daughter's voice
+«*»|“*”|«*»|“*”
+Колонка: *|Hoparlör: *|Колонка: *|Speaker: *
+Звучит на колонке (*)…|Hoparlörde çalıyor (*)…|Колонкада ойнатылуда (*)…|Playing on the speaker (*)…
+Мама, доброе утро, выпей таблетку и запей водой|Günaydın anneciğim, ilacını iç ve suyla yut|Анашым, қайырлы таң, дәріңді ішіп, сумен жұт|Good morning, Mom, take your pill with some water
+Я рядом, всё хорошо, не переживай|Yanındayım, her şey yolunda, merak etme|Мен қасыңдамын, бәрі жақсы, уайымдама|I'm here, everything's fine, don't worry
+Мамочка, пора ложиться. Я приеду завтра утром|Anneciğim, yatma vakti. Yarın sabah geleceğim|Анашым, ұйықтайтын уақыт болды. Ертең таңертең келемін|Mom, it's time for bed. I'll come tomorrow morning
+Не выходи пока из дома, я скоро позвоню|Şimdilik evden çıkma, birazdan arayacağım|Әзірге үйден шықпа, жақында қоңырау шаламын|Don't leave the house yet, I'll call soon
+Новая фраза голосом Анны|Anna'nın sesiyle yeni cümle|Аннаның даусымен жаңа фраза|New phrase in Anna's voice
+Текст фразы|Cümle metni|Фраза мәтіні|Phrase text
+Мама, я приеду в субботу, испечём пирог|Anneciğim, cumartesi geleceğim, birlikte kek yaparız|Анашым, сенбіде келемін, бірге бәліш пісіреміз|Mom, I'll come on Saturday, we'll bake a pie
+Колонка|Hoparlör|Колонка|Speaker
+Сгенерировать фразу|Cümle oluştur|Фраза жасау|Generate phrase
+Генерируем голос…|Ses oluşturuluyor…|Дауыс жасалуда…|Generating voice…
+Фраза готова голосом Анны|Cümle Anna'nın sesiyle hazır|Фраза Аннаның даусымен дайын|Phrase ready in Anna's voice
+Настроение|Ruh hâli|Көңіл-күй|Mood
+Плохо|Kötü|Нашар|Bad
+Раздражена|Sinirli|Ашулы|Irritable
+Ровно|Dengeli|Тұрақты|Steady
+Хорошо|İyi|Жақсы|Good
+Отлично|Harika|Тамаша|Great
+Аппетит|İştah|Тәбет|Appetite
+Плохой|Kötü|Нашар|Poor
+Средний|Orta|Орташа|Average
+Хороший|İyi|Жақсы|Good
+Физический комфорт|Fiziksel konfor|Физикалық жайлылық|Physical comfort
+Жалуется на боль|Ağrıdan şikâyet ediyor|Ауырсынуға шағымданады|Complains of pain
+Есть дискомфорт|Rahatsızlık var|Жайсыздық бар|Some discomfort
+Терпимо|Katlanılabilir|Шыдауға болады|Tolerable
+Почти без жалоб|Neredeyse şikâyetsiz|Шағымы жоқтың қасы|Hardly any complaints
+Всё хорошо|Her şey yolunda|Бәрі жақсы|All good
+Настроение за неделю|Haftalık ruh hâli|Апталық көңіл-күй|Mood this week
+выше — лучше|yüksek = daha iyi|жоғары — жақсырақ|higher is better
+Сформировать PDF-отчёт для невролога|Nörolog için PDF rapor oluştur|Невролог үшін PDF-есеп жасау|Create a PDF report for the neurologist
+Отчёт для невролога|Nörolog raporu|Невролог үшін есеп|Report for the neurologist
+Приём лекарств|İlaç kullanımı|Дәрі қабылдау|Medication intake
+по истории с видео|videolu geçmişe göre|бейнесі бар тарих бойынша|per history with video
+Тревожные эпизоды|Kaygı atakları|Мазасыздық эпизодтары|Anxiety episodes
+в основном вечером|çoğunlukla akşamları|көбіне кешке|mostly in the evening
+Лёгкий тремор, захват #–# с|Hafif titreme, kavrama #–# sn|Жеңіл тремор, ұстау #–# с|Mild tremor, grip #–# s
+Комфорт|Konfor|Жайлылық|Comfort
+В прототипе файл не скачивается — так выглядит первая страница.|Prototipte dosya indirilmez; ilk sayfa böyle görünür.|Прототипте файл жүктелмейді — бірінші бет осылай көрінеді.|The prototype doesn't download the file; this is what the first page looks like.
+Терапия воспоминаниями|Anı terapisi|Естеліктер терапиясы|Reminiscence therapy
+Ялта, #|Yalta, #|Ялта, #|Yalta, #
+Дача, #|Yazlık, #|Саяжай, #|Dacha, #
+Кто рядом с вами на этом фото из # года?|# yılından bu fotoğrafta yanınızdaki kim?|# жылғы осы суретте қасыңызда кім тұр?|Who is next to you in this photo from #?
+Голосовая подсказка|Sesli ipucu|Дауыстық кеңес|Voice hint
+Подсказка звучит…|İpucu çalıyor…|Кеңес айтылып жатыр…|Playing hint…
+Это Коля, мой муж|Bu Kolya, kocam|Бұл Коля, күйеуім|That's Kolya, my husband
+Это я с сестрой|Bu ben ve kız kardeşim|Бұл мен және әпкем|That's me with my sister
+Не помню|Hatırlamıyorum|Есімде жоқ|I don't remember
+Да, это папа Николай. Вы тогда впервые поехали к морю в Ялту.|Evet, bu eşiniz Nikolay. O zaman ilk kez denize, Yalta'ya gitmiştiniz.|Иә, бұл — жолдасыңыз Николай. Сол жолы сіздер алғаш рет Ялтаға, теңізге барғансыздар.|Yes, that's your husband Nikolay. It was your first trip to the sea, in Yalta.
+Похоже, но это папа Николай. Вы с ним в Ялте, лето #-го.|Yakın, ama bu eşiniz Nikolay. Onunla Yalta'dasınız, # yazı.|Ұқсас, бірақ бұл — жолдасыңыз Николай. Сіз онымен Ялтадасыз, # жылдың жазы.|Close, but that's your husband Nikolay. You're with him in Yalta, summer of #.
+Ничего страшного. Это папа Николай, вы в Ялте летом #-го.|Önemli değil. Bu eşiniz Nikolay, # yazında Yalta'dasınız.|Ештеңе етпейді. Бұл — жолдасыңыз Николай, сіздер # жылы жазда Ялтадасыздар.|That's alright. It's your husband Nikolay; you're in Yalta in the summer of #.
+Следующее фото|Sonraki fotoğraf|Келесі сурет|Next photo
+Помните этот дом? Кто стоит у яблони?|Bu evi hatırlıyor musunuz? Elma ağacının yanında kim duruyor?|Бұл үй есіңізде ме? Алма ағашының жанында кім тұр?|Do you remember this house? Who's standing by the apple tree?
+Это наша дача|Bu bizim yazlık|Бұл біздің саяжай|That's our dacha
+Это внук Миша|Bu torunum Mişa|Бұл немерем Миша|That's my grandson Misha
+Верно, дача под Звенигородом. Яблоню посадил папа.|Doğru, Zvenigorod yakınındaki yazlık. Elma ağacını eşiniz dikti.|Дұрыс, Звенигород маңындағы саяжай. Алма ағашын жолдасыңыз отырғызған.|Right, the dacha near Zvenigorod. Your husband planted the apple tree.
+Да, это Миша, ему тут пять лет.|Evet, bu Mişa, burada beş yaşında.|Иә, бұл Миша, мұнда ол бес жаста.|Yes, that's Misha, he's five here.
+Это ваша дача, а рядом внук Миша. Вы варили с ним варенье.|Bu sizin yazlığınız, yanınızda da torununuz Mişa. Onunla reçel yapmıştınız.|Бұл сіздің саяжайыңыз, қасыңызда немереңіз Миша. Сіз онымен тосап қайнатқансыз.|That's your dacha, and next to you is your grandson Misha. You made jam together.
+Найди пару|Eşini bul|Жұбын тап|Find the pair
+# пары|# çift|# жұп|# pairs
+# пар|# çift|# жұп|# pairs
+# пары · найдено # из #|# çift · bulunan #/#|# жұп · табылды #/#|# pairs · found # of #
+# пар · найдено # из #|# çift · bulunan #/#|# жұп · табылды #/#|# pairs · found # of #
+Без таймера|Zamanlayıcısız|Таймерсіз|No timer
+Карточка #|Kart #|Карта #|Card #
+Все пары найдены!|Tüm çiftler bulundu!|Барлық жұп табылды!|All pairs found!
+Ходов: #. Получилось легко, можно попробовать # пар.|Hamle: #. Kolay oldu, # çift deneyebilirsiniz.|Жүріс: #. Оңай болды, # жұпты байқап көріңіз.|Moves: #. That was easy, you can try # pairs.
+Ходов: #. Хороший темп, уровень подходит.|Hamle: #. İyi tempo, seviye uygun.|Жүріс: #. Қарқын жақсы, деңгей лайық.|Moves: #. Good pace, the level fits.
+Ходов: #|Hamle: #|Жүріс: #|Moves: #
+Получилось легко, можно попробовать # пар.|Kolay oldu, # çift deneyebilirsiniz.|Оңай болды, # жұпты байқап көріңіз.|That was easy, you can try # pairs.
+Хороший темп, уровень подходит.|İyi tempo, seviye uygun.|Қарқын жақсы, деңгей лайық.|Good pace, the level fits.
+Ещё раз|Tekrar|Тағы бір рет|Again
+Сложнее|Daha zor|Қиынырақ|Harder
+Проще|Daha kolay|Оңайырақ|Easier
+Болезнь Альцгеймера, ранняя стадия|Alzheimer hastalığı, erken evre|Альцгеймер ауруы, ерте кезең|Alzheimer's disease, early stage
+Опекун: Анна, дочь|Vasi: Anna, kızı|Қамқоршы: Анна, қызы|Guardian: Anna, daughter
+Рекомендации врача|Doktor önerileri|Дәрігер ұсынымдары|Doctor's recommendations
+Рекомендация врача|Doktor önerisi|Дәрігер ұсынымы|Doctor's recommendation
+Рекомендация: *|Öneri: *|Ұсыным: *|Recommendation: *
+Загрузить фото / скан рекомендации врача|Doktor önerisinin fotoğrafını / taramasını yükle|Дәрігер ұсынымының суретін / сканын жүктеу|Upload a photo / scan of the doctor's recommendation
+Невролог Иванова Е. А.|Nörolog Ivanova Ye. A.|Невролог Иванова Е. А.|Neurologist Ivanova E. A.
+Терапевт Ахметов Р. С.|Dahiliye uzmanı Ahmetov R. S.|Терапевт Ахметов Р. С.|GP Akhmetov R. S.
+#.# · пример|#.# · örnek|#.# · үлгі|#.# · sample
+Врач не указан|Doktor belirtilmedi|Дәрігер көрсетілмеген|Doctor not specified
+Пока нет загруженных рекомендаций|Henüz yüklenmiş öneri yok|Әзірге жүктелген ұсыным жоқ|No recommendations uploaded yet
+Врач|Doktor|Дәрігер|Doctor
+Например: невролог Иванова Е. А.|Ör.: nörolog Ivanova Ye. A.|Мысалы: невролог Иванова Е. А.|E.g. neurologist Ivanova E. A.
+Дата приёма|Muayene tarihi|Қабылдау күні|Visit date
+Сохранить подпись|Bilgiyi kaydet|Белгіні сақтау|Save caption
+Подпись сохранена|Bilgi kaydedildi|Белгі сақталды|Caption saved
+Удалить снимок?|Görsel silinsin mi?|Суретті жою керек пе?|Delete the image?
+Отменить будет нельзя.|Bu işlem geri alınamaz.|Мұны қайтару мүмкін болмайды.|This can't be undone.
+Удалить|Sil|Жою|Delete
+Нет|Hayır|Жоқ|No
+Снимок удалён|Görsel silindi|Сурет жойылды|Image deleted
+Не удалось открыть файл *|Dosya açılamadı: *|Файлды ашу мүмкін болмады: *|Couldn't open file *
+Загружено: # — подпишите врача и дату|Yüklendi: # — doktoru ve tarihi yazın|Жүктелді: # — дәрігер мен күнді жазыңыз|Uploaded: # — add the doctor and date
+Невролог: назначения|Nörolog: tedavi planı|Невролог: тағайындаулар|Neurologist: prescriptions
+#. Мемантин # мг — утром и вечером|#. Memantin # mg — sabah ve akşam|#. Мемантин # мг — таңертең, кешке|#. Memantine # mg — morning and evening
+#. Донепезил # мг — днём после еды|#. Donepezil # mg — öğlen, yemekten sonra|#. Донепезил # мг — түсте, тамақтан соң|#. Donepezil # mg — midday after a meal
+#. Вода не менее # л в день|#. Günde en az # L su|#. Күніне кемінде # л су|#. At least # L of water a day
+#. Прогулки #–# минут ежедневно|#. Her gün #–# dakika yürüyüş|#. Күн сайын #–# минут серуен|#. Daily walks of #–# minutes
+#. Вечером мягкий свет, без ТВ|#. Akşam yumuşak ışık, TV yok|#. Кешке жұмсақ жарық, теледидарсыз|#. Soft light in the evening, no TV
+#. Повторный приём через # месяца|#. # ay sonra kontrol|#. # айдан соң қайта қабылдау|#. Follow-up visit in # months
+Терапевт: контроль|Dahiliye: kontrol|Терапевт: бақылау|GP: monitoring
+#. Аспирин Кардио # мг утром|#. Aspirin Cardio # mg sabah|#. Аспирин Кардио # мг таңертең|#. Aspirin Cardio # mg in the morning
+#. Давление утром и вечером|#. Tansiyon sabah ve akşam|#. Қан қысымы таңертең, кешке|#. Blood pressure morning and evening
+#. Пульс выше # — сообщить|#. Nabız # üstündeyse bildirin|#. Пульс #-ден жоғары — хабарлау|#. Report a pulse above #
+#. Мелатонин # мг за час до сна|#. Melatonin # mg, uykudan 1 saat önce|#. Мелатонин # мг, ұйқыдан 1 сағ бұрын|#. Melatonin # mg an hour before bed
+#. Анализ крови через месяц|#. Bir ay sonra kan tahlili|#. Бір айдан соң қан анализі|#. Blood test in a month
+Доступ для родственников|Akrabalar için erişim|Туыстарға арналған қолжетімділік|Access for relatives
+Пригласить по ссылке|Bağlantıyla davet et|Сілтеме арқылы шақыру|Invite via link
+Родственник будет получать уведомления о маме|Akraba, anneniz hakkında bildirim alacak|Туысыңыз анаңыз туралы хабарламалар алады|The relative will get notifications about Mom
+Имя родственника|Akrabanın adı|Туысының аты|Relative's name
+Кого приглашаете, например: тётя Оля|Kimi davet ediyorsunuz, ör.: Olga teyze|Кімді шақырасыз, мысалы: Оля апай|Who are you inviting, e.g. Aunt Olya
+Только важные уведомления и SOS|Yalnızca önemli bildirimler ve SOS|Тек маңызды хабарламалар мен SOS|Only important notifications and SOS
+Пропуск таблеток, выход из дома, SOS, падения|Kaçırılan ilaçlar, evden çıkış, SOS, düşmeler|Дәрі өткізу, үйден шығу, SOS, құлау|Missed pills, leaving home, SOS, falls
+Полный просмотр статуса и истории|Durum ve geçmişin tam görünümü|Күй мен тарихты толық қарау|Full view of status and history
+Камеры, история, дневник и все уведомления|Kameralar, geçmiş, günlük ve tüm bildirimler|Камералар, тарих, күнделік және барлық хабарламалар|Cameras, history, diary and all notifications
+Создать ссылку-приглашение|Davet bağlantısı oluştur|Шақыру сілтемесін жасау|Create an invite link
+Сергей, сын|Sergey, oğlu|Сергей, ұлы|Sergey, son
+Ольга, сестра мамы|Olga, annemin kız kardeşi|Ольга, анамның сіңлісі|Olga, Mom's sister
+Родственник|Akraba|Туыс|Relative
+Активна|Aktif|Белсенді|Active
+Выключена|Kapalı|Өшірулі|Off
+Ссылка-приглашение|Davet bağlantısı|Шақыру сілтемесі|Invite link
+Скопировать|Kopyala|Көшіру|Copy
+Ссылка активна, уведомления приходят|Bağlantı aktif, bildirimler geliyor|Сілтеме белсенді, хабарламалар келеді|Link active, notifications on
+Отозвать доступ|Erişimi iptal et|Қолжетімділікті қайтарып алу|Revoke access
+Ссылки и домен — демо. В прототипе история, приглашения и снимки хранятся только в этом браузере.|Bağlantılar ve alan adı demodur. Prototipte geçmiş, davetler ve görseller yalnızca bu tarayıcıda saklanır.|Сілтемелер мен домен — демо. Прототипте тарих, шақырулар мен суреттер тек осы браузерде сақталады.|Links and domain are demo. In the prototype, history, invites and images are stored only in this browser.
+Ссылка создана — скопируйте и отправьте|Bağlantı oluşturuldu: kopyalayıp gönderin|Сілтеме жасалды — көшіріп, жіберіңіз|Link created — copy and send it
+Ссылка выделена — скопируйте вручную|Bağlantı seçildi: elle kopyalayın|Сілтеме белгіленді — қолмен көшіріңіз|Link selected — copy it manually
+Ссылка скопирована|Bağlantı kopyalandı|Сілтеме көшірілді|Link copied
+Доступ отозван|Erişim iptal edildi|Қолжетімділік қайтарылды|Access revoked
+Ссылка снова активна|Bağlantı yeniden aktif|Сілтеме қайта белсенді|Link active again
+Ссылка выключена, уведомления не приходят|Bağlantı kapalı, bildirim gelmiyor|Сілтеме өшірулі, хабарламалар келмейді|Link off, no notifications
+Слишком короткая запись|Kayıt çok kısa|Жазба тым қысқа|Recording too short
+Прослушивание записи #:#|Kayıt dinleniyor #:#|Жазбаны тыңдау #:#|Playing recording #:#
+Сообщение воспроизведено на кухне|Mesaj mutfakta çalındı|Хабарлама ас үйде ойнатылды|Message played in the kitchen
+Сообщение воспроизведено в спальне|Mesaj yatak odasında çalındı|Хабарлама жатын бөлмеде ойнатылды|Message played in the bedroom
+Видео моторики при приёме|Doz sırasında motor beceri videosu|Қабылдау кезіндегі моторика бейнесі|Motor skills video during the dose
+Захват уверенный, лёгкий тремор, # с|Kavrama sağlam, hafif titreme, # sn|Ұстауы сенімді, жеңіл тремор, # с|Steady grip, mild tremor, # s
+Отмечено: не выпила. Запись в истории|İşaretlendi: içmedi. Geçmişe kaydedildi|Белгіленді: ішпеді. Тарихқа жазылды|Marked: not taken. Logged in history
+Датчик ношения|Takma sensörü|Тағу датчигі|Wear sensor
+Только что · пульс и GPS недоступны|Az önce · nabız ve GPS yok|Жаңа ғана · пульс пен GPS қолжетімсіз|Just now · pulse and GPS unavailable
+Уведомление: часы сняты|Bildirim: saat çıkarıldı|Хабарлама: сағат шешілді|Notification: watch taken off
+Часы снова на руке|Saat yeniden bilekte|Сағат қайта қолда|Watch back on the wrist
+Пульс и GPS восстановлены|Nabız ve GPS geri geldi|Пульс пен GPS қалпына келді|Pulse and GPS restored
+Повышенный пульс #|Yüksek nabız #|Жоғары пульс #|High pulse #
+В покое, # минут подряд|Dinlenirken, # dakika boyunca|Тыныштықта, қатарынан # минут|At rest, # minutes in a row
+Пульс # в покое|Dinlenirken nabız #|Тыныштықтағы пульс #|Resting pulse #
+# минут подряд · проверьте самочувствие|# dakika boyunca · durumunu kontrol edin|Қатарынан # минут · хал-жағдайын тексеріңіз|# minutes in a row · check how she feels
+Тревога: пульс повышен|Alarm: nabız yüksek|Дабыл: пульс жоғары|Alert: high pulse
+Часы почти разряжены|Saatin şarjı bitmek üzere|Сағаттың заряды бітуге жақын|Watch battery almost empty
+#% · поставьте на зарядку вечером|%# · akşam şarja takın|#% · кешке зарядқа қойыңыз|#% · charge it this evening
+Низкий заряд часов|Saatin şarjı düşük|Сағат заряды төмен|Low watch battery
+Нажата кнопка SOS на часах|Saatteki SOS düğmesine basıldı|Сағаттағы SOS түймесі басылды|SOS button pressed on the watch
+Дома, кухня|Evde, mutfak|Үйде, ас үй|At home, kitchen
+SOS с часов|Saatten SOS|Сағаттан SOS|SOS from the watch
+Мама нажала кнопку|Annem düğmeye bastı|Анам түймені басты|Mom pressed the button
+Тест пройден: ячейка открылась, маяк слышен|Test başarılı: göz açıldı, işaret sesi duyuluyor|Тест өтті: ұяшық ашылды, маяк естіледі|Test passed: cell opened, beacon audible
+Голос для этого языка не установлен на устройстве|Bu dil için cihazda ses yüklü değil|Бұл тілге арналған дауыс құрылғыда орнатылмаған|No voice for this language on this device
+Озвучка недоступна в этом браузере|Bu tarayıcıda seslendirme yok|Бұл браузерде дыбыстау жоқ|Speech is not available in this browser
+Нет доступа к микрофону, запись имитируется|Mikrofona erişim yok, kayıt simüle ediliyor|Микрофонға рұқсат жоқ, жазу имитацияланады|No microphone access, recording is simulated
+Запись с микрофона этого устройства|Bu cihazın mikrofonundan kayıt|Осы құрылғының микрофонынан жазу|Recording from this device's microphone
+Подумайте, с кем вы ездили к морю летом # года|# yazında denize kiminle gittiğinizi düşünün|# жылдың жазында теңізге кіммен барғаныңызды ойлаңыз|Think about who you went to the sea with in the summer of #
+Вспомните, где вы летом варили варенье с внуком|Yazın torununuzla nerede reçel kaynattığınızı hatırlayın|Жазда немереңізбен қайда тосап қайнатқаныңызды еске түсіріңіз|Remember where you made jam with your grandson in summer`;
+const EX=new Map(),WILD=[];
+RAW.split('\n').forEach(line=>{const p=line.split('|');if(p.length!==4)return;const k=p[0].trim(),v=p.slice(1).map(s=>s.trim());
+  if(k.includes('*')){const kinds=[...k.matchAll(/[#*]/g)].map(m=>m[0]);const src=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&').replace(/\\\*/g,'(.+?)').replace(/#/g,'(\\d+(?:[.,]\\d+)?)');WILD.push({re:new RegExp('^'+src+'$'),kinds,v})}
+  else EX.set(k,v)});
+WILD.sort((a,b)=>b.re.source.length-a.re.source.length);
+const SEPS=[/(\s·\s)/,/(\s—\s|:\s)/,/(,\s|\s\/\s|\s\+\s)/];
+const CY=/[А-Яа-яЁё]/,NUM=/\d+(?:[.,]\d+)?/g;
+const li=()=>LS.indexOf(lang)-1;
+const fmt=n=>lang==='en'?n.replace(/(\d),(\d)/g,'$1.$2'):n;
+const fill=(t,v)=>{if(/\{\d\}/.test(t))return t.replace(/\{(\d)\}/g,(_,i)=>v[+i]??'');let i=0;return t.replace(/[#*]/g,()=>v[i++]??'')};
+function look(s){
+  const nums=[];const k=s.replace(NUM,m=>{nums.push(fmt(m));return '#'});
+  const e=EX.get(k);if(e)return fill(e[li()],nums);
+  for(const w of WILD){const m=s.match(w.re);if(m)return fill(w.v[li()],m.slice(1).map((x,i)=>w.kinds[i]==='#'?fmt(x):tx(x.trim())))}
+  return null;
+}
+function tx(s,d=0){
+  if(lang==='ru'||!CY.test(s))return s;
+  let r=look(s);if(r!=null)return r;
+  const m=s.match(/^([\s·—,:;(]*)(.*?)([\s·—,:;)]*)$/);
+  if(m&&m[2]&&(m[1]||m[3])){r=look(m[2]);if(r!=null)return m[1]+r+m[3]}
+  for(let i=d;i<SEPS.length;i++){const parts=s.split(SEPS[i]);if(parts.length>1)return parts.map((p,j)=>j%2?p:tx(p,i+1)).join('')}
+  return s;
+}
+const T1=s=>{const t=s.trim();if(!t)return s;const out=tx(t.replace(/\s+/g,' '));return out===t?s:s.slice(0,s.indexOf(t))+out+s.slice(s.indexOf(t)+t.length)};
+const TXT=new WeakMap(),ATT=new WeakMap(),VAL=new WeakMap(),ATTRS=['aria-label','placeholder','title','alt'];
+const off=e=>!e||!!e.closest('script,style,[data-notr]');
+function doText(n){
+  const d=n.data,r=TXT.get(n);
+  if(r&&d===r[1]&&r[2]===lang)return;
+  if(!r&&lang==='ru')return;
+  if(off(n.parentElement))return;
+  const src=r&&d===r[1]?r[0]:d;
+  if(!CY.test(src)){if(r)TXT.delete(n);return}
+  const out=lang==='ru'?src:T1(src);TXT.set(n,[src,out,lang]);if(d!==out)n.data=out;
+}
+function doAttr(el,a){
+  if(!el.hasAttribute(a))return;const d=el.getAttribute(a);let m=ATT.get(el);const r=m&&m[a];
+  if(r&&d===r[1]&&r[2]===lang)return;if(!r&&lang==='ru')return;
+  const src=r&&d===r[1]?r[0]:d;if(!CY.test(src))return;
+  const out=lang==='ru'?src:T1(src);if(!m){m={};ATT.set(el,m)}m[a]=[src,out,lang];if(d!==out)el.setAttribute(a,out);
+}
+function doVal(el){
+  const d=el.value,r=VAL.get(el);if(r&&d===r[1]&&r[2]===lang)return;if(!r&&lang==='ru')return;
+  const src=r&&d===r[1]?r[0]:d;if(!EX.has(src.trim()))return;
+  const out=lang==='ru'?src:T1(src);VAL.set(el,[src,out,lang]);if(d!==out)el.value=out;
+}
+const isField=n=>n.tagName==='TEXTAREA'||(n.tagName==='INPUT'&&(n.type==='text'||n.type==='search'));
+const FILTER={acceptNode:n=>n.nodeType===1&&(n.tagName==='SCRIPT'||n.tagName==='STYLE'||n.hasAttribute('data-notr'))?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT};
+function walk(root){
+  if(root.nodeType===3){doText(root);return}
+  if(root.nodeType!==1||off(root))return;
+  const one=el=>{for(const a of ATTRS)if(el.hasAttribute(a))doAttr(el,a);if(isField(el))doVal(el)};
+  one(root);
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,FILTER);let n;
+  while(n=w.nextNode()){if(n.nodeType===3)doText(n);else one(n)}
+}
+const mo=new MutationObserver(ms=>{for(const m of ms){if(m.type==='childList')m.addedNodes.forEach(walk);else if(m.type==='characterData')doText(m.target);else if(m.type==='attributes'&&!off(m.target))doAttr(m.target,m.attributeName)}});
+mo.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTRS});
+
+/* switcher */
+const menu=document.getElementById('lmenu');
+const btns=()=>document.querySelectorAll('[data-lang-btn]');
+function paint(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll('[data-lang-code]').forEach(e=>e.textContent=CODE[lang]);
+  menu.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-checked',b.dataset.lang===lang?'true':'false'));
+}
+function openMenu(v){menu.hidden=!v;btns().forEach(b=>b.setAttribute('aria-expanded',v?'true':'false'));if(v){const c=menu.querySelector('[aria-checked=true]');c&&c.focus()}}
+function setLang(l){
+  if(!LS.includes(l))return;lang=l;try{localStorage.setItem('ayala-lang',l)}catch(e){}
+  paint();walk(document.body);window.dispatchEvent(new Event('ayala-lang'));
+}
+btns().forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();openMenu(menu.hidden)}));
+menu.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;e.stopPropagation();setLang(b.dataset.lang);openMenu(false)});
+document.addEventListener('click',e=>{if(!menu.hidden&&!e.target.closest('#lmenu,[data-lang-btn]'))openMenu(false)},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.hidden){openMenu(false);const b=[...btns()].find(x=>x.offsetParent);b&&b.focus()}});
+menu.addEventListener('keydown',e=>{if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const it=[...menu.querySelectorAll('[data-lang]')],i=it.indexOf(document.activeElement);it[(i+(e.key==='ArrowDown'?1:it.length-1))%it.length].focus()});
+
+window.ayalaT=s=>tx(String(s==null?'':s).trim());
+window.ayalaLang=()=>lang;
+paint();walk(document.body);
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const $$=s=>document.querySelectorAll(s);
+const pad=n=>String(n).padStart(2,'0');
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const nowHM=()=>hm(new Date());
+const I=(n,c='')=>`<i data-lucide="${n}" class="${c}"></i>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MON=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const dayName=k=>{const d=new Date();d.setDate(d.getDate()-k);return d.getDate()+' '+MON[d.getMonth()]};
+const T=(k,t)=>{const d=new Date();d.setDate(d.getDate()-k);const[h,m]=t.split(':');d.setHours(+h,+m,0,0);return d.getTime()};
+const fmtTs=ts=>{const d=new Date(ts),n=new Date();const k=Math.round((new Date(n.getFullYear(),n.getMonth(),n.getDate())-new Date(d.getFullYear(),d.getMonth(),d.getDate()))/864e5);return (k===0?'Сегодня':k===1?'Вчера':d.getDate()+' '+MON[d.getMonth()])+', '+hm(d)};
+const dayKey=ts=>fmtTs(ts).split(',')[0];
+const uid=()=>Math.random().toString(36).slice(2,9);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}}};
+
+/* ---------- splash ---------- */
+const PHR=['Не забывай маму','Мы знаем самые прекрасные стороны любви','Знай, что тебя ждут дома','Мир прекрасен, потому что в нём есть ты','Всё к лучшему','Помни'];
+const SKY='<defs><linearGradient id="spk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE9D6"/><stop offset="1" stop-color="#FFF7EE"/></linearGradient><linearGradient id="spn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#C9B8E6"/><stop offset="1" stop-color="#F6CDB8"/></linearGradient></defs>';
+const ART=[
+/* hands */`<rect width="400" height="420" fill="url(#spk)"/><circle cx="200" cy="200" r="130" fill="#FFD9BC"/><circle cx="200" cy="200" r="92" fill="#FFE6D2"/>
+<path d="M-20 300 L120 238 L150 282 L10 350 Z" fill="#B7A6D6"/><path d="M110 234 Q150 214 196 224 Q232 232 236 252 Q232 268 206 266 L158 262 Q138 280 120 284 Z" fill="#E7B597"/>
+<g fill="#E7B597"><rect x="186" y="224" width="58" height="15" rx="7.5"/><rect x="190" y="240" width="60" height="15" rx="7.5"/><rect x="186" y="256" width="52" height="14" rx="7"/></g>
+<path d="M420 214 L292 220 L282 266 L420 274 Z" fill="#8FBF98"/><path d="M298 218 Q256 206 214 218 Q196 226 202 240 Q214 248 236 242 L262 240 Q276 262 298 266 Z" fill="#F4CDB0"/>
+<g fill="#F4CDB0"><rect x="176" y="236" width="58" height="14" rx="7"/></g><path d="M240 196 q6 -10 14 -4 q8 -6 12 4 q0 10 -13 18 q-13 -8 -13 -18z" fill="#E8836F"/>`,
+/* two cups, heart steam */`<rect width="400" height="420" fill="url(#spk)"/><rect x="0" y="292" width="400" height="128" fill="#E9C3A6"/><rect x="0" y="290" width="400" height="6" fill="#F2D3BB"/>
+<path class="steam" d="M200 96 C170 66 128 92 150 128 C164 150 200 172 200 172 C200 172 236 150 250 128 C272 92 230 66 200 96 Z" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".9"/>
+<ellipse cx="140" cy="300" rx="62" ry="10" fill="#C99677" opacity=".5"/><path d="M92 210 H188 L180 290 Q178 302 166 302 H114 Q102 302 100 290 Z" fill="#F7F1EA"/><path d="M188 226 q30 0 30 24 q0 24 -32 24" fill="none" stroke="#F7F1EA" stroke-width="10"/><rect x="92" y="210" width="96" height="12" rx="6" fill="#C98E6A"/><path d="M106 240 h68" stroke="#E8836F" stroke-width="6" stroke-linecap="round"/>
+<ellipse cx="268" cy="300" rx="58" ry="9" fill="#C99677" opacity=".5"/><path d="M224 220 H312 L306 290 Q304 302 292 302 H244 Q232 302 230 290 Z" fill="#CFC2EA"/><path d="M224 236 q-28 0 -28 22 q0 22 30 22" fill="none" stroke="#CFC2EA" stroke-width="10"/><rect x="224" y="220" width="88" height="11" rx="5.5" fill="#B37A58"/>`,
+/* house at dusk */`<rect width="400" height="420" fill="url(#spn)"/><circle cx="310" cy="96" r="26" fill="#FFF3D6"/><path d="M0 300 Q120 262 220 290 T400 280 V420 H0 Z" fill="#9FB89E"/><path d="M0 330 Q140 300 260 330 T400 320 V420 H0 Z" fill="#87A487"/>
+<path d="M110 300 V200 L190 140 L270 200 V300 Z" fill="#F3E2D3"/><path d="M96 208 L190 132 L284 208" fill="none" stroke="#A9665A" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="132" y="216" width="46" height="40" rx="4" fill="#FFC76A"/><path d="M155 216 V256 M132 236 H178" stroke="#E7A54A" stroke-width="3"/><rect x="204" y="226" width="36" height="74" rx="4" fill="#8E5A4B"/><circle cx="232" cy="264" r="3" fill="#FFD58A"/>
+<rect x="232" y="150" width="20" height="36" fill="#A9665A"/><path class="steam" d="M242 140 q-10 -12 0 -24 q10 -12 0 -24" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".7"/>
+<circle cx="320" cy="250" r="34" fill="#6F9271"/><rect x="316" y="270" width="8" height="34" fill="#6D5446"/><circle cx="80" cy="262" r="24" fill="#7FA07F"/>`,
+/* walk in sun */`<rect width="400" height="420" fill="url(#spk)"/><circle cx="200" cy="230" r="96" fill="#FFCF8E"/><circle cx="200" cy="230" r="70" fill="#FFDDA6"/>
+<path d="M0 280 Q100 236 200 266 T400 250 V420 H0 Z" fill="#B9D3A8"/><path d="M0 320 Q160 284 300 316 T400 310 V420 H0 Z" fill="#A2C48F"/><path d="M150 420 Q190 340 214 300" stroke="#F2E2C4" stroke-width="22" fill="none" stroke-linecap="round"/>
+<g transform="translate(176,250)"><circle cx="0" cy="0" r="9" fill="#E7B597"/><path d="M-9 8 h18 l4 34 h-26 z" fill="#B7A6D6"/><path d="M-6 42 v18 M6 42 v18" stroke="#6D5446" stroke-width="5" stroke-linecap="round"/><path d="M-4 -6 q4 -8 10 -2" fill="#EDEBE6"/></g>
+<g transform="translate(206,246)"><circle cx="0" cy="0" r="10" fill="#F4CDB0"/><path d="M-10 9 h20 l4 38 h-28 z" fill="#7FB08A"/><path d="M-6 47 v20 M7 47 v20" stroke="#4C4A57" stroke-width="5" stroke-linecap="round"/><path d="M-10 -2 q2 -12 12 -10 q10 2 8 10" fill="#6D5446"/></g>
+<path d="M186 266 l12 -2" stroke="#E7B597" stroke-width="5" stroke-linecap="round"/><path d="M90 120 q8 -8 16 0 q8 -8 16 0 M270 92 q7 -7 14 0 q7 -7 14 0" stroke="#8C7A70" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+/* sunrise window */`<rect width="400" height="420" fill="#FBEBDD"/><rect x="70" y="60" width="260" height="230" rx="14" fill="#FFF7EE"/><clipPath id="spw"><rect x="84" y="74" width="232" height="202" rx="8"/></clipPath>
+<g clip-path="url(#spw)"><rect x="84" y="74" width="232" height="202" fill="url(#spk)"/><circle cx="200" cy="250" r="60" fill="#FFC57A"/><circle cx="200" cy="250" r="40" fill="#FFD9A0"/><path d="M84 240 Q160 214 316 236 V280 H84 Z" fill="#C7D9B7"/></g>
+<path d="M200 74 V276 M84 176 H316" stroke="#FFF7EE" stroke-width="10"/><rect x="50" y="288" width="300" height="18" rx="9" fill="#E6C3A8"/>
+<path d="M104 288 h44 l-6 -40 h-32 z" fill="#C98E6A"/><path d="M126 250 q-24 -30 -6 -58 q14 22 6 58 z M126 250 q20 -34 44 -36 q-10 28 -44 36 z M126 252 q-30 -14 -40 -38 q28 2 40 38z" fill="#7FB08A"/>
+<path d="M254 288 h40 l-4 -34 h-32 z" fill="#F7F1EA"/><path class="steam" d="M266 244 q-8 -10 0 -20 q8 -10 0 -20 M282 244 q-8 -10 0 -20" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round"/>`,
+/* family frame */`<rect width="400" height="420" fill="url(#spk)"/><rect x="104" y="70" width="192" height="226" rx="10" fill="#C98E6A"/><rect x="118" y="84" width="164" height="198" rx="4" fill="#F3E3CC"/>
+<rect x="118" y="214" width="164" height="68" fill="#DCC7A6"/><circle cx="168" cy="166" r="20" fill="#D9AE8E"/><path d="M140 240 q4 -44 28 -46 q24 2 28 46 z" fill="#9F86C4"/><path d="M150 160 q2 -22 18 -22 q18 0 18 22 q-8 -10 -18 -10 q-10 0 -18 10z" fill="#EDEBE6"/>
+<circle cx="234" cy="160" r="22" fill="#E7B597"/><path d="M204 246 q4 -48 30 -50 q26 2 30 50 z" fill="#7FB08A"/><path d="M212 156 q2 -22 22 -24 q22 2 22 24 q-8 -12 -22 -12 q-14 0 -22 12z" fill="#7A5644"/>
+<circle cx="200" cy="200" r="13" fill="#F4CDB0"/><path d="M186 252 q2 -34 14 -36 q12 2 14 36 z" fill="#F2B56B"/>
+<rect x="300" y="250" width="34" height="56" rx="10" fill="#CFC2EA"/><circle cx="306" cy="232" r="14" fill="#F2A08D"/><circle cx="328" cy="222" r="12" fill="#FFD27A"/><circle cx="318" cy="240" r="11" fill="#E8836F"/><rect x="0" y="306" width="400" height="114" fill="#E9C3A6"/>`];
+function splash(){
+  const art=$('#spArt'),phr=$('#phr'),dots=$('#spDots');
+  art.innerHTML=ART.map((a,i)=>`<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid slice" class="${i?'':'on'}" aria-hidden="true">${SKY}${a}</svg>`).join('');
+  dots.innerHTML=PHR.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+  let i=0,done=false;
+  const show=k=>{phr.classList.add('fade');setTimeout(()=>{phr.textContent=PHR[k];phr.classList.remove('fade')},380);art.querySelectorAll('svg').forEach((s,j)=>s.classList.toggle('on',j===k));dots.querySelectorAll('i').forEach((d,j)=>d.classList.toggle('on',j===k))};
+  const spTimer=setInterval(()=>{i++;if(i>=PHR.length){exit();return}show(i)},1500);
+  const exit=()=>{if(done)return;done=true;clearInterval(spTimer);const s=$('#splash');s.classList.add('out');setTimeout(()=>{s.hidden=true},520)};
+  $('#splash').addEventListener('click',exit);
+  $('#splash').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Escape'){e.preventDefault();exit()}});
+}
+
+/* ---------- state ---------- */
+const TYPES={pills:['Таблетки','pill','p-g'],motor:['Моторика','hand','p-a'],room:['Комнаты','house','p-n'],gps:['GPS','map-pin','p-b'],watch:['Часы','watch','p-v']};
+const STAT={attention:['Требует внимания','p-r'],done:['Выполнено','p-g'],missed:['Пропущено','p-a']};
+const SEED=[
+  ['h1',0,'09:16','pills','Утренний приём: выпила','Мемантин 10 мг, Аспирин Кардио 100 мг','done',1,1],
+  ['h2',0,'09:14','motor','Тест моторики при взятии таблетки','Захват уверенный, лёгкий тремор правой руки','done',1,1],
+  ['h3',0,'08:30','room','Проснулась, вышла из спальни','Камера «Спальня»','done',0,0],
+  ['h4',0,'08:52','room','Входная дверь открыта','Курьер с продуктами, 3 мин','done',1,0],
+  ['h5',0,'11:40','gps','Прогулка в геозоне','1,2 км, вернулась домой','done',0,0],
+  ['h6',0,'12:48','watch','Часы сняты с руки','Лежат в спальне на тумбочке','attention',2,0],
+  ['h7',0,'13:00','room','Мало воды','Выпито 0,9 л из 1,5 л','attention',2,0],
+  ['h8',1,'19:20','room','Признаки беспокойства','Синдром заката, ходьба по коридору 14 мин','done',3,0,'Помог голос Анны в спальне, успокоилась за 12 минут'],
+  ['h9',1,'20:07','pills','Вечерний приём: выпила','Мемантин, Мелатонин','done',1,1],
+  ['h10',1,'14:22','pills','Дневной приём: выплюнула','Донепезил 5 мг','missed',3,1,'Сказать врачу: третий отказ от донепезила за неделю'],
+  ['h11',1,'16:10','watch','Пульс 104 после прогулки','Через 15 минут нормализовался до 76','done',2,0],
+  ['h12',1,'09:05','pills','Утренний приём: выпила','Мемантин, Аспирин Кардио','done',1,1],
+  ['h13',2,'20:15','pills','Вечерний приём: выпила','Мемантин, Мелатонин','done',1,1],
+  ['h14',2,'18:50','room','Раздражение, отказ от ужина','Свет в гостиной был выключен','done',2,0],
+  ['h15',2,'14:03','pills','Дневной приём: выпила','Донепезил 5 мг','done',1,1],
+  ['h16',2,'10:30','gps','Вышла за геозону на 6 минут','Дошла до остановки, вернулась сама','done',3,0],
+  ['h17',2,'14:05','motor','Тест моторики','Захват 4,8 с, тремор лёгкий','done',1,1]];
+const seedHist=()=>SEED.map(s=>({id:s[0],ts:T(s[1],s[2]),type:s[3],title:s[4],sub:s[5],status:s[6],sev:s[7],clip:!!s[8],note:s[9]||'',saved:!!s[9]}));
+const docSvg0=(head,lines,sign)=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#fffdf8"/><rect x="20" y="20" width="260" height="50" rx="4" fill="#eaf2f8"/><text x="32" y="51" font-family="Arial" font-size="17" font-weight="700" fill="#2b4a63">${head}</text>${lines.map((l,i)=>`<text x="32" y="${106+i*30}" font-family="Arial" font-size="13" fill="#333">${l}</text>`).join('')}<text x="32" y="362" font-family="Arial" font-size="12" fill="#666">${sign}</text><path d="M190 350 q15 -22 30 0 t30 0" stroke="#2b4a63" fill="none" stroke-width="2"/></svg>`);
+const DOCP=new Map();const docSvg=(a,b,c)=>{const s=docSvg0(a,b,c);DOCP.set(s,[a,b,c]);return s};
+const dsrc=d=>{const p=DOCP.get(d.src),L=window.ayalaT;return p&&L&&window.ayalaLang()!=='ru'?docSvg0(L(p[0]),p[1].map(L),L(p[2])):d.src};
+const SEED_DOCS=[
+  {id:'d1',src:docSvg('Невролог: назначения',['1. Мемантин 10 мг — утром и вечером','2. Донепезил 5 мг — днём после еды','3. Вода не менее 1,5 л в день','4. Прогулки 30–40 минут ежедневно','5. Вечером мягкий свет, без ТВ','6. Повторный приём через 3 месяца'],'Невролог Иванова Е. А.'),doc:'Невролог Иванова Е. А.',date:T(23,'10:00'),sample:true},
+  {id:'d2',src:docSvg('Терапевт: контроль',['1. Аспирин Кардио 100 мг утром','2. Давление утром и вечером','3. Пульс выше 100 — сообщить','4. Мелатонин 3 мг за час до сна','5. Анализ крови через месяц'],'Терапевт Ахметов Р. С.'),doc:'Терапевт Ахметов Р. С.',date:T(38,'10:00'),sample:true}];
+const saved=store.get('tz-v2')||{};
+const S={
+  tab:'home',resp:{kind:'video',slot:'d',since:Date.now()},mode:'rec',playing:true,vpanel:false,vplay:null,
+  msg:{mode:'voice',rec:'idle',sec:0,text:'',sent:null},
+  notes:[
+    {id:'n1',hid:'h6',type:'watch',title:'Часы сняты с руки',sub:'Спальня, на тумбочке · 12:48',sev:2},
+    {id:'n2',hid:'h7',type:'room',title:'Мало воды с утра',sub:'Выпито 0,9 л из 1,5 л · 13:00',sev:2},
+    {id:'n3',hid:'h2',type:'motor',title:'Моторика: лёгкий тремор',sub:'Правая рука, захват 4,2 с · клип',sev:1},
+    {id:'n4',hid:'h5',type:'gps',title:'Прогулка в геозоне завершена',sub:'1,2 км · вернулась в 11:40',sev:0}],
+  lastRes:null,
+  hist:saved.hist||seedHist(),
+  hv:'all',sort:'imp',ftype:'all',fstat:'all',q:'',
+  dev:'watch',watch:{on:true,hr:72,bat:67,steps:3240},
+  room:'kitchen',kcfg:2,bedPlay:false,cells:18,beacon:false,out:false,
+  schedule:[
+    {id:'m',label:'Утро',time:'09:00',meds:'Мемантин 10 мг, Аспирин Кардио 100 мг',st:'taken',at:'09:16'},
+    {id:'d',label:'День',time:'14:00',meds:'Донепезил 5 мг',st:'wait'},
+    {id:'e',label:'Вечер',time:'20:00',meds:'Мемантин 10 мг, Мелатонин 3 мг',st:'wait'}],
+  care:'ai',checks:[false,false,false,false,false],
+  incidents:[{t:'Вчера, 19:24',txt:'Тревога, хотела «идти домой». Успокоилась за 12 минут после голоса дочери в спальне.'},{t:dayName(3)+', 18:50',txt:'Раздражение, отказ от ужина. Свет в гостиной был выключен.'}],
+  phrases:[{text:'Мама, доброе утро, выпей таблетку и запей водой',room:'Кухня'},{text:'Я рядом, всё хорошо, не переживай',room:'Спальня'},{text:'Мамочка, пора ложиться. Я приеду завтра утром',room:'Спальня'},{text:'Не выходи пока из дома, я скоро позвоню',room:'Коридор'}],
+  gen:false,studioPlay:-1,diary:{mood:3,sleep:7.5,app:2,comfort:4},
+  remi:0,remiAns:null,remiHint:false,memo:{pairs:4,cards:[],open:[],done:[],moves:0,lock:false},
+  docs:(saved.docs||[]).concat(SEED_DOCS.filter(d=>!(saved.gone||[]).includes(d.id))),gone:saved.gone||[],
+  inv:saved.inv||[{id:'i1',name:'Сергей, сын',rights:'full',active:true,code:'S3RG-7Q2K'},{id:'i2',name:'Ольга, сестра мамы',rights:'imp',active:false,code:'OLGA-4M8D'}],
+  invNew:{name:'',rights:'imp'},invLast:null,sheet:null,sent:false
+};
+const persist=()=>{const r=store.set('tz-v2',{hist:S.hist,inv:S.inv,docs:S.docs.filter(d=>!d.sample),gone:S.gone});if(!r)store.set('tz-v2',{hist:S.hist,inv:S.inv,gone:S.gone})};
+const taken=()=>S.schedule.filter(s=>s.st==='taken').length;
+const addHist=e=>{const h=Object.assign({id:'h'+uid(),ts:Date.now(),status:'done',sev:1,clip:false,note:'',saved:false},e);S.hist.unshift(h);persist();return h};
+let tmr={};
+
+/* ---------- scenes ---------- */
+function sceneSide(st){
+  let cells='';
+  for(let r=0;r<2;r++)for(let c=0;c<7;c++){const empty=(r*7+c)<4;cells+=`<rect x="${10+c*16.5}" y="${10+r*20}" width="13" height="16" rx="3" fill="${empty?'#8d958e':['#f1d9a8','#cfe3f0','#f3c9c0','#d8e9cf'][(c+r)%4]}" opacity="${empty?.6:1}"/>`}
+  return `<svg class="sc" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="sw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b7268"/><stop offset="1" stop-color="#4c5249"/></linearGradient><linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a07c58"/><stop offset="1" stop-color="#6f523a"/></linearGradient></defs>
+  <rect width="360" height="225" fill="url(#sw)"/><rect x="262" y="12" width="84" height="74" rx="4" fill="#97a7a3"/><rect x="262" y="12" width="84" height="74" rx="4" fill="none" stroke="#5a625b" stroke-width="5"/><line x1="304" y1="12" x2="304" y2="86" stroke="#5a625b" stroke-width="4"/>
+  <rect y="128" width="360" height="97" fill="url(#st)"/><rect y="126" width="360" height="5" fill="#b8936b"/><ellipse cx="135" cy="146" rx="78" ry="7" fill="#000" opacity=".22"/>
+  <g transform="translate(66,78)"><rect width="138" height="62" rx="9" fill="#e9ece7"/>${cells}<rect x="0" y="54" width="138" height="8" rx="4" fill="#c9cec8"/></g>
+  <path d="M220 82 L252 82 L248 145 L224 145 Z" fill="#d9ecf3" fill-opacity=".4" stroke="#e8f3f7" stroke-opacity=".7" stroke-width="2"/><path d="M222 104 L250 104 L248 145 L224 145 Z" fill="#a9d1e2" opacity=".55"/>
+  <g class="hand"><rect x="292" y="128" width="90" height="34" rx="16" fill="${st==='missed'?'#7c6aa3':'#6d86a6'}"/><ellipse cx="282" cy="140" rx="24" ry="14" fill="#e3b59a"/><ellipse cx="266" cy="136" rx="10" ry="6" fill="#d9a68b"/></g>
+  <g class="sway"><rect x="-30" y="176" width="110" height="36" rx="17" fill="#6d86a6"/><ellipse cx="88" cy="190" rx="26" ry="14" fill="#e3b59a"/></g></svg>`}
+function sceneMotor(){
+  let cells='';const lids=['#f1d9a8','#cfe3f0','#f3c9c0','#d8e9cf'];
+  for(let r=0;r<2;r++)for(let c=0;c<4;c++){const open=r===0&&c===1;cells+=open?`<rect x="${12+c*42}" y="${12+r*36}" width="34" height="28" rx="6" fill="#cfd4ce"/>`:`<rect x="${12+c*42}" y="${12+r*36}" width="34" height="28" rx="6" fill="${lids[(c+r)%4]}"/><rect x="${12+c*42}" y="${12+r*36}" width="34" height="6" rx="3" fill="#fff" opacity=".45"/>`}
+  return `<svg class="sc" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="mw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f665c"/><stop offset="1" stop-color="#474d44"/></linearGradient><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a88360"/><stop offset="1" stop-color="#6f523a"/></linearGradient></defs>
+  <rect width="360" height="225" fill="url(#mw)"/><rect y="118" width="360" height="107" fill="url(#mt)"/><rect y="116" width="360" height="5" fill="#bf9a72"/>
+  <ellipse cx="128" cy="168" rx="100" ry="9" fill="#000" opacity=".22"/><g transform="translate(40,80)"><rect width="184" height="86" rx="12" fill="#eceee9"/>${cells}</g><rect x="96" y="60" width="34" height="30" rx="6" fill="#cfe3f0" transform="rotate(-28 96 90)"/>
+  <ellipse cx="276" cy="168" rx="26" ry="6" fill="#000" opacity=".2"/><path d="M254 74 L298 74 L292 166 L260 166 Z" fill="#d9ecf3" fill-opacity=".35" stroke="#eef6f9" stroke-opacity=".7" stroke-width="2"/><path d="M256 104 L296 104 L292 166 L260 166 Z" fill="#a9d1e2" opacity=".55"/>
+  <g class="mpill"><ellipse cx="113" cy="106" rx="8" ry="5" fill="#fff"/><ellipse cx="113" cy="105" rx="6" ry="3" fill="#f6f6f6"/></g>
+  <g class="mhand"><g class="trem"><rect x="150" y="46" width="160" height="40" rx="20" fill="#6d86a6" transform="rotate(-32 150 66)"/><ellipse cx="140" cy="82" rx="28" ry="18" fill="#e3b59a" transform="rotate(-25 140 82)"/><rect x="108" y="92" width="26" height="9" rx="4.5" fill="#d9a68b" transform="rotate(-40 108 96)"/><rect x="116" y="98" width="22" height="9" rx="4.5" fill="#e3b59a" transform="rotate(-70 120 102)"/></g></g></svg>`}
+function sceneWide(){return `<svg class="sc" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice"><rect width="360" height="225" fill="#5f6a63"/><rect y="150" width="360" height="75" fill="#7c6b58"/>
+  <rect x="34" y="26" width="92" height="76" rx="4" fill="#a9b9b4"/><rect x="34" y="26" width="92" height="76" rx="4" fill="none" stroke="#4d5650" stroke-width="5"/><line x1="80" y1="26" x2="80" y2="102" stroke="#4d5650" stroke-width="4"/>
+  <rect x="282" y="40" width="58" height="118" rx="6" fill="#d9dcd6"/><line x1="282" y1="88" x2="340" y2="88" stroke="#b4b8b1" stroke-width="2"/><rect x="150" y="70" width="110" height="10" rx="3" fill="#8b9a93"/><rect x="156" y="52" width="16" height="18" rx="3" fill="#c96f4a"/>
+  <ellipse cx="170" cy="182" rx="92" ry="10" fill="#000" opacity=".2"/><rect x="80" y="150" width="180" height="12" rx="4" fill="#a07c58"/><rect x="92" y="162" width="8" height="40" fill="#6f523a"/><rect x="240" y="162" width="8" height="40" fill="#6f523a"/><rect x="118" y="138" width="44" height="13" rx="3" fill="#e9ece7"/>
+  <g class="sway"><path d="M200 152 Q206 104 236 100 Q266 104 270 152 Z" fill="#7e8fb0"/><circle cx="236" cy="82" r="18" fill="#e3b59a"/><path d="M218 80 Q220 60 236 60 Q254 60 254 80 Q246 70 236 70 Q224 70 218 80 Z" fill="#e7e5e0"/></g></svg>`}
+function sceneBed(){return `<svg class="sc" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice"><rect width="360" height="225" fill="#4f5866"/><rect y="160" width="360" height="65" fill="#665a50"/><rect x="226" y="20" width="96" height="84" rx="4" fill="#3c4452"/><rect x="226" y="20" width="44" height="84" fill="#8a7f9a" opacity=".6"/><rect x="282" y="20" width="40" height="84" fill="#8a7f9a" opacity=".6"/>
+  <rect x="40" y="96" width="20" height="86" rx="6" fill="#7a6553"/><rect x="40" y="128" width="190" height="44" rx="10" fill="#d7d2c8"/><rect x="40" y="118" width="190" height="34" rx="12" fill="#8fa3b9"/><ellipse cx="78" cy="122" rx="28" ry="13" fill="#ece8e0"/><circle cx="84" cy="114" r="12" fill="#e3b59a"/><path d="M72 112 Q76 98 88 101 Q96 104 95 112 Z" fill="#e7e5e0"/>
+  <rect x="244" y="130" width="54" height="44" rx="5" fill="#7a6553"/><rect x="262" y="104" width="22" height="26" rx="9" fill="#2d3138"/><ellipse cx="273" cy="106" rx="10" ry="3" fill="#7ee08a" opacity=".9"/></svg>`}
+function sceneDoor(){return `<svg class="sc" viewBox="0 0 360 225" preserveAspectRatio="xMidYMid slice"><rect width="360" height="225" fill="#6a6f68"/><path d="M0 225 L80 150 L280 150 L360 225 Z" fill="#7d6c5b"/><rect x="140" y="34" width="84" height="118" rx="3" fill="#8b6b50"/><rect x="146" y="40" width="72" height="106" rx="2" fill="#9c7a5c"/><circle cx="208" cy="98" r="4" fill="#e1c58f"/>
+  <rect x="150" y="160" width="64" height="18" rx="4" fill="#5d7a6a"/><rect x="44" y="40" width="8" height="112" fill="#4d4a44"/><path d="M34 46 Q26 90 36 124 L60 124 Q66 86 58 46 Z" fill="#40546e"/><rect x="276" y="96" width="48" height="56" rx="4" fill="#857565"/></svg>`}
+const SCN={side:sceneSide,motor:sceneMotor,wide:sceneWide,bed:sceneBed,door:sceneDoor};
+function player(o){
+  const live=o.mode!=='rec',ctl=!!o.ctl;
+  return `<div class="cam ${ctl&&!S.playing?'paused':''}" ${ctl?'id="mainCam"':''}>${SCN[o.scene](o.st)}<div class="ov"><span class="rec"><i></i>${live?'Эфир':'Запись'}</span><span>${esc(o.name)}</span><span data-clock>${nowHM()}</span></div>${live?(o.tag?`<div class="tag">${esc(o.tag)}</div>`:''):`${ctl&&!S.playing?`<button class="bigplay" data-a="pp" aria-label="Воспроизвести">${I('play')}</button>`:''}<div class="prog">${ctl?`<button class="pp" data-a="pp" aria-label="${S.playing?'Пауза':'Воспроизвести'}">${I(S.playing?'pause':'play')}</button>`:I('play')}<div class="bar"><b data-recbar></b></div><span data-rectime>00:00 / 00:15</span></div>`}</div>`}
+const wave=(n=18,still)=>`<div class="wave ${still?'still':''}">${Array.from({length:n},(_,i)=>`<i style="animation-delay:${(i*73%600)/1000}s;${still?'height:'+(25+(i*37%70))+'%':''}"></i>`).join('')}</div>`;
+const AVA=`<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#DCEBDD"/><path d="M10 64 Q12 44 32 42 Q52 44 54 64 Z" fill="#7E8FB0"/><path d="M26 44 L32 52 L38 44 Z" fill="#fff"/><circle cx="32" cy="28" r="13" fill="#E3B59A"/><path d="M18 27 Q18 12 32 12 Q46 12 46 27 Q41 18 32 18 Q23 18 18 27 Z" fill="#E9E7E2"/><circle cx="46" cy="20" r="6" fill="#E9E7E2"/><circle cx="27" cy="29" r="3.2" fill="none" stroke="#5b5b5b" stroke-width="1.2"/><circle cx="37" cy="29" r="3.2" fill="none" stroke="#5b5b5b" stroke-width="1.2"/><path d="M28 35 Q32 38 36 35" stroke="#9a5b4b" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>`;
+
+/* ---------- home ---------- */
+function vHome(){
+  const t=taken(),w=S.watch,next=S.schedule.find(s=>s.st==='wait');
+  let h=`<div class="card"><div class="prof"><div class="ava">${AVA}</div><div><h2>Мама</h2><div class="mut small">Галина Петровна, 78 лет</div><div class="row" style="gap:6px;margin-top:6px;flex-wrap:wrap"><span class="pill ${S.out?'p-r':'p-g'}">${I(S.out?'triangle-alert':'house')}${S.out?'Вне геозоны':'Дома · Кухня'}</span><span class="pill ${w.on?'p-v':'p-a'}">${I('watch')}${w.on?'Часы на руке':'Часы сняты'}</span></div></div></div>
+  <div class="stats"><div class="stat"><b>7 ч 40 м</b><span>Сон</span></div><div class="stat"><b>${t} из 3</b><span>Таблетки</span><div class="meter" style="margin-top:6px"><b style="width:${t/3*100}%"></b></div></div><div class="stat"><b style="color:${w.hr>100?'var(--r)':'inherit'}">${w.on?w.hr:'—'} уд/мин</b><span>Пульс с часов</span></div></div></div>
+  <div class="two" style="margin-bottom:14px"><button class="btn b-line b-sm" data-a="sim" data-v="video">${I('video')}Подход с видео</button><button class="btn b-line b-sm" data-a="sim" data-v="novideo">${I('video-off')}Подход без видео</button></div>`;
+  if(S.resp)h+=respCard();
+  else if(S.lastRes){const ok=S.lastRes.st==='done';h+=`<div class="saved ${ok?'':'no'}"><div class="ic" style="background:#fff;color:${ok?'var(--g)':'var(--r)'}">${I('database')}</div><div style="flex:1"><b>Сохранено в историю${S.lastRes.clip?' с видеофрагментом':''}</b><div class="small mut">${S.lastRes.t} · ${S.lastRes.slot} · ${ok?'выпила':'не выпила'}</div></div><button class="x" data-a="go" data-v="hist" aria-label="Открыть историю">${I('chevron-right')}</button></div>`}
+  h+=`<div class="sec">Уведомления<small>${S.notes.length?S.notes.length+' новых':''}</small></div>`;
+  if(S.notes.length){h+=`<div class="hint">${I('move-horizontal')}Свайп вправо — отметить, влево — скрыть</div>`+S.notes.map(n=>{const ty=TYPES[n.type];return `<div class="swwrap" data-id="${n.id}"><div class="swbg"><span class="r">${I('check')}Отмечено</span><span class="l">Скрыто${I('eye-off')}</span></div><div class="swc ${n.sev>=3?'sev3':n.sev===2?'sev2':''}"><span class="ic s ${ty[2]}">${I(ty[1])}</span><div class="grow"><b style="font-weight:500">${esc(n.title)}</b><small>${esc(n.sub)}</small></div>${n.sev>=2?`<span class="pill ${n.sev>=3?'p-r':'p-a'}">${n.sev>=3?'Срочно':'Важно'}</span>`:''}</div></div>`}).join('')}
+  else h+=`<div class="card empty">${I('shield-check')}<div style="margin-top:8px"><b style="color:var(--ink)">Всё спокойно</b><br>${next?'Следующий приём: '+next.label.toLowerCase()+', '+next.time:'Все приёмы на сегодня отмечены'}</div></div>`;
+  return h;
+}
+function respCard(){
+  const r=S.resp,sl=S.schedule.find(s=>s.id===r.slot),m=S.msg;
+  let h=`<div class="card resp" id="respCard"><div class="alhead"><div class="ic" style="background:var(--rs);color:var(--r)">${I('hand')}</div><div style="flex:1"><h2>Подошла к столу с таблетками</h2><div class="mut small"><span data-ago>1 мин назад</span> · ${sl.label}, ${sl.time} · ${esc(sl.meds)}</div></div></div>`;
+  if(r.kind==='video'){
+    h+=player({scene:S.mode==='rec'?'motor':'side',name:S.mode==='rec'?'Моторика · крупно':'Боковая · Кухня',mode:S.mode,ctl:true})+`<div class="seg" style="margin-top:10px"><button class="${S.mode==='rec'?'on':''}" data-a="mode" data-v="rec">Видео моторики, 15 с</button><button class="${S.mode==='live'?'on':''}" data-a="mode" data-v="live">Прямой эфир</button></div>
+    <div class="motor"><div><b>Уверенный</b>захват</div><div><b>Лёгкий</b>тремор, 4 Гц</div><div><b>4,2 с</b>до глотка</div></div>
+    <button class="voice" data-a="vpanel" aria-expanded="${S.vpanel}">${I('volume-2')}Воспроизвести голос близкого</button>`;
+    if(S.vpanel){h+=S.vplay?`<div class="vpanel" style="padding:14px"><div class="row">${wave()}<button class="x" data-a="stopv" aria-label="Остановить" style="margin-left:auto">${I('square')}</button></div><div style="font-weight:600;margin-top:8px">${S.vplay.done?'Воспроизведено':'Воспроизводится на колонке (Кухня)…'}</div><div class="mut small">«${esc(S.vplay.text)}» · голос дочери</div></div>`:`<div class="vpanel">${S.phrases.slice(0,2).map((p,i)=>`<button class="vopt" data-a="say" data-i="${i}">${I('play')}«${esc(p.text)}»</button>`).join('')}<button class="vopt" data-a="tomsg">${I('mic')}Записать свою фразу</button></div>`}
+  }else{
+    h+=`<div class="novid"><div class="ic" style="background:#fff;color:var(--mut)">${I('video-off')}</div><div><b>Видео не записано</b><div class="small mut">Боковая камера офлайн с 13:52. Отправьте маме сообщение на колонку и часы.</div></div></div>`;
+  }
+  if(r.kind!=='video'||S.msgOpen)h+=msgBlock();
+  h+=`<div class="decide"><button class="btn b-g" data-a="mark" data-v="done">${I('circle-check')}Выпила</button><button class="btn b-r" data-a="mark" data-v="missed">${I('circle-x')}Не выпила / выплюнула</button></div></div>`;
+  return h;
+}
+function msgBlock(){
+  const m=S.msg;let h=`<div style="margin-top:14px"><div class="row between" style="margin-bottom:8px"><h3>Сообщение-напоминание</h3><span class="pill p-n">Колонка + часы</span></div>`;
+  if(m.sent)return h+`<div class="saved" style="margin:0"><div class="ic" style="background:#fff;color:var(--g)">${I('check-check')}</div><div class="small"><b>Воспроизведено на колонке «Кухня» в ${m.sent.t}</b><br>${m.sent.voice?'Голосовое, 0:'+pad(m.sent.sec):'«'+esc(m.sent.text)+'»'} · дублировано на часы. Демо-режим.</div></div><button class="btn b-line b-sm" style="margin-top:8px" data-a="msgNew">${I('rotate-ccw')}Новое сообщение</button></div>`;
+  h+=`<div class="seg"><button class="${m.mode==='voice'?'on':''}" data-a="msgMode" data-v="voice">Голосовое</button><button class="${m.mode==='text'?'on':''}" data-a="msgMode" data-v="text">Текст</button></div>`;
+  if(m.mode==='voice'){
+    if(m.rec==='done')h+=`<div class="vpanel" style="margin-top:10px;padding:12px"><div class="row"><button class="vbtn" data-a="recPlay" aria-label="Прослушать" style="background:#fff">${I('play')}</button>${wave(16,true)}<b style="margin-left:auto;font-variant-numeric:tabular-nums">0:${pad(m.sec)}</b></div></div><div class="two" style="margin-top:10px"><button class="btn b-line b-sm" data-a="recAgain">${I('rotate-ccw')}Перезаписать</button><button class="btn b-g b-sm" data-a="msgSend">${I('send')}Отправить</button></div>`;
+    else h+=`<div style="text-align:center;margin-top:8px"><button class="recbtn ${m.rec==='rec'?'on':''}" data-a="rec" aria-label="${m.rec==='rec'?'Остановить запись':'Начать запись'}">${I(m.rec==='rec'?'square':'mic')}</button><div class="small ${m.rec==='rec'?'':'mut'}" style="margin-top:10px;font-variant-numeric:tabular-nums" id="recSec">${m.rec==='rec'?'Идёт запись · 0:'+pad(m.sec):'Нажмите, чтобы записать голосовое'}</div><div class="small mut" style="font-size:13px">${MIC?'Запись с микрофона этого устройства':'В прототипе запись имитируется'}</div></div>`;
+  }else{
+    const Q=['Мама, выпей таблетку и запей водой','Таблетка в открытой ячейке, слева','Я позвоню через 5 минут'];
+    h+=`<div class="qchips">${Q.map((q,i)=>`<button class="chip" data-a="qmsg" data-i="${i}">${q}</button>`).join('')}</div><form id="msgForm" class="row" style="gap:8px"><input type="text" id="msgText" placeholder="Своё сообщение" value="${esc(m.text)}" aria-label="Текст сообщения"><button class="vbtn" type="submit" aria-label="Отправить" style="background:var(--g);color:#fff;height:48px;width:48px">${I('send')}</button></form>`;
+  }
+  return h+'</div>';
+}
+
+/* ---------- history ---------- */
+const SORTS=[['imp','Сначала важные'],['type','По типу'],['status','По статусу'],['new','Сначала новые'],['old','Сначала старые']];
+function vHist(){
+  const sv=S.hist.filter(x=>x.saved).length;
+  return `<div class="seg"><button class="${S.hv==='all'?'on':''}" data-a="hv" data-v="all">Все события · ${S.hist.length}</button><button class="${S.hv==='saved'?'on':''}" data-a="hv" data-v="saved">Сохранённые · ${sv}</button></div>
+  <label class="search">${I('search')}<input type="search" id="hq" placeholder="Поиск: таблетки, дверь, пульс…" value="${esc(S.q)}" aria-label="Поиск по истории"></label>
+  <div class="flab">Сортировка</div><div class="chips">${SORTS.map(s=>`<button class="chip ${S.sort===s[0]?'on':''}" data-a="sort" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>
+  <div class="flab">Тип события</div><div class="chips"><button class="chip ${S.ftype==='all'?'on':''}" data-a="ftype" data-v="all">Все</button>${Object.entries(TYPES).map(([k,t])=>`<button class="chip ${S.ftype===k?'on':''}" data-a="ftype" data-v="${k}">${I(t[1])}${t[0]}</button>`).join('')}</div>
+  <div class="flab">Статус</div><div class="chips"><button class="chip ${S.fstat==='all'?'on':''}" data-a="fstat" data-v="all">Любой</button>${Object.entries(STAT).map(([k,t])=>`<button class="chip ${S.fstat===k?'on':''}" data-a="fstat" data-v="${k}">${t[0]}</button>`).join('')}</div>
+  <div id="hlist"></div>`;
+}
+function histList(){
+  const q=S.q.trim().toLowerCase();
+  let L=S.hist.filter(x=>(S.hv!=='saved'||x.saved)&&(S.ftype==='all'||x.type===S.ftype)&&(S.fstat==='all'||x.status===S.fstat)&&(!q||(x.title+' '+x.sub+' '+x.note+' '+TYPES[x.type][0]+' '+(window.ayalaT?[x.title,x.sub,x.note,TYPES[x.type][0]].map(window.ayalaT).join(' '):'')).toLowerCase().includes(q)));
+  const sev=x=>x.sev+(x.status==='attention'?1.5:x.status==='missed'?.5:0);
+  const SO={attention:0,missed:1,done:2},TO=Object.keys(TYPES);
+  L.sort((a,b)=>S.sort==='old'?a.ts-b.ts:S.sort==='imp'?(sev(b)-sev(a))||b.ts-a.ts:S.sort==='type'?(TO.indexOf(a.type)-TO.indexOf(b.type))||b.ts-a.ts:S.sort==='status'?(SO[a.status]-SO[b.status])||b.ts-a.ts:b.ts-a.ts);
+  if(!L.length)return `<div class="card empty" style="margin-top:14px">${I(S.hv==='saved'?'star':'search-x')}<div style="margin-top:8px">${S.hv==='saved'&&!q?'Здесь будут закреплённые эпизоды и заметки. Нажмите звёздочку у события.':'Ничего не найдено. Измените фильтры или запрос.'}</div><button class="btn b-line b-sm" style="margin-top:12px;width:auto" data-a="hreset">Сбросить фильтры</button></div>`;
+  const grp=x=>S.sort==='type'?TYPES[x.type][0]:S.sort==='status'?STAT[x.status][0]:S.sort==='imp'?(sev(x)>=3?'Тревожные':sev(x)>=2?'Важные':'Обычные'):dayKey(x.ts);
+  let h='',cur=null,cnt={};L.forEach(x=>{const g=grp(x);cnt[g]=(cnt[g]||0)+1});
+  L.forEach(x=>{const g=grp(x);if(g!==cur){cur=g;h+=`<div class="hgrp"><span>${g}</span><span>${cnt[g]}</span></div>`}
+    const ty=TYPES[x.type],st=STAT[x.status];
+    h+=`<div class="hi ${x.sev>=3?'sev3':x.sev===2?'sev2':''}" data-a="hopen" data-v="${x.id}" role="button" tabindex="0"><span class="ic s ${ty[2]}">${I(ty[1])}</span><div><div class="tt">${esc(x.title)}</div><small>${esc(x.sub)}</small><div class="meta"><span class="pill ${st[1]}">${st[0]}</span><span class="small mut">${fmtTs(x.ts)}</span>${x.clip?`<span class="pill p-n">${I('video')}15 с</span>`:''}</div>${x.note?`<div class="nt">${esc(x.note)}</div>`:''}</div><button class="star ${x.saved?'on':''}" data-a="star" data-v="${x.id}" aria-label="${x.saved?'Убрать из сохранённых':'Сохранить'}">${I('star')}</button></div>`});
+  return h;
+}
+function renderHist(){const el=$('#hlist');if(el){el.innerHTML=histList();icons()}}
+
+/* ---------- devices ---------- */
+function vDev(){
+  const segs=[['watch','Часы'],['disp','Диспенсер'],['cams','Камеры'],['gps','GPS']];
+  let h=`<div class="seg" style="margin-bottom:14px">${segs.map(s=>`<button class="${S.dev===s[0]?'on':''}" data-a="dev" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>`;
+  return h+({watch:dWatch,disp:dDisp,cams:dCams,gps:dGps})[S.dev]();
+}
+function watchSvg(){
+  const w=S.watch,hi=w.hr>100,on=w.on,bat=w.bat/100*2*Math.PI*58;
+  return `<svg viewBox="0 0 140 190" aria-label="Часы"><rect x="40" y="0" width="60" height="40" rx="10" fill="#8C9A92"/><rect x="40" y="150" width="60" height="40" rx="10" fill="#8C9A92"/><rect x="14" y="26" width="112" height="138" rx="34" fill="#2A2F2C"/><rect x="124" y="70" width="8" height="24" rx="4" fill="#4A514D"/><rect x="22" y="34" width="96" height="122" rx="28" fill="${on?'#11161A':'#1E2326'}"/>
+  <circle cx="70" cy="95" r="52" fill="none" stroke="#2B3237" stroke-width="5"/><circle cx="70" cy="95" r="52" fill="none" stroke="${w.bat<20?'#E57373':'#7EE08A'}" stroke-width="5" stroke-linecap="round" stroke-dasharray="${bat*52/58} 400" transform="rotate(-90 70 95)" opacity="${on?1:.35}"/>
+  ${on?`<text x="70" y="88" text-anchor="middle" font-size="26" font-weight="600" fill="#fff" font-family="Golos Text,sans-serif" data-wclock>${nowHM()}</text><g transform="translate(46,104)"><path class="hb" d="M8 14 L1 7 a4 4 0 0 1 7 -5 a4 4 0 0 1 7 5 z" fill="${hi?'#FF6B6B':'#FF8FA3'}"/></g><text x="66" y="118" font-size="17" font-weight="600" fill="${hi?'#FF6B6B':'#fff'}" font-family="Golos Text,sans-serif">${w.hr}</text>`:`<text x="70" y="92" text-anchor="middle" font-size="15" fill="#9AA3A0" font-family="Golos Text,sans-serif">Не на руке</text><text x="70" y="112" text-anchor="middle" font-size="13" fill="#6B7572" font-family="Golos Text,sans-serif">с ${S.watch.offAt||'12:48'}</text>`}</svg>`}
+function dWatch(){
+  const w=S.watch,hi=w.hr>100;
+  return `<div class="card"><div class="watch">${watchSvg()}<div class="wrows"><h2 style="margin:0">Часы мамы</h2><span class="pill ${w.on?'p-g':'p-a'}" style="justify-self:start">${I(w.on?'circle-check':'triangle-alert')}${w.on?'На руке · подключены':'Сняты с руки'}</span>
+  <div class="wrow"><span class="mut">Заряд</span><b>${w.bat}% · ~2 дня</b></div><div class="wrow"><span class="mut">Пульс</span><b style="color:${hi?'var(--r)':'inherit'}">${w.on?w.hr+' уд/мин':'—'}</b></div><div class="wrow"><span class="mut">Шаги</span><b>${w.steps.toLocaleString('ru')}</b></div><div class="wrow"><span class="mut">Связь</span><b>Bluetooth + LTE</b></div></div></div></div>
+  <div class="two" style="margin-bottom:14px"><button class="btn b-gs" data-a="wConfirm">${I('pill')}Приём подтверждён с запястья</button><button class="btn b-r" data-a="wSos">${I('siren')}Нажата SOS на часах</button></div>
+  <div class="card"><h3 style="margin-bottom:4px">Симулятор данных с часов</h3><div class="small mut" style="margin-bottom:12px">Меняет статус, создаёт уведомления и записи в истории</div>
+  <div class="flab" style="margin-top:0">Ношение</div><div class="seg"><button class="${w.on?'on':''}" data-a="wOn" data-v="1">На руке</button><button class="${!w.on?'on':''}" data-a="wOn" data-v="0">Сняты</button></div>
+  <div class="flab">Пульс</div><div class="seg"><button class="${!hi?'on':''}" data-a="wHr" data-v="72">В норме, 72</button><button class="${hi?'on':''}" data-a="wHr" data-v="118">Повышен, 118</button></div>
+  <div class="flab">Заряд</div><div class="seg"><button class="${w.bat>=20?'on':''}" data-a="wBat" data-v="67">67%</button><button class="${w.bat<20?'on':''}" data-a="wBat" data-v="12">12%</button></div></div>
+  <div class="card list" style="padding-block:4px">${[['Пульс за день','62–96, средний 74','heart-pulse','p-r'],['Сон по часам','23:10–06:50, 2 пробуждения','moon','p-v'],['Падения','Не зафиксированы','shield-check','p-g']].map(e=>`<div class="li"><span class="ic s ${e[3]}">${I(e[2])}</span><span class="grow">${e[0]}<small>${e[1]}</small></span></div>`).join('')}</div>`;
+}
+function dDisp(){
+  const t=taken(),days=['Пн','Вт','Ср','Чт','Пт','Сб','Вс'];
+  let cells='';for(let i=0;i<28;i++){const col=i%7,row=Math.floor(i/7);cells+=`<div class="cell ${col*4+row>=28-S.cells?'f':''}"></div>`}
+  return `<div class="card"><div class="row between"><div><h2>Умный диспенсер</h2><div class="row small mut" style="gap:10px;flex-wrap:wrap"><span class="row" style="gap:4px">${I('battery-full')}92%</span><span class="row" style="gap:4px">${I('wifi')}Wi-Fi</span></div></div><span class="pill p-g">Исправен</span></div>
+  <div style="margin:14px 0 6px"><div class="dlabels">${days.map(d=>`<span>${d}</span>`).join('')}</div><div class="disp">${cells}</div></div>
+  <div class="row between small" style="margin-top:8px"><b>Заполнено ${S.cells} из 28 ячеек</b><span class="mut">${S.cells<=7?'Пора пополнить':'хватит на '+Math.floor(S.cells/3)+' дн.'}</span></div>
+  <div class="beacon ${S.beacon?'on':''}" style="margin-top:12px"><button class="btn b-as" data-a="beacon">${I(S.beacon?'volume-2':'radio')}${S.beacon?'Маяк звучит на диспенсере…':'Тестовая выдача / звуковой маяк'}</button></div></div>
+  <div class="sec">Сегодня · принято ${t} из 3</div><div class="card" style="padding-block:4px">${S.schedule.map(s=>{
+    const st=s.st==='taken'?`<span class="pill p-g">${I('check')}Выпито ${s.at}</span>`:s.st==='missed'?`<span class="pill p-r">${I('x')}Не выпила ${s.at}</span>`:`<span class="pill p-n">${I('clock')}Ожидает</span>`;
+    return `<div class="slot"><div class="tm">${s.time}<small>${s.label}</small></div><div><div style="font-weight:500;line-height:1.3">${esc(s.meds)}</div><div style="margin-top:6px">${st}</div></div>${s.st!=='wait'?`<button class="vbtn" data-a="clip" data-v="${s.id}" aria-label="Смотреть клип">${I('video')}</button>`:'<span style="width:44px"></span>'}</div>`}).join('')}</div>
+  <button class="btn b-line" data-a="toHist" data-v="pills">${I('history')}Весь журнал приёмов в истории</button>`;
+}
+function dCams(){
+  const rooms=[['kitchen','Кухня','utensils'],['bedroom','Спальня','bed'],['hall','Коридор','door-open']];
+  let h=`<div class="chips" style="margin-bottom:12px">${rooms.map(r=>`<button class="chip ${S.room===r[0]?'on':''}" data-a="room" data-v="${r[0]}">${I(r[2])}${r[1]}</button>`).join('')}</div>`;
+  if(S.room==='kitchen'){
+    h+=`<div class="seg" style="margin-bottom:12px"><button class="${S.kcfg===1?'on':''}" data-a="kcfg" data-v="1">1 камера · широкий обзор</button><button class="${S.kcfg===2?'on':''}" data-a="kcfg" data-v="2">2 камеры · + боковая</button></div>`+player({scene:'wide',name:'Обзорная · Кухня',mode:'live',tag:'Мама за столом'});
+    if(S.kcfg===2)h+=`<div style="margin-top:10px">${player({scene:'side',name:'Боковая · диспенсер',mode:'live',tag:'Руки и ячейки крупно'})}</div>`;
+    h+=`<p class="small mut" style="margin:10px 2px 0">${S.kcfg===1?'Для маленькой кухни: одна камера видит стол и диспенсер, но не моторику рук.':'Боковая камера снимает руки крупно: из неё ИИ делает видео моторики и подтверждает приём.'}</p>`;
+  }else if(S.room==='bedroom'){
+    h+=player({scene:'bed',name:'Спальня',mode:'live',tag:'Отдыхает · дыхание ровное'})+`<div class="card" style="margin-top:12px"><div class="row"><div class="ic p-g">${I('speaker')}</div><div style="flex:1"><h3>Колонка «Спальня»</h3><div class="mut small">Онлайн · громкость 40%</div></div></div>${S.bedPlay?`<div class="vpanel" style="margin-top:12px;padding:12px">${wave()}<b>Воспроизводится в спальне…</b></div>`:`<button class="btn b-as" style="margin-top:12px" data-a="bedvoice">${I('mic')}Голосовое сообщение в спальню</button>`}</div>`;
+  }else{
+    h+=player({scene:'door',name:'Коридор · дверь',mode:'live',tag:'Дверь закрыта на замок'})+`<div class="card" style="margin-top:12px"><div class="row"><div class="ic p-g">${I('lock')}</div><div><h3>Дверь закрыта</h3><div class="mut small">Последнее открытие 08:52 · курьер</div></div></div></div>`;
+  }
+  return h;
+}
+const HOME=[195,175],IN=[228,146],OUT=[340,150];
+function mapSvg(){
+  const p=S.out?OUT:IN;
+  return `<svg viewBox="0 0 390 330"><rect width="390" height="330" fill="#EDF1E8"/><path d="M-10 270 Q90 240 180 278 T400 262 L400 340 L-10 340 Z" fill="#CFE3EE"/>
+  <rect x="14" y="14" width="118" height="82" rx="10" fill="#D6E8CF"/><text x="30" y="58" font-size="14" fill="#5E7E56" font-family="Golos Text,sans-serif">Парк Дружбы</text>
+  ${[[150,18,64,56],[232,18,70,56],[316,18,80,56],[14,116,56,58],[88,116,62,58],[232,116,56,40],[304,116,90,58],[14,190,96,48],[132,196,50,44],[232,190,70,50],[316,190,80,50],[150,116,34,30]].map(b=>`<rect x="${b[0]}" y="${b[1]}" width="${b[2]}" height="${b[3]}" rx="6" fill="#E1E5DD"/>`).join('')}
+  <g stroke="#fff" stroke-linecap="round" fill="none"><path d="M0 106 L390 106" stroke-width="12"/><path d="M0 182 L390 182" stroke-width="10"/><path d="M142 0 L142 250" stroke-width="10"/><path d="M222 0 L222 250" stroke-width="12"/><path d="M308 0 L308 250" stroke-width="8"/></g>
+  <text x="236" y="100" font-size="13" fill="#7C857F" font-family="Golos Text,sans-serif">ул. Садовая</text>
+  <circle cx="${HOME[0]}" cy="${HOME[1]}" r="104" fill="${S.out?'rgba(211,47,47,.06)':'rgba(76,175,80,.13)'}" stroke="${S.out?'#E57373':'#4CAF50'}" stroke-width="2.5" stroke-dasharray="8 6"/>
+  <g transform="translate(260,200)"><rect width="22" height="22" rx="6" fill="#fff" stroke="#D32F2F" stroke-width="1.5"/><path d="M11 5 V17 M5 11 H17" stroke="#D32F2F" stroke-width="3"/></g><text x="288" y="216" font-size="13" fill="#5f6862" font-family="Golos Text,sans-serif">Аптека</text>
+  <g transform="translate(${HOME[0]-17},${HOME[1]-17})"><circle cx="17" cy="17" r="17" fill="#2E7D32"/><path d="M9 18 L17 10 L25 18 V25 H9 Z" fill="#fff"/></g>
+  <g transform="translate(166,192)"><rect width="20" height="30" rx="5" fill="#1D2621"/><rect x="3" y="4" width="14" height="20" rx="2" fill="#8FC3F0"/></g>
+  <g class="trkr" style="transform:translate(${p[0]}px,${p[1]}px)"><circle r="12" fill="${S.out?'#D32F2F':'#6B5B9A'}" class="pulse"/><circle r="13" fill="${S.out?'#D32F2F':'#6B5B9A'}" stroke="#fff" stroke-width="3"/><circle r="4" fill="#fff"/></g>
+  <g transform="translate(20,306)"><path d="M0 0 H35 M0 -4 V4 M35 -4 V4" stroke="#5f6862" stroke-width="2"/><text x="42" y="5" font-size="13" fill="#5f6862" font-family="Golos Text,sans-serif">100 м</text></g></svg>`}
+function dGps(){
+  return `<div class="map">${S.out?`<div class="mapban">${I('triangle-alert')}<span><b>Мама вышла за геозону</b><br>420 м от дома, идёт на восток</span></div>`:''}${mapSvg()}</div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin:10px 2px 14px"><span class="pill p-g">Безопасная зона 300 м</span><span class="pill p-v">${I('watch')}Часы с GPS</span><span class="pill p-n">${I('smartphone')}Смартфон дома</span></div>
+  <div class="card" style="padding-block:4px"><label class="sw red"><span><b>Симулировать выход за геозону</b><br><span class="small mut">демонстрация тревожного уведомления</span></span><input type="checkbox" id="outSw" ${S.out?'checked':''}><span class="tg"></span></label></div>
+  <button class="sos" data-a="sos">${I('siren')}SOS: человек пропал</button><p class="note">Карта схематичная, адреса и координаты — демо-данные.</p>`;
+}
+
+/* ---------- care (unchanged blocks) ---------- */
+function vCare(){
+  const segs=[['ai','Анализ'],['voice','Голос'],['diary','Дневник'],['cog','Упражнения']];
+  let h=`<div class="seg" style="margin-bottom:14px">${segs.map(s=>`<button class="${S.care===s[0]?'on':''}" data-a="care" data-v="${s[0]}">${s[1]}</button>`).join('')}</div>`;
+  if(S.care==='ai'){
+    const facs=[['Освещённость в гостиной','80 лк, норма от 300',27,'var(--a)'],['Вода за день','0,9 л из 1,5 л',60,'var(--a)'],['Дневной сон','2 ч 10 мин, обычно 1 ч',85,'var(--r)'],['Время суток','18:45, окно синдрома заката',90,'var(--r)']];
+    const tips=['Не спорить и не переубеждать. Соглашаться, говорить коротко и тихо','Проверить физический дискомфорт: боль, туалет, голод, жажду','Приглушить резкий свет и включить мягкий тёплый','Убрать шум: выключить телевизор, закрыть окно','Включить успокаивающий голос близкого в спальне'];
+    h+=`<div class="card risk"><div class="row" style="align-items:flex-start"><div class="ic" style="background:#fff;color:var(--ad)">${I('sparkles')}</div><div style="flex:1"><div class="small" style="color:var(--ad);font-weight:600">ИИ-анализ · 18:45</div><h2 style="margin-top:2px">Высокий риск синдрома заката</h2><div class="small" style="color:#5b4a2c">Освещённость снижена, днём был пропуск воды и долгий дневной сон.</div></div></div>
+    <div class="gauge"><i style="left:74%"></i></div><div class="row between small mut"><span>Спокойно</span><span style="color:var(--r);font-weight:600">74 из 100</span><span>Высокий</span></div>
+    <div style="margin-top:10px">${facs.map(f=>`<div class="fac"><span>${f[0]}</span><span class="mut" style="text-align:right">${f[1]}</span><div class="meter"><b style="width:${f[2]}%;background:${f[3]}"></b></div></div>`).join('')}</div></div>
+    <div class="sec" id="chkHead">Что сделать сейчас · ${S.checks.filter(Boolean).length} из 5</div><div class="card" style="padding-block:6px">${tips.map((t,i)=>`<label class="check"><input type="checkbox" data-chk="${i}" ${S.checks[i]?'checked':''}><span class="box">${I('check')}</span><span>${t}</span></label>`).join('')}</div>
+    <button class="btn b-r" data-a="incident">${I('siren')}Отметить вспышку тревоги или агрессии</button>
+    <div class="sec">Дневник для врача</div><div class="card list" style="padding-block:4px">${S.incidents.map(x=>`<div class="li"><span class="ic s p-a">${I('activity')}</span><span class="grow"><b class="small">${esc(x.t)}</b><small>${esc(x.txt)}</small></span></div>`).join('')}</div>`;
+  }else if(S.care==='voice'){
+    h+=`<div class="card"><div class="row"><div class="ic p-g">${I('audio-lines')}</div><div style="flex:1"><h3>Голос: дочь Анна</h3><div class="small mut">Модель активна · обучена на 12 мин записи</div></div></div></div>
+    <div class="sec">Сценарии для колонок</div><div class="card list" style="padding-block:4px">${S.phrases.map((p,i)=>`<div class="li"><button class="vbtn" data-a="splay" data-i="${i}" aria-label="Прослушать" style="${S.studioPlay===i?'background:var(--as);color:var(--ad)':''}">${I(S.studioPlay===i?'square':'play')}</button><span class="grow">«${esc(p.text)}»<small>${S.studioPlay===i?'Звучит на колонке ('+p.room+')…':'Колонка: '+p.room}</small></span></div>`).join('')}</div>
+    <div class="sec">Новая фраза голосом Анны</div><form class="card" id="genForm" style="display:grid;gap:10px"><textarea id="genText" placeholder="Мама, я приеду в субботу, испечём пирог" aria-label="Текст фразы"></textarea><select id="genRoom" aria-label="Колонка"><option>Кухня</option><option>Спальня</option><option>Коридор</option></select><button class="btn b-as" type="submit" ${S.gen?'disabled':''}>${I('sparkles')}${S.gen?'Генерируем голос…':'Сгенерировать фразу'}</button></form>`;
+  }else if(S.care==='diary'){
+    const d=S.diary,faces=['frown','annoyed','meh','smile','laugh'],fl=['Плохо','Раздражена','Ровно','Хорошо','Отлично'],comf=['Жалуется на боль','Есть дискомфорт','Терпимо','Почти без жалоб','Всё хорошо'];
+    const week=[2,3,1,3,2,4,d.mood],wd=['Пн','Вт','Ср','Чт','Пт','Сб','Сег.'];
+    h+=`<div class="card"><h2>Сегодня, ${dayName(0)}</h2><div class="trk"><div class="row between"><b>Настроение</b><span class="mut small">${fl[d.mood]}</span></div><div class="faces" style="margin-top:10px">${faces.map((f,i)=>`<button class="face ${d.mood===i?'on':''}" data-a="mood" data-i="${i}" aria-label="${fl[i]}">${I(f)}</button>`).join('')}</div></div>
+    <div class="trk"><div class="row between"><b>Сон</b><span class="mut small" id="sleepV">${Math.floor(d.sleep)} ч ${d.sleep%1?'30':'00'} мин</span></div><input type="range" id="sleepR" min="0" max="12" step="0.5" value="${d.sleep}" style="--v:${d.sleep/12*100}%" aria-label="Сон"></div>
+    <div class="trk"><b>Аппетит</b><div class="seg" style="margin-top:10px">${['Плохой','Средний','Хороший'].map((a,i)=>`<button class="${d.app===i?'on':''}" data-a="app" data-i="${i}">${a}</button>`).join('')}</div></div>
+    <div class="trk"><div class="row between"><b>Физический комфорт</b><span class="mut small" id="comfV">${comf[d.comfort-1]}</span></div><input type="range" id="comfR" min="1" max="5" step="1" value="${d.comfort}" style="--v:${(d.comfort-1)/4*100}%" aria-label="Физический комфорт"></div></div>
+    <div class="card"><div class="row between" style="margin-bottom:10px"><h3>Настроение за неделю</h3><span class="small mut">выше — лучше</span></div><div class="week">${week.map((m,i)=>`<div><b><i style="height:${(m+1)/5*100}%;background:${m<=1?'#F3B3AE':m===2?'#F7D58F':'#9FD3A3'}"></i></b>${wd[i]}</div>`).join('')}</div></div>
+    <button class="btn b-g" data-a="report">${I('file-text')}Сформировать PDF-отчёт для невролога</button>`;
+  }else{
+    const R=REMI[S.remi];
+    h+=`<div class="card"><div class="row between" style="margin-bottom:12px"><h2>Терапия воспоминаниями</h2><span class="pill p-n">${S.remi+1} из ${REMI.length}</span></div><div class="photo">${R.svg}</div>
+    <p style="font-size:18px;font-weight:500;margin:16px 0 0;line-height:1.35">${R.q}</p><button class="btn b-as" style="margin-top:12px" data-a="hint">${S.remiHint?wave(12)+'Подсказка звучит…':I('volume-2')+'Голосовая подсказка'}</button>${S.remiHint?'<p class="small mut" style="margin:8px 0 0">«'+esc(R.hint)+'»</p>':''}
+    ${S.remiAns==null?`<div class="ans">${R.ans.map((a,i)=>`<button class="btn b-line" data-a="remi" data-i="${i}">${a}</button>`).join('')}</div>`:`<div class="saved" style="margin:12px 0 0"><div class="ic" style="background:#fff;color:var(--g)">${I('heart')}</div><div class="small">${R.reply[S.remiAns]}</div></div><button class="btn b-gs" style="margin-top:10px" data-a="remiNext">${I('image')}Следующее фото</button>`}</div>
+    <div class="card"><div class="row between"><div><h2>Найди пару</h2><div class="small mut" id="memoInfo"></div></div><span class="pill p-g">Без таймера</span></div><div class="memo" id="memo" style="margin-top:14px"></div><div id="memoEnd"></div></div>`;
+  }
+  return h;
+}
+function photoSvg(v){
+  if(v===0)return `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#d2bb94"/><rect y="104" width="300" height="40" fill="#a9916c"/><rect y="140" width="300" height="60" fill="#d8c29c"/><circle cx="246" cy="44" r="18" fill="#efe1c4"/>
+  <g fill="#6d5840"><path d="M86 200 Q88 128 112 122 Q136 128 138 200 Z"/><circle cx="112" cy="104" r="16" fill="#b8987a"/><path d="M96 100 Q98 84 112 84 Q126 84 128 100 Q120 92 112 92 Q104 92 96 100 Z"/></g>
+  <g fill="#8b7254"><path d="M150 200 Q150 134 176 128 Q202 134 204 200 Z"/><circle cx="176" cy="108" r="17" fill="#c2a283"/><path d="M158 112 Q156 86 176 86 Q198 86 196 112 Q192 96 176 96 Q162 96 158 112 Z" fill="#5a4630"/></g><text x="12" y="190" font-size="14" fill="#5b4a33" font-family="Georgia,serif">Ялта, 1985</text></svg>`;
+  return `<svg viewBox="0 0 300 200"><rect width="300" height="200" fill="#cdbb98"/><rect y="132" width="300" height="68" fill="#9a9a6c"/><path d="M40 132 L40 70 L100 30 L160 70 L160 132 Z" fill="#a8876a"/><path d="M30 74 L100 24 L170 74" stroke="#7a5d45" stroke-width="8" fill="none"/><rect x="84" y="88" width="30" height="44" fill="#6d5840"/>
+  <circle cx="222" cy="92" r="30" fill="#8c9466"/><rect x="230" y="110" width="8" height="26" fill="#6d5840"/><g><path d="M182 200 Q184 146 204 140 Q224 146 226 200 Z" fill="#7d6a52"/><circle cx="204" cy="124" r="14" fill="#c2a283"/></g><g><path d="M236 200 Q238 168 250 164 Q262 168 264 200 Z" fill="#a37f5f"/><circle cx="250" cy="152" r="10" fill="#c9a98a"/></g><text x="12" y="190" font-size="14" fill="#4b3e2a" font-family="Georgia,serif">Дача, 1992</text></svg>`;
+}
+const REMI=[
+  {svg:photoSvg(0),hint:'Подумайте, с кем вы ездили к морю летом 1985 года',q:'Кто рядом с вами на этом фото из 1985 года?',ans:['Это Коля, мой муж','Это я с сестрой','Не помню'],reply:['Да, это папа Николай. Вы тогда впервые поехали к морю в Ялту.','Похоже, но это папа Николай. Вы с ним в Ялте, лето 1985-го.','Ничего страшного. Это папа Николай, вы в Ялте летом 1985-го.']},
+  {svg:photoSvg(1),hint:'Вспомните, где вы летом варили варенье с внуком',q:'Помните этот дом? Кто стоит у яблони?',ans:['Это наша дача','Это внук Миша','Не помню'],reply:['Верно, дача под Звенигородом. Яблоню посадил папа.','Да, это Миша, ему тут пять лет.','Это ваша дача, а рядом внук Миша. Вы варили с ним варенье.']}];
+const SYM=[['sun','#F59E0B'],['flower-2','#E86A8A'],['cat','#6D86A6'],['house','#2E7D32'],['apple','#D32F2F'],['bird','#3B82C4']];
+function memoNew(pairs){const m=S.memo;m.pairs=pairs;m.open=[];m.done=[];m.moves=0;m.lock=false;const a=[];for(let i=0;i<pairs;i++)a.push(i,i);for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}m.cards=a}
+function memoRender(){const el=$('#memo');if(!el)return;el.innerHTML=S.memo.cards.map((s,i)=>`<button class="mc" data-mc="${i}" aria-label="Карточка ${i+1}"><span class="bk">${I('leaf')}</span><span class="fr" style="color:${SYM[s][1]}">${I(SYM[s][0])}</span></button>`).join('');memoInfo();icons()}
+function memoInfo(){const m=S.memo,i=$('#memoInfo'),e=$('#memoEnd');if(!i)return;i.textContent=`${m.pairs===4?'4 пары':'6 пар'} · найдено ${m.done.length/2} из ${m.pairs}`;
+  if(m.done.length===m.cards.length){const easy=m.moves<=m.pairs+2;e.innerHTML=`<div class="saved" style="margin:14px 0 0"><div class="ic" style="background:#fff;color:var(--g)">${I('party-popper')}</div><div class="small"><b>Все пары найдены!</b><br>Ходов: ${m.moves}. ${easy&&m.pairs===4?'Получилось легко, можно попробовать 6 пар.':'Хороший темп, уровень подходит.'}</div></div><div class="decide"><button class="btn b-line" data-a="memo" data-v="${m.pairs}">${I('rotate-ccw')}Ещё раз</button><button class="btn b-gs" data-a="memo" data-v="${m.pairs===4?6:4}">${m.pairs===4?'Сложнее':'Проще'}</button></div>`;icons()}else e.innerHTML=''}
+function memoClick(i){const m=S.memo;if(m.lock||m.open.includes(i)||m.done.includes(i))return;const els=$$('.mc');els[i].classList.add('open');m.open.push(i);
+  if(m.open.length===2){m.moves++;const[a,b]=m.open;if(m.cards[a]===m.cards[b]){m.done.push(a,b);els[a].classList.add('done');els[b].classList.add('done');m.open=[];memoInfo()}else{m.lock=true;setTimeout(()=>{els[a].classList.remove('open');els[b].classList.remove('open');m.open=[];m.lock=false},1100)}}}
+
+/* ---------- profile ---------- */
+function vProf(){
+  const R={imp:['Только важные уведомления и SOS','Пропуск таблеток, выход из дома, SOS, падения'],full:['Полный просмотр статуса и истории','Камеры, история, дневник и все уведомления']};
+  return `<div class="card"><div class="prof"><div class="ava">${AVA}</div><div><h2>Галина Петровна, 78 лет</h2><div class="small mut">Болезнь Альцгеймера, ранняя стадия</div><div class="small mut">Опекун: Анна, дочь</div></div></div></div>
+  <div class="sec">Рекомендации врача<small>${S.docs.length}</small></div>
+  <label class="upl">${I('image-up')}<span>Загрузить фото / скан рекомендации врача</span><input type="file" id="docFile" accept="image/*" multiple></label>
+  ${S.docs.length?`<div class="docs">${S.docs.map(d=>`<button class="doc" data-a="docOpen" data-v="${d.id}"><img src="${esc(dsrc(d))}" alt="Рекомендация: ${esc(d.doc)}"><div><b>${esc(d.doc||'Врач не указан')}</b><small>${new Date(d.date).toLocaleDateString('ru')}${d.sample?' · пример':''}</small></div></button>`).join('')}</div>`:`<div class="card empty">${I('file-image')}<div style="margin-top:8px">Пока нет загруженных рекомендаций</div></div>`}
+  <div class="sec">Доступ для родственников</div>
+  <div class="card"><div class="row" style="margin-bottom:12px"><div class="ic p-b">${I('link')}</div><div><h3>Пригласить по ссылке</h3><div class="small mut">Родственник будет получать уведомления о маме</div></div></div>
+  <input type="text" id="invName" placeholder="Кого приглашаете, например: тётя Оля" value="${esc(S.invNew.name)}" aria-label="Имя родственника">
+  <div style="display:grid;gap:8px;margin:10px 0">${Object.entries(R).map(([k,r])=>`<label class="radio"><input type="radio" name="rights" value="${k}" ${S.invNew.rights===k?'checked':''}><span class="dotr"></span><span><b style="font-weight:500">${r[0]}</b><small>${r[1]}</small></span></label>`).join('')}</div>
+  <button class="btn b-g" data-a="invCreate">${I('link-2')}Создать ссылку-приглашение</button></div>
+  ${S.inv.map(v=>`<div class="card" ${S.invLast===v.id?'style="border:2px solid #B9DDBB"':''}><div class="row between"><div><h3>${esc(v.name)}</h3><div class="small mut">${R[v.rights][0]}</div></div><span class="pill ${v.active?'p-g':'p-n'}">${v.active?'Активна':'Выключена'}</span></div>
+  <div class="link ${v.active?'':'off'}" style="margin-top:10px"><input type="text" readonly value="https://ayala.app/i/${v.code}" id="lk-${v.id}" aria-label="Ссылка-приглашение"><button class="btn b-sm b-gs" style="width:auto" data-a="invCopy" data-v="${v.id}" ${v.active?'':'disabled'}>${I('copy')}Скопировать</button></div>
+  <label class="sw" style="min-height:48px;margin-top:6px"><span>Ссылка активна, уведомления приходят</span><input type="checkbox" data-inv="${v.id}" ${v.active?'checked':''}><span class="tg"></span></label>
+  <button class="btn b-line b-sm" data-a="invDel" data-v="${v.id}">${I('trash-2')}Отозвать доступ</button></div>`).join('')}
+  <p class="note">Ссылки и домен — демо. В прототипе история, приглашения и снимки хранятся только в этом браузере.</p>`;
+}
+function readImg(file){return new Promise((ok,no)=>{const url=URL.createObjectURL(file),img=new Image();img.onload=()=>{const k=Math.min(1,1100/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);ok(c.toDataURL('image/jpeg',.82))};img.onerror=()=>{URL.revokeObjectURL(url);no()};img.src=url})}
+
+/* ---------- sheets ---------- */
+function openSheet(kind,data){S.sheet={kind,data,confirm:false};S.sent=false;renderSheet()}
+function closeSheet(){S.sheet=null;renderSheet()}
+function renderSheet(){
+  const el=$('#sheet');if(!S.sheet){el.innerHTML='';return}
+  const {kind,data}=S.sheet;const X=`<button class="x" data-a="close" aria-label="Закрыть">${I('x')}</button>`;let h='';
+  if(kind==='hist'){
+    const x=S.hist.find(e=>e.id===data);if(!x){closeSheet();return}const ty=TYPES[x.type],st=STAT[x.status];
+    h=`<div class="row between" style="margin-bottom:12px;align-items:flex-start"><div><h2>${esc(x.title)}</h2><div class="small mut">${fmtTs(x.ts)} · ${ty[0]}</div></div>${X}</div>
+    ${x.clip?player({scene:x.type==='motor'?'motor':'side',name:x.type==='motor'?'Моторика · крупно':'Боковая · Кухня',mode:'rec',st:x.status}):''}
+    <div class="card" style="margin-top:12px"><div class="small">${esc(x.sub)}</div><div class="row" style="gap:6px;margin-top:10px;flex-wrap:wrap"><span class="pill ${st[1]}">${st[0]}</span><span class="pill ${ty[2]}">${ty[0]}</span>${x.sev>=3?'<span class="pill p-r">Тревожное</span>':''}</div></div>
+    ${x.status==='attention'?`<button class="btn b-gs" style="margin-bottom:10px" data-a="hdone" data-v="${x.id}">${I('check')}Отметить выполненным</button>`:''}
+    <label class="small mut" for="hnote">Заметка для себя или врача</label><textarea id="hnote" style="margin-top:6px" placeholder="Что произошло, что помогло">${esc(x.note)}</textarea>
+    <div class="two" style="margin-top:10px"><button class="btn ${x.saved?'b-as':'b-line'}" data-a="hsave" data-v="${x.id}">${I('star')}${x.saved?'Сохранено':'Сохранить'}</button><button class="btn b-g" data-a="hnoteSave" data-v="${x.id}">${I('notebook-pen')}Записать заметку</button></div>`;
+  }else if(kind==='doc'){
+    const d=S.docs.find(e=>e.id===data);if(!d){closeSheet();return}
+    const dv=new Date(d.date),ds=dv.getFullYear()+'-'+pad(dv.getMonth()+1)+'-'+pad(dv.getDate());
+    h=`<div class="row between" style="margin-bottom:12px"><h2>Рекомендация врача</h2>${X}</div><div class="viewer"><img src="${esc(dsrc(d))}" alt="Рекомендация врача"></div>
+    <div style="display:grid;gap:10px;margin-top:12px"><label class="small mut">Врач<input type="text" id="docDoc" value="${esc(d.doc)}" placeholder="Например: невролог Иванова Е. А." style="margin-top:4px"></label><label class="small mut">Дата приёма<input type="date" id="docDate" value="${ds}" style="margin-top:4px"></label>
+    <button class="btn b-g" data-a="docSave" data-v="${d.id}">${I('check')}Сохранить подпись</button>
+    ${S.sheet.confirm?`<div class="saved no" style="margin:0"><div class="small" style="flex:1"><b>Удалить снимок?</b> Отменить будет нельзя.</div><button class="btn b-r b-sm" style="width:auto" data-a="docDel" data-v="${d.id}">Удалить</button><button class="btn b-line b-sm" style="width:auto" data-a="docNo">Нет</button></div>`:`<button class="btn b-line" data-a="docAsk">${I('trash-2')}Удалить</button>`}</div>`;
+  }else if(kind==='clip'){
+    const s=S.schedule.find(e=>e.id===data);
+    h=`<div class="row between" style="margin-bottom:12px"><div><h2>${s.label} · ${s.at}</h2><div class="small mut">${esc(s.meds)}</div></div>${X}</div>${player({scene:'motor',name:'Моторика · крупно',mode:'rec'})}<div class="row" style="margin-top:12px"><span class="pill ${s.st==='taken'?'p-g':'p-r'}">${s.st==='taken'?'Выпила':'Не выпила'}</span><span class="small mut">Фрагмент 15 сек · хранится 90 дней</span></div>`;
+  }else if(kind==='report'){
+    const all=S.hist.filter(x=>x.type==='pills'),ok=all.filter(i=>i.status==='done').length,anx=S.hist.filter(x=>x.sev>=3).length;
+    h=`<div class="row between" style="margin-bottom:12px"><h2>Отчёт для невролога</h2>${X}</div><div class="card"><div class="row" style="margin-bottom:12px"><div class="ava" style="width:48px;height:48px;border-radius:14px">${AVA}</div><div><b>Галина Петровна, 78 лет</b><div class="small mut">${dayName(6)} — ${dayName(0)}</div></div></div>
+    <dl class="kv"><dt>Приём лекарств</dt><dd><b>${ok} из ${all.length}</b> по истории с видео</dd><dt>Тревожные эпизоды</dt><dd><b>${anx}</b>, в основном вечером</dd><dt>Моторика</dt><dd>Лёгкий тремор, захват 4,2–4,8 с</dd><dt>Сон</dt><dd>${Math.floor(S.diary.sleep)} ч ${S.diary.sleep%1?'30':'00'} мин сегодня</dd><dt>Комфорт</dt><dd>${S.diary.comfort} из 5</dd></dl></div><p class="note" style="margin-top:0">В прототипе файл не скачивается — так выглядит первая страница.</p>`;
+  }else if(kind==='sos'){
+    h=`<div class="row between" style="margin-bottom:12px"><h2 style="color:var(--r)">Ориентировка: человек пропал</h2>${X}</div>
+    <div class="card" style="border:2px solid #F3C9C6"><div class="row" style="align-items:flex-start;margin-bottom:14px"><div class="ava" style="width:88px;height:88px;border-radius:18px">${AVA}</div><div><h2>Галина Петровна</h2><div class="mut">78 лет · рост 162 см</div><span class="pill p-r" style="margin-top:6px">Деменция, может быть дезориентирована</span></div></div>
+    <dl class="kv"><dt>Приметы</dt><dd>Короткие седые волосы, очки, синее пальто, бежевая сумка</dd><dt>Поведение</dt><dd>Ищет дорогу «домой на Садовую». Говорить спокойно, не торопить</dd><dt>Последняя точка</dt><dd><b>55.7512, 37.6184</b><br>ул. Садовая, 14 · ${nowHM()} · часы ${S.watch.bat}%</dd><dt>Контакт семьи</dt><dd>Анна (дочь), +7 900 555-01-23</dd></dl></div>
+    ${S.sent?`<div class="saved"><div class="ic" style="background:#fff;color:var(--g)">${I('check')}</div><div class="small"><b>Ориентировка подготовлена</b><br>Близкие (${S.inv.filter(v=>v.active).length+1}), экстренный чат района, городские службы. В демо отправка имитируется. Экстренный номер: 112.</div></div>`:`<button class="btn b-r" data-a="send">${I('send')}Отправить близким и в городские службы</button>`}`;
+  }
+  el.innerHTML=`<div class="shade" data-a="shade"><div class="sheet" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div></div>`;icons();
+}
+
+/* ---------- render ---------- */
+const TABS=[['home','Главное','bell'],['hist','История','history'],['dev','Устройства','watch'],['care','Забота','heart-handshake'],['prof','Профиль','user-round']];
+const TITLES={home:'Главное',hist:'История событий',dev:'Устройства и часы',care:'Забота и ИИ',prof:'Профиль'};
+function icons(){try{window.lucide&&lucide.createIcons({attrs:{'stroke-width':2}})}catch(e){}}
+function renderTabs(){const n=S.notes.length+(S.resp?1:0);$('#tabs').innerHTML=TABS.map(t=>`<button class="tab ${S.tab===t[0]?'on':''}" data-a="go" data-v="${t[0]}" aria-current="${S.tab===t[0]?'page':'false'}"><span class="ti">${I(t[2])}</span>${t[1]}${t[0]==='home'&&n?`<span class="badge">${n}</span>`:''}${t[0]==='dev'&&(S.out||!S.watch.on||S.watch.hr>100)?'<span class="badge">!</span>':''}</button>`).join('')}
+function render(){
+  $('#ttl').textContent=TITLES[S.tab];
+  $('#view').innerHTML=({home:vHome,hist:vHist,dev:vDev,care:vCare,prof:vProf})[S.tab]();
+  if(S.tab==='hist')$('#hlist').innerHTML=histList();
+  if(S.tab==='care'&&S.care==='cog'){if(!S.memo.cards.length)memoNew(4);memoRender()}
+  renderTabs();icons();tick();
+}
+function toast(msg){const t=$('#toast');t.hidden=false;t.className='toast';t.innerHTML=I('circle-check')+'<span>'+esc(msg)+'</span>';icons();clearTimeout(tmr.toast);tmr.toast=setTimeout(()=>{t.hidden=true},2600)}
+function pushNote(n){S.notes.unshift(Object.assign({id:'n'+uid()},n));}
+
+/* ---------- ticker ---------- */
+let recT=0;
+function tick(){
+  const d=new Date(),s=hm(d)+':'+pad(d.getSeconds());
+  $$('[data-clock]').forEach(e=>e.textContent=s);$$('[data-wclock]').forEach(e=>e.textContent=hm(d));
+  $$('[data-recbar]').forEach(e=>e.style.width=(recT/15*100)+'%');$$('[data-rectime]').forEach(e=>e.textContent='00:'+pad(recT)+' / 00:15');
+  if(S.resp)$$('[data-ago]').forEach(e=>e.textContent=(Math.floor((Date.now()-S.resp.since)/60000)+1)+' мин назад');
+}
+const tickTimer=setInterval(()=>{if(S.playing||!$('#mainCam'))recT=(recT+1)%16;if(S.msg.rec==='rec'){S.msg.sec=Math.min(59,S.msg.sec+1);const r=$('#recSec');if(r)r.textContent='Идёт запись · 0:'+pad(S.msg.sec)}tick()},1000);
+
+/* ---------- swipe ---------- */
+let drag=null;
+document.addEventListener('pointerdown',e=>{const c=e.target.closest('.swc');if(!c||e.button>0)return;drag={c,w:c.closest('.swwrap'),x0:e.clientX,y0:e.clientY,dx:0,lock:null,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{if(!drag||e.pointerId!==drag.id)return;const dx=e.clientX-drag.x0,dy=e.clientY-drag.y0;
+  if(!drag.lock){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;drag.lock=Math.abs(dx)>Math.abs(dy)?'x':'y';if(drag.lock==='y'){drag=null;return}try{drag.c.setPointerCapture(e.pointerId)}catch(_){}}
+  drag.dx=dx;drag.c.classList.remove('anim');drag.c.style.transform=`translateX(${dx}px) rotate(${dx/45}deg)`;drag.w.dataset.dir=dx>0?'r':'l';drag.w.querySelector('.swbg').style.opacity=Math.min(1,Math.abs(dx)/90)});
+const endDrag=e=>{if(!drag||e.pointerId!==drag.id)return;const {c,w,dx}=drag;drag=null;const W=c.offsetWidth;c.classList.add('anim');
+  if(Math.abs(dx)>W*.33){const dir=dx>0?'r':'l';c.style.transform=`translateX(${dir==='r'?W*1.3:-W*1.3}px) rotate(${dir==='r'?12:-12}deg)`;setTimeout(()=>{w.style.height=w.offsetHeight+'px';void w.offsetHeight;w.style.height='0px';w.style.marginBottom='0px';w.style.opacity='0';setTimeout(()=>dismiss(w.dataset.id,dir),300)},250)}
+  else{c.style.transform='';w.querySelector('.swbg').style.opacity=0}};
+document.addEventListener('pointerup',endDrag);document.addEventListener('pointercancel',endDrag);
+function dismiss(id,dir){
+  const idx=S.notes.findIndex(n=>n.id===id);if(idx<0)return;const n=S.notes[idx];S.notes.splice(idx,1);
+  let prev=null;const h=n.hid&&S.hist.find(x=>x.id===n.hid);if(dir==='r'&&h){prev=h.status;h.status='done';persist()}
+  render();const sn=$('#snack');sn.hidden=false;sn.className='snack';sn.innerHTML=`<span class="grow">${dir==='r'?'Отмечено':'Скрыто'}: ${esc(n.title)}</span><button data-a="undo">Вернуть</button><i></i>`;
+  tmr.undoData={n,idx,h,prev};clearTimeout(tmr.undo);tmr.undo=setTimeout(()=>{sn.hidden=true;tmr.undoData=null},4000);
+}
+
+/* ---------- actions ---------- */
+const playFor=(ms,done)=>{clearTimeout(tmr.play);tmr.play=setTimeout(done,ms)};
+const VOX={ru:'ru-RU',tr:'tr-TR',kk:'kk-KZ',en:'en-US'},HAS_TTS='speechSynthesis' in window&&typeof SpeechSynthesisUtterance!=='undefined';
+const MIC=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+const vox={id:0,warned:{},url:null,mr:null,chunks:[],keep:false,a:null,u:null};
+if(HAS_TTS){speechSynthesis.getVoices();if(speechSynthesis.addEventListener)speechSynthesis.addEventListener('voiceschanged',()=>speechSynthesis.getVoices())}
+const vlang=v=>(v.lang||'').toLowerCase().replace('_','-');
+function voiceFor(l){const vs=speechSynthesis.getVoices();if(!vs.length)return undefined;
+  const m=vs.filter(v=>vlang(v).startsWith(l));if(!m.length)return null;
+  const sc=v=>(/natural|neural|online/i.test(v.name)?8:0)+(/google/i.test(v.name)?4:0)+(/svetlana|dariya|milena|irina|katya|alena|aigul|emel|seda|yelda|filiz|jenny|aria|ava|samantha|zira|female/i.test(v.name)?2:0)+(vlang(v)===VOX[l].toLowerCase()?1:0);
+  return m.slice().sort((a,b)=>sc(b)-sc(a))[0]}
+function speak(text,done,ms,raw){const id=++vox.id;clearTimeout(tmr.play);if(vox.a){vox.a.pause();vox.a=null}
+  const end=()=>{if(id!==vox.id)return;vox.id++;clearTimeout(tmr.play);if(done)done()};
+  const l=window.ayalaLang?window.ayalaLang():'ru',txt=raw||!window.ayalaT?text:window.ayalaT(text);
+  const v=HAS_TTS?voiceFor(l):null;
+  if(v===null||!HAS_TTS){if(!vox.warned[l]){vox.warned[l]=1;toast(HAS_TTS?'Голос для этого языка не установлен на устройстве':'Озвучка недоступна в этом браузере')}tmr.play=setTimeout(end,ms||4000);return}
+  const u=new SpeechSynthesisUtterance(txt);vox.u=u;u.lang=v?v.lang:VOX[l];if(v)u.voice=v;u.rate=.9;
+  u.onend=end;u.onerror=end;
+  const go=()=>{if(id===vox.id)speechSynthesis.speak(u)};
+  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,80)}else go();
+  tmr.play=setTimeout(end,txt.length*150+3000)}
+function hush(){vox.id++;clearTimeout(tmr.play);if(HAS_TTS)speechSynthesis.cancel();if(vox.a){vox.a.pause();vox.a=null}}
+function micStart(){vox.chunks=[];vox.keep=false;if(vox.url){URL.revokeObjectURL(vox.url);vox.url=null}if(!MIC)return;
+  navigator.mediaDevices.getUserMedia({audio:true}).then(st=>{if(S.msg.rec!=='rec'){st.getTracks().forEach(t=>t.stop());return}
+    const r=new MediaRecorder(st);vox.mr=r;r.ondataavailable=e=>{if(e.data&&e.data.size)vox.chunks.push(e.data)};
+    r.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(vox.keep&&vox.chunks.length)vox.url=URL.createObjectURL(new Blob(vox.chunks,{type:r.mimeType||'audio/webm'}));vox.mr=null};
+    r.start()}).catch(()=>toast('Нет доступа к микрофону, запись имитируется'))}
+function micStop(keep){vox.keep=keep;if(vox.mr&&vox.mr.state!=='inactive')vox.mr.stop()}
+function playRec(){if(!vox.url)return false;hush();const a=new Audio(vox.url);vox.a=a;a.play().catch(()=>{});return true}
+function chime(){try{const C=window.AudioContext||window.webkitAudioContext,c=new C();[0,.4,.8].forEach(t=>{const o=c.createOscillator(),g=c.createGain(),s=c.currentTime+t;o.frequency.value=880;g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.0001,s+.32);o.connect(g);g.connect(c.destination);o.start(s);o.stop(s+.34)});setTimeout(()=>c.close(),1800)}catch(e){}}
+
+const A={
+  go(v){S.tab=v;$('#view').scrollTop=0;closeSheet();render()},
+  sim(v){const next=S.schedule.find(s=>s.st==='wait');if(!next){toast('Все приёмы на сегодня уже отмечены');return}
+    S.resp={kind:v==='video'?'video':'none',slot:next.id,since:Date.now()};S.lastRes=null;S.mode='rec';S.playing=true;S.vpanel=false;S.vplay=null;S.msgOpen=false;hush();micStop(false);S.msg={mode:'voice',rec:'idle',sec:0,text:'',sent:null};recT=0;S.tab='home';render();$('#view').scrollTop=0},
+  mode(v){S.mode=v;recT=0;S.playing=true;render()},
+  pp(){S.playing=!S.playing;const c=$('#mainCam');if(c){c.classList.toggle('paused',!S.playing);render()}},
+  vpanel(){hush();S.vpanel=!S.vpanel;S.vplay=null;render()},
+  say(_,i){S.vplay={text:S.phrases[+i].text};render();speak(S.vplay.text,()=>{if(S.vplay){S.vplay.done=true;render()}},4200)},
+  stopv(){hush();S.vplay=null;render()},
+  tomsg(){S.msgOpen=true;S.vpanel=false;S.msg.mode='voice';render()},
+  msgMode(v){S.msg.mode=v;render()},
+  rec(){const m=S.msg;if(m.rec==='rec'){m.rec=m.sec<1?'idle':'done';if(m.rec==='idle')toast('Слишком короткая запись');micStop(m.rec==='done')}else{hush();m.rec='rec';m.sec=0;micStart()}render()},
+  recAgain(){hush();micStop(false);S.msg.rec='idle';S.msg.sec=0;render()},
+  recPlay(){if(playRec())return;toast('Прослушивание записи 0:'+pad(S.msg.sec))},
+  qmsg(_,i){const Q=['Мама, выпей таблетку и запей водой','Таблетка в открытой ячейке, слева','Я позвоню через 5 минут'];S.msg.text=Q[+i];render();const t=$('#msgText');t&&t.focus()},
+  msgSend(){S.msg.sent={t:nowHM(),voice:true,sec:S.msg.sec};render();playRec();toast('Сообщение воспроизведено на кухне')},
+  msgNew(){S.msg={mode:S.msg.mode,rec:'idle',sec:0,text:'',sent:null};render()},
+  mark(v){micStop(false);const card=$('#respCard'),r=S.resp,slot=S.schedule.find(s=>s.id===r.slot),t=nowHM();
+    card.style.maxHeight=card.scrollHeight+'px';void card.offsetHeight;card.classList.add('closing');
+    setTimeout(()=>{slot.st=v==='done'?'taken':'missed';slot.at=t;if(v==='done')S.cells=Math.max(0,S.cells-1);
+      const clip=r.kind==='video';
+      if(clip)addHist({type:'motor',title:'Видео моторики при приёме',sub:'Захват уверенный, лёгкий тремор, 4,2 с',status:'done',sev:1,clip:true});
+      addHist({type:'pills',title:slot.label+' приём: '+(v==='done'?'выпила':'не выпила'),sub:slot.meds+(clip?'':' · видео нет, отправлено сообщение'),status:v,sev:v==='done'?1:3,clip});
+      S.lastRes={st:v,t,slot:slot.label,clip};S.resp=null;S.vpanel=false;S.vplay=null;render();
+      toast(v==='done'?'Приём подтверждён · '+taken()+' из 3':'Отмечено: не выпила. Запись в истории')},450)},
+  undo(){const d=tmr.undoData;if(!d)return;S.notes.splice(d.idx,0,d.n);if(d.h&&d.prev){d.h.status=d.prev;persist()}tmr.undoData=null;clearTimeout(tmr.undo);$('#snack').hidden=true;render()},
+  hv(v){S.hv=v;render()},sort(v){S.sort=v;render()},ftype(v){S.ftype=v;render()},fstat(v){S.fstat=v;render()},
+  hreset(){S.q='';S.ftype='all';S.fstat='all';render()},
+  star(v,_,__,e){e.stopPropagation();const x=S.hist.find(h=>h.id===v);x.saved=!x.saved;persist();renderHist();const sb=$$('[data-a=hv]');if(sb[1])sb[1].textContent='Сохранённые · '+S.hist.filter(h=>h.saved).length;toast(x.saved?'Сохранено в историю':'Убрано из сохранённых')},
+  hopen(v){openSheet('hist',v);recT=0},
+  hsave(v){const x=S.hist.find(h=>h.id===v);x.saved=!x.saved;persist();renderSheet();if(S.tab==='hist')render()},
+  hnoteSave(v){const x=S.hist.find(h=>h.id===v);x.note=$('#hnote').value.trim();x.saved=true;persist();closeSheet();if(S.tab==='hist')render();toast('Заметка сохранена')},
+  hdone(v){const x=S.hist.find(h=>h.id===v);x.status='done';S.notes=S.notes.filter(n=>n.hid!==v);persist();renderSheet();render()},
+  toHist(v){S.tab='hist';S.ftype=v;S.sort='new';render()},
+  dev(v){S.dev=v;render()},
+  wOn(v){const on=v==='1';if(on===S.watch.on)return;S.watch.on=on;if(!on){S.watch.offAt=nowHM();const h=addHist({type:'watch',title:'Часы сняты с руки',sub:'Датчик ношения, '+nowHM(),status:'attention',sev:2});pushNote({hid:h.id,type:'watch',title:'Часы сняты с руки',sub:'Только что · пульс и GPS недоступны',sev:2});toast('Уведомление: часы сняты')}else{addHist({type:'watch',title:'Часы снова на руке',sub:'Пульс и GPS восстановлены',status:'done',sev:0});toast('Часы снова на руке')}render()},
+  wHr(v){S.watch.hr=+v;if(+v>100){const h=addHist({type:'watch',title:'Повышенный пульс 118',sub:'В покое, 5 минут подряд',status:'attention',sev:3});pushNote({hid:h.id,type:'watch',title:'Пульс 118 в покое',sub:'5 минут подряд · проверьте самочувствие',sev:3});toast('Тревога: пульс повышен')}render()},
+  wBat(v){S.watch.bat=+v;if(+v<20){pushNote({type:'watch',title:'Часы почти разряжены',sub:'12% · поставьте на зарядку вечером',sev:1});toast('Низкий заряд часов')}render()},
+  wSos(){const h=addHist({type:'watch',title:'Нажата кнопка SOS на часах',sub:'Дома, кухня · '+nowHM(),status:'attention',sev:3});pushNote({hid:h.id,type:'watch',title:'SOS с часов',sub:'Мама нажала кнопку · '+nowHM(),sev:3});render();openSheet('sos')},
+  wConfirm(){const s=S.schedule.find(x=>x.st==='wait');if(!s){toast('Все приёмы уже отмечены');return}s.st='taken';s.at=nowHM();S.cells=Math.max(0,S.cells-1);if(S.resp&&S.resp.slot===s.id)S.resp=null;addHist({type:'pills',title:s.label+' приём: подтверждён с часов',sub:s.meds,status:'done',sev:1});render();toast('Приём подтверждён с запястья · '+taken()+' из 3')},
+  room(v){S.room=v;S.bedPlay=false;render()},kcfg(v){S.kcfg=+v;render()},
+  bedvoice(){S.bedPlay=true;render();speak(S.phrases[1].text,()=>{S.bedPlay=false;if(S.tab==='dev')render();toast('Сообщение воспроизведено в спальне')},4000)},
+  beacon(){S.beacon=true;render();chime();clearTimeout(tmr.b);tmr.b=setTimeout(()=>{S.beacon=false;if(S.tab==='dev')render();toast('Тест пройден: ячейка открылась, маяк слышен')},3000)},
+  clip(v){openSheet('clip',v);recT=0},
+  care(v){S.care=v;render()},
+  incident(){S.incidents.unshift({t:'Сегодня, '+nowHM(),txt:'Отмечена вспышка тревоги. Видео с камер прикреплено.'});addHist({type:'room',title:'Вспышка тревоги',sub:'Отмечено вручную, видео прикреплено',status:'done',sev:3});render();toast('Сохранено в дневник для врача')},
+  splay(_,i){i=+i;if(S.studioPlay===i){hush();S.studioPlay=-1;render();return}S.studioPlay=i;render();speak(S.phrases[i].text,()=>{S.studioPlay=-1;if(S.tab==='care')render()},4000)},
+  mood(_,i){S.diary.mood=+i;render()},app(_,i){S.diary.app=+i;render()},report(){openSheet('report')},
+  hint(){S.remiHint=true;render();clearTimeout(tmr.h);speak(REMI[S.remi].hint,()=>{S.remiHint=false;if(S.tab==='care')render()},3500)},
+  remi(_,i){S.remiAns=+i;render();speak(REMI[S.remi].reply[+i])},remiNext(){S.remi=(S.remi+1)%REMI.length;S.remiAns=null;render()},memo(v){memoNew(+v);memoRender()},
+  sos(){openSheet('sos')},send(){S.sent=true;renderSheet()},close(){closeSheet()},shade(_,__,el,e){if(e.target===el)closeSheet()},
+  docOpen(v){openSheet('doc',v)},
+  docSave(v){const d=S.docs.find(x=>x.id===v);d.doc=$('#docDoc').value.trim();const dv=$('#docDate').value;if(dv){const[y,m,dd]=dv.split('-');d.date=new Date(+y,+m-1,+dd).getTime()}persist();closeSheet();render();toast('Подпись сохранена')},
+  docAsk(){S.sheet.confirm=true;renderSheet()},docNo(){S.sheet.confirm=false;renderSheet()},
+  docDel(v){const d=S.docs.find(x=>x.id===v);if(d&&d.sample)S.gone.push(v);S.docs=S.docs.filter(x=>x.id!==v);persist();closeSheet();render();toast('Снимок удалён')},
+  invCreate(){const name=$('#invName').value.trim()||'Родственник';const code=Array.from({length:8},()=>'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random()*32)]).join('').replace(/(.{4})/,'$1-');
+    const v={id:'i'+uid(),name,rights:S.invNew.rights,active:true,code};S.inv.unshift(v);S.invLast=v.id;S.invNew={name:'',rights:'imp'};persist();render();toast('Ссылка создана — скопируйте и отправьте')},
+  invCopy(v){const inp=$('#lk-'+v),val=inp.value;const fb=()=>{inp.focus();inp.select();toast('Ссылка выделена — скопируйте вручную')};try{navigator.clipboard.writeText(val).then(()=>toast('Ссылка скопирована'),fb)}catch(e){fb()}},
+  invDel(v){S.inv=S.inv.filter(x=>x.id!==v);persist();render();toast('Доступ отозван')}
+};
+document.addEventListener('click',e=>{
+  const mc=e.target.closest('[data-mc]');if(mc){memoClick(+mc.dataset.mc);return}
+  const el=e.target.closest('[data-a]');if(!el)return;const f=A[el.dataset.a];if(f)f(el.dataset.v,el.dataset.i,el,e);
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&S.sheet)closeSheet();if((e.key==='Enter'||e.key===' ')&&e.target.matches('.hi')){e.preventDefault();A.hopen(e.target.dataset.v)}});
+document.addEventListener('change',async e=>{
+  const t=e.target;
+  if(t.dataset.chk!=null){S.checks[+t.dataset.chk]=t.checked;const hd=$('#chkHead');if(hd)hd.textContent=`Что сделать сейчас · ${S.checks.filter(Boolean).length} из 5`;return}
+  if(t.id==='outSw'){S.out=t.checked;if(S.out){const h=addHist({type:'gps',title:'Вышла за геозону',sub:'420 м от дома, ул. Садовая',status:'attention',sev:3});pushNote({hid:h.id,type:'gps',title:'Мама вышла за геозону',sub:'420 м от дома · идёт на восток',sev:3});toast('Push: мама вышла за безопасную зону')}render();return}
+  if(t.dataset.inv){const v=S.inv.find(x=>x.id===t.dataset.inv);v.active=t.checked;persist();render();toast(t.checked?'Ссылка снова активна':'Ссылка выключена, уведомления не приходят');return}
+  if(t.name==='rights'){S.invNew.rights=t.value;return}
+  if(t.id==='docFile'&&t.files.length){const files=[...t.files];let last=null;for(const f of files){try{const src=await readImg(f);const d={id:'d'+uid(),src,doc:'',date:Date.now()};S.docs.unshift(d);last=d}catch(_){toast('Не удалось открыть файл '+f.name)}}persist();render();if(last){toast('Загружено: '+files.length+' — подпишите врача и дату');openSheet('doc',last.id)}}
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='hq'){S.q=t.value;renderHist()}
+  if(t.id==='invName')S.invNew.name=t.value;
+  if(t.id==='msgText')S.msg.text=t.value;
+  if(t.id==='sleepR'){const v=+t.value;S.diary.sleep=v;t.style.setProperty('--v',v/12*100+'%');$('#sleepV').textContent=`${Math.floor(v)} ч ${v%1?'30':'00'} мин`}
+  if(t.id==='comfR'){const v=+t.value;S.diary.comfort=v;t.style.setProperty('--v',(v-1)/4*100+'%');$('#comfV').textContent=['Жалуется на боль','Есть дискомфорт','Терпимо','Почти без жалоб','Всё хорошо'][v-1]}
+});
+document.addEventListener('submit',e=>{
+  e.preventDefault();
+  if(e.target.id==='msgForm'){const v=$('#msgText').value.trim();if(!v){$('#msgText').focus();return}S.msg.sent={t:nowHM(),voice:false,text:v};render();speak(v,null,0,1);toast('Сообщение воспроизведено на кухне')}
+  if(e.target.id==='genForm'){const v=$('#genText').value.trim(),room=$('#genRoom').value;if(!v){$('#genText').focus();return}S.gen=true;render();setTimeout(()=>{S.gen=false;S.phrases.push({text:v,room});if(S.tab==='care')render();toast('Фраза готова голосом Анны')},1800)}
+});
+
+$('#logo').innerHTML=I('leaf');$('#spLogo').innerHTML=I('heart');
+window.addEventListener('ayala-lang',()=>{render();if(S.sheet)renderSheet();if(S.tab==='hist')renderHist()});
+render();splash();
+}
+</script>
+</body>
+</html>
