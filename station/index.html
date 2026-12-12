@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f3a34">
+<title>AYALA · Станция</title>
+<style>
+  :root{
+    --bg:#f6f1e7; --ink:#1d2421; --muted:#5f6b66; --card:#fffdf8; --line:#e2d9c8;
+    --green:#1f7a52; --green-d:#155c3d; --deep:#1f3a34; --warn:#b4541f; --red:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);
+    font-family:"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-tap-highlight-color:transparent}
+  button{font:inherit;cursor:pointer}
+  .screen{position:fixed;inset:0;display:none;flex-direction:column}
+  .screen.on{display:flex}
+
+  /* ---------- start ---------- */
+  #start{align-items:center;justify-content:center;background:var(--deep);color:#fff;text-align:center;padding:24px}
+  #start .logo{font-size:clamp(40px,8vw,80px);font-weight:700;letter-spacing:.12em}
+  #start p{font-size:clamp(20px,3.4vw,32px);opacity:.9;max-width:20ch}
+  #start .tap{margin-top:28px;width:min(70vw,360px);aspect-ratio:1;border-radius:50%;border:0;
+    background:var(--green);color:#fff;font-size:clamp(28px,5vw,44px);font-weight:700;box-shadow:0 0 0 14px rgba(255,255,255,.08)}
+
+  /* ---------- home ---------- */
+  #home{padding:clamp(16px,3vw,36px);gap:clamp(12px,2vw,24px)}
+  .top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:clamp(16px,2.2vw,22px)}
+  .net{display:flex;align-items:center;gap:8px}
+  .dot{width:12px;height:12px;border-radius:50%;background:#aaa}
+  .dot.ok{background:var(--green)} .dot.bad{background:var(--red)}
+  .gear{border:0;background:none;color:var(--muted);font-size:28px;padding:8px 12px;border-radius:12px;user-select:none}
+  .gear.hold{background:var(--line)}
+  .clock{text-align:center}
+  .clock .t{font-size:clamp(90px,20vw,220px);font-weight:700;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .clock .d{font-size:clamp(22px,3.6vw,38px);color:var(--muted);margin-top:6px}
+  .clock .d::first-letter{text-transform:uppercase}
+  .next{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:clamp(16px,3vw,28px);text-align:center}
+  .next .k{font-size:clamp(18px,2.6vw,26px);color:var(--muted)}
+  .next .v{font-size:clamp(30px,5.4vw,56px);font-weight:700;margin-top:6px}
+  .next .m{font-size:clamp(20px,3vw,30px);margin-top:4px}
+  .day{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:auto}
+  .chip{padding:10px 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-size:clamp(16px,2.2vw,22px)}
+  .chip.taken{border-color:var(--green);color:var(--green-d)}
+  .chip.missed{border-color:var(--red);color:var(--red)}
+  .chip.wait{border-color:var(--warn);color:var(--warn)}
+
+  /* ---------- remind ---------- */
+  #remind{background:var(--deep);color:#fff;align-items:center;justify-content:center;text-align:center;padding:clamp(16px,3vw,40px);gap:clamp(10px,2vw,22px)}
+  #remind .k{font-size:clamp(26px,4.6vw,48px);opacity:.9}
+  #remind .med{font-size:clamp(36px,7vw,80px);font-weight:700;max-width:22ch}
+  #remind .when{font-size:clamp(20px,3vw,30px);opacity:.75}
+  #takeBtn{margin-top:clamp(8px,2vw,24px);width:min(80vw,62vh,520px);aspect-ratio:1;border-radius:50%;border:0;
+    background:var(--green);color:#fff;font-size:clamp(40px,8vw,84px);font-weight:700;
+    box-shadow:0 0 0 18px rgba(255,255,255,.10);animation:pulse 2s ease-in-out infinite}
+  #takeBtn:active{background:var(--green-d)}
+  @keyframes pulse{50%{box-shadow:0 0 0 34px rgba(255,255,255,.04)}}
+  .replay{border:2px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:999px;padding:12px 26px;font-size:clamp(18px,2.6vw,26px)}
+
+  /* ---------- thanks ---------- */
+  #thanks{background:var(--green);color:#fff;align-items:center;justify-content:center;text-align:center}
+  #thanks .ok{font-size:clamp(120px,24vw,240px);line-height:1}
+  #thanks .t{font-size:clamp(36px,7vw,72px);font-weight:700}
+
+  /* ---------- setup ---------- */
+  #setup{overflow:auto;display:none;background:var(--bg)}
+  #setup.on{display:block}
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 80px}
+  h1{font-size:28px;margin:4px 0 4px} h2{font-size:20px;margin:28px 0 10px}
+  .hint{color:var(--muted);font-size:15px;line-height:1.45}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+  label{display:block;font-size:15px;color:var(--muted);margin:12px 0 6px}
+  input,select{width:100%;font:inherit;font-size:17px;padding:11px 12px;border:1px solid #cfc5b3;border-radius:10px;background:#fff;color:var(--ink)}
+  .row{display:flex;gap:10px;align-items:center}
+  .row>*{flex:1}
+  .slot{display:grid;grid-template-columns:120px 1fr auto auto;gap:8px;align-items:center;margin-bottom:8px}
+  .slot .v{font-size:13px;color:var(--green-d);white-space:nowrap}
+  .btn{border:0;border-radius:12px;padding:12px 18px;font-size:17px;background:var(--deep);color:#fff}
+  .btn.g{background:var(--green)} .btn.l{background:#e8e0d0;color:var(--ink)} .btn.x{background:none;color:var(--red);padding:8px 10px;font-size:22px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+  .chats{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+  .chats button{text-align:left;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+  .chats button.sel{border-color:var(--green);background:#eaf5ee}
+  .msg{margin-top:10px;font-size:15px}
+  .msg.err{color:var(--red)} .msg.ok{color:var(--green-d)}
+  code{background:#efe8da;padding:1px 6px;border-radius:6px;font-size:14px}
+  ul.cmd{padding-left:18px;line-height:1.7;margin:6px 0}
+  video,canvas{display:none}
+</style>
+</head>
+<body>
+
+<!-- Запуск после перезагрузки: нужен один тап, чтобы браузер разрешил звук и полноэкранный режим -->
+<section id="start" class="screen">
+  <div class="logo">AYALA</div>
+  <p data-i="tapStart"></p>
+  <button class="tap" id="startBtn">▶</button>
+</section>
+
+<section id="home" class="screen">
+  <div class="top">
+    <div class="net"><span class="dot" id="netDot"></span><span id="netTxt"></span></div>
+    <button class="gear" id="gear" title="Удерживайте 2 секунды">⚙</button>
+  </div>
+  <div class="clock"><div class="t" id="clk">--:--</div><div class="d" id="dte"></div></div>
+  <div class="next"><div class="k" id="nextK"></div><div class="v" id="nextV"></div><div class="m" id="nextM"></div></div>
+  <div class="day" id="day"></div>
+</section>
+
+<section id="remind" class="screen">
+  <div class="k" data-i="time2med"></div>
+  <div class="med" id="rMed"></div>
+  <div class="when" id="rWhen"></div>
+  <button id="takeBtn"></button>
+  <button class="replay" id="replayBtn" data-i="replay"></button>
+</section>
+
+<section id="thanks" class="screen">
+  <div class="ok">✓</div>
+  <div class="t" data-i="thanks"></div>
+</section>
+
+<section id="setup" class="screen">
+  <div class="wrap">
+    <h1>AYALA · настройка станции</h1>
+    <p class="hint">Эту страницу заполняет кто-то из семьи один раз. Всё хранится только на этом планшете. Токен бота никуда, кроме Telegram, не отправляется.</p>
+
+    <h2>1. Telegram-бот</h2>
+    <div class="card">
+      <label for="fToken">Токен бота от @BotFather</label>
+      <input id="fToken" type="password" autocomplete="off" placeholder="123456789:AA…">
+      <p class="hint">Перед поиском группы: добавьте бота в семейную группу, в @BotFather отключите приватность (<code>/setprivacy</code> → Disable) и напишите в группе любое сообщение.</p>
+      <div class="btns"><button class="btn" id="findBtn">Найти группу</button></div>
+      <div class="chats" id="chats"></div>
+      <div class="msg" id="tgMsg"></div>
+    </div>
+
+    <h2>2. Для кого станция</h2>
+    <div class="card">
+      <div class="row">
+        <div><label for="fName">Как обращаться</label><input id="fName" placeholder="Мама"></div>
+        <div><label for="fFem">Род (для русского)</label>
+          <select id="fFem"><option value="1">женский — «Я выпила»</option><option value="0">мужской — «Я выпил»</option></select></div>
+      </div>
+      <label for="fLang">Язык экрана и подсказок</label>
+      <select id="fLang"><option value="ru">Русский</option><option value="kk">Қазақша</option></select>
+    </div>
+
+    <h2>3. Расписание приёмов</h2>
+    <div class="card">
+      <div id="slots"></div>
+      <div class="btns"><button class="btn l" id="addSlot">+ Добавить приём</button></div>
+      <p class="hint">Голос близкого: отправьте голосовое в семейную группу — оно станет напоминанием для всех приёмов. Чтобы назначить голосовое на конкретное время, ответьте на него в группе командой <code>/voice 09:00</code>. Пока голосового нет, станция говорит синтезатором.</p>
+    </div>
+
+    <h2>4. Если нет ответа</h2>
+    <div class="card">
+      <div class="row">
+        <div><label for="fRep">Повтор напоминания, мин</label><input id="fRep" type="number" min="1" max="60"></div>
+        <div><label for="fAlarm">Тревога семье, мин</label><input id="fAlarm" type="number" min="2" max="120"></div>
+        <div><label for="fRep2">Отчёт за день в</label><input id="fRep2" type="time"></div>
+      </div>
+      <label class="row" style="gap:8px;color:var(--ink)"><input id="fPhoto" type="checkbox" style="width:auto;flex:0"> Делать фото с камеры при нажатии кнопки</label>
+    </div>
+
+    <h2>Команды в семейной группе</h2>
+    <div class="card hint">
+      <ul class="cmd">
+        <li><code>/list</code> — расписание</li>
+        <li><code>/add 09:00 Метформин, 1 таблетка</code> — добавить приём</li>
+        <li><code>/del 09:00</code> — удалить приём</li>
+        <li><code>/voice 09:00</code> ответом на голосовое — голос для этого приёма; <code>/voice</code> — для всех</li>
+        <li><code>/status</code> — что принято сегодня</li>
+        <li><code>/test</code> — проверить напоминание прямо сейчас</li>
+        <li><code>/report</code> — отчёт за сегодня</li>
+      </ul>
+    </div>
+
+    <div class="btns">
+      <button class="btn l" id="testBtn">Проверить напоминание</button>
+      <button class="btn g" id="saveBtn">Сохранить и запустить станцию</button>
+    </div>
+    <div class="msg" id="saveMsg"></div>
+  </div>
+</section>
+
+<video id="cam" playsinline muted></video>
+<canvas id="cnv"></canvas>
+
+<script>
+'use strict';
+/* ====================== данные ====================== */
+const KEY = 'ayala.station.v1', LOGKEY = 'ayala.station.log.v1';
+const DEF = {
+  token:'', chatId:'', chatTitle:'', lang:'ru', name:'Мама', fem:true,
+  slots:[{t:'09:00',med:'Утренние таблетки'},{t:'14:00',med:'Дневные таблетки'},{t:'21:00',med:'Вечерние таблетки'}],
+  defaultVoice:null, repeatMin:10, alarmMin:20, reportAt:'21:00', photo:true, offset:0
+};
+let cfg = Object.assign({}, DEF, JSON.parse(localStorage.getItem(KEY) || '{}'));
+let log = JSON.parse(localStorage.getItem(LOGKEY) || '{}');   // { 'YYYY-MM-DD': { '09:00': {fired,taken,reminded,alerted,missed} }, _reported:{} }
+log._reported = log._reported || {};
+const saveCfg = () => localStorage.setItem(KEY, JSON.stringify(cfg));
+const saveLog = () => {
+  // держим историю за 14 дней
+  const keep = Object.keys(log).filter(k => /^\d{4}-/.test(k)).sort().slice(-14);
+  for (const k of Object.keys(log)) if (/^\d{4}-/.test(k) && !keep.includes(k)) delete log[k];
+  localStorage.setItem(LOGKEY, JSON.stringify(log));
+};
+
+/* ====================== тексты ====================== */
+const T = {
+  ru:{ tapStart:'Нажмите, чтобы запустить станцию', time2med:'Пора принять лекарство', replay:'🔊 Повторить',
+       thanks:'Спасибо! Записано.', next:'Следующий приём', none:'На сегодня приёмов больше нет',
+       btnF:'Я выпила', btnM:'Я выпил', online:'Семья на связи', offline:'Нет связи с Telegram',
+       taken:'принято', wait:'ждёт', missed:'пропущено', later:'позже', skip:'—', nocfg:'Telegram не настроен', at:'Приём в',
+       tts:(n,m)=>`${n}, пора принять лекарство. ${m}. Потом нажмите большую зелёную кнопку на экране.`, locale:'ru-RU' },
+  kk:{ tapStart:'Станцияны іске қосу үшін басыңыз', time2med:'Дәрі ішетін уақыт болды', replay:'🔊 Қайталау',
+       thanks:'Рақмет! Жазылды.', next:'Келесі қабылдау', none:'Бүгінге қабылдау қалмады',
+       btnF:'Іштім', btnM:'Іштім', online:'Отбасы байланыста', offline:'Telegram-мен байланыс жоқ',
+       taken:'ішілді', wait:'күтуде', missed:'өткізілді', later:'кейін', skip:'—', nocfg:'Telegram бапталмаған', at:'Қабылдау уақыты',
+       tts:(n,m)=>`${n}, дәрі ішетін уақыт болды. ${m}. Содан кейін экрандағы үлкен жасыл түймені басыңыз.`, locale:'kk-KZ' }
+};
+const L = () => T[cfg.lang] || T.ru;
+const KK_M = ['қаңтар','ақпан','наурыз','сәуір','мамыр','маусым','шілде','тамыз','қыркүйек','қазан','қараша','желтоқсан'];
+const KK_D = ['жексенбі','дүйсенбі','сейсенбі','сәрсенбі','бейсенбі','жұма','сенбі'];
+function applyLang(){
+  document.documentElement.lang = cfg.lang;
+  document.querySelectorAll('[data-i]').forEach(e => e.textContent = L()[e.dataset.i]);
+  document.getElementById('takeBtn').textContent = cfg.fem ? L().btnF : L().btnM;
+}
+
+/* ====================== время ====================== */
+const pad = n => String(n).padStart(2,'0');
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const hm  = d => `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+const at  = (t, base=new Date()) => { const [h,m]=t.split(':').map(Number); const d=new Date(base); d.setHours(h,m,0,0); return d; };
+const sortSlots = () => cfg.slots.sort((a,b)=>a.t.localeCompare(b.t));
+const dayLog = (d=new Date()) => (log[ymd(d)] = log[ymd(d)] || {});
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const $ = id => document.getElementById(id);
+
+/* ====================== Telegram ====================== */
+async function tg(method, params={}, token=cfg.token){
+  const fd = new FormData();
+  for (const [k,v] of Object.entries(params)) {
+    if (v instanceof Blob) fd.append(k, v, k === 'photo' ? 'photo.jpg' : 'file');
+    else if (v !== undefined && v !== null) fd.append(k, typeof v === 'object' ? JSON.stringify(v) : String(v));
+  }
+  const r = await fetch(`https://api.telegram.org/bot${token}/${method}`, {method:'POST', body:fd});
+  const j = await r.json();
+  if (!j.ok) { const e = new Error(j.description || 'Telegram error'); e.code = j.error_code; throw e; }
+  return j.result;
+}
+// очередь: если сеть пропала, сообщения не теряются
+const outbox = [];
+async function send(method, params){
+  if (!cfg.token || !cfg.chatId) return;
+  try { await tg(method, Object.assign({chat_id: cfg.chatId}, params)); setNet(true); }
+  catch (e) { if (e.code && e.code < 500 && e.code !== 429) { console.warn(e); return; } outbox.push([method, params]); setNet(false); }
+}
+setInterval(async () => {
+  while (outbox.length) {
+    const [m,p] = outbox[0];
+    try { await tg(m, Object.assign({chat_id: cfg.chatId}, p)); outbox.shift(); setNet(true); }
+    catch { setNet(false); break; }
+  }
+}, 20000);
+const say = text => send('sendMessage', {text});
+
+let netOk = null;
+function setNet(ok){
+  netOk = ok;
+  $('netDot').className = 'dot ' + (ok ? 'ok' : 'bad');
+  $('netTxt').textContent = ok ? L().online : L().offline;
+}
+
+/* ---------- приём сообщений из семейной группы ---------- */
+let polling = false, pollGen = 0;
+async function poll(){
+  if (polling) return; polling = true;
+  const gen = ++pollGen;
+  while (polling && gen === pollGen && cfg.token && cfg.chatId) {
+    try {
+      const ups = await tg('getUpdates', {offset: cfg.offset, timeout: 25, allowed_updates: ['message']});
+      setNet(true);
+      for (const u of ups) { cfg.offset = u.update_id + 1; saveCfg(); try { await onMessage(u.message); } catch (e) { console.warn(e); } }
+    } catch (e) {
+      setNet(false);
+      if (/webhook/i.test(e.message)) { try { await tg('deleteWebhook'); } catch {} }
+      if (e.code === 409 && /getUpdates/.test(e.message)) console.warn('Другая станция использует этого же бота');
+      await sleep(5000);
+    }
+  }
+  if (gen === pollGen) polling = false;
+}
+
+const HELP = `Команды AYALA:
+/list — расписание
+/add 09:00 Название — добавить приём
+/del 09:00 — удалить приём
+/voice 09:00 — ответом на голосовое: голос для этого приёма (без времени — для всех)
+/status — что принято сегодня
+/test — проверить напоминание сейчас
+/report — отчёт за сегодня`;
+
+async function onMessage(m){
+  if (!m || String(m.chat.id) !== String(cfg.chatId)) return;   // чужие чаты игнорируем
+  if (m.voice) {
+    cfg.defaultVoice = m.voice.file_id; saveCfg(); renderSetupSlots();
+    return say('🎙 Голос сохранён — теперь он звучит во всех напоминаниях.\nЧтобы назначить голосовое на конкретный приём, ответьте на него командой /voice 09:00');
+  }
+  const text = (m.text || '').trim();
+  if (!text.startsWith('/')) return;
+  const [cmdRaw, ...rest] = text.split(/\s+/);
+  const cmd = cmdRaw.split('@')[0].toLowerCase();
+  const arg = rest.join(' ');
+  const time = (rest[0] || '').match(/^(\d{1,2})[:.](\d{2})$/);
+  const t = time ? `${pad(+time[1])}:${time[2]}` : null;
+  const valid = t && +time[1] < 24 && +time[2] < 60;
+
+  switch (cmd) {
+    case '/start': case '/help': return say(HELP);
+    case '/list': return say(listText());
+    case '/add': {
+      if (!valid) return say('Формат: /add 09:00 Метформин, 1 таблетка');
+      const med = rest.slice(1).join(' ') || 'Лекарство';
+      const s = cfg.slots.find(x => x.t === t);
+      if (s) s.med = med; else cfg.slots.push({t, med});
+      sortSlots(); saveCfg(); renderSetupSlots(); renderHome();
+      return say('✅ Готово.\n' + listText());
+    }
+    case '/del': {
+      if (!valid) return say('Формат: /del 09:00');
+      const n = cfg.slots.length; cfg.slots = cfg.slots.filter(x => x.t !== t);
+      saveCfg(); renderSetupSlots(); renderHome();
+      return say(n === cfg.slots.length ? `Приёма в ${t} нет.` : '🗑 Удалено.\n' + listText());
+    }
+    case '/voice': {
+      const v = m.reply_to_message && m.reply_to_message.voice;
+      if (!v) return say('Ответьте командой /voice 09:00 на голосовое сообщение.');
+      if (valid) {
+        const s = cfg.slots.find(x => x.t === t);
+        if (!s) return say(`Приёма в ${t} нет. Сначала /add ${t} Название`);
+        s.voice = v.file_id; saveCfg(); renderSetupSlots();
+        return say(`🎙 Это голосовое будет звучать в ${t}.`);
+      }
+      cfg.defaultVoice = v.file_id; saveCfg(); renderSetupSlots();
+      return say('🎙 Это голосовое будет звучать во всех напоминаниях.');
+    }
+    case '/status': return say(statusText());
+    case '/report': return sendReport(true);
+    case '/test': {
+      const s = (valid && cfg.slots.find(x => x.t === t)) || {t: hm(new Date()), med: 'Проверка напоминания'};
+      startReminder(s, true);
+      return say(`🔔 Запускаю проверочное напоминание: ${s.med}`);
+    }
+  }
+}
+
+function listText(){
+  if (!cfg.slots.length) return 'Расписание пустое. Добавьте: /add 09:00 Название';
+  return '📋 Расписание:\n' + cfg.slots.map(s => `${s.t} — ${s.med}${s.voice ? ' 🎙' : ''}`).join('\n')
+    + (cfg.defaultVoice ? '\n\n🎙 общий голос записан' : '\n\n🎙 голос не записан — отправьте голосовое в группу');
+}
+function slotState(s, d=new Date()){
+  const st = (log[ymd(d)] || {})[s.t];
+  if (st && st.taken) return 'taken';
+  if (st && st.missed) return 'missed';
+  if (st && st.fired) return 'wait';
+  if (at(s.t, d) > d) return 'later';
+  return 'skip';   // станция в это время не работала
+}
+function statusText(){
+  const now = new Date(), dl = dayLog(now);
+  return `📊 ${cfg.name}, сегодня:\n` + cfg.slots.map(s => {
+    const st = dl[s.t], k = slotState(s, now);
+    const icon = {taken:'✅', wait:'⏳', missed:'❌', later:'▫️', skip:'▫️'}[k];
+    const extra = k === 'taken' ? ` — в ${st.taken}${st.late ? ' (с опозданием)' : ''}` : k === 'missed' ? ' — не подтверждено' : k === 'wait' ? ' — ждём ответа' : k === 'skip' ? ' — станция была выключена' : '';
+    return `${icon} ${s.t} ${s.med}${extra}`;
+  }).join('\n');
+}
+async function sendReport(manual){
+  const d = new Date(), dl = dayLog(d);
+  const done = cfg.slots.filter(s => dl[s.t] && dl[s.t].taken).length;
+  const past = cfg.slots.filter(s => at(s.t, d) <= d).length;
+  await say(`🌙 Отчёт за ${d.toLocaleDateString('ru-RU')}\nПринято вовремя или позже: ${done} из ${past}\n\n` + statusText().split('\n').slice(1).join('\n'));
+  if (!manual) { log._reported[ymd(d)] = true; saveLog(); }
+}
+
+/* ====================== звук ====================== */
+let actx;
+function chime(){
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const t0 = actx.currentTime;
+    [660, 880, 990].forEach((f, i) => {
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.value = f; o.type = 'sine';
+      g.gain.setValueAtTime(0, t0 + i*.35); g.gain.linearRampToValueAtTime(.35, t0 + i*.35 + .03);
+      g.gain.exponentialRampToValueAtTime(.001, t0 + i*.35 + .9);
+      o.connect(g).connect(actx.destination); o.start(t0 + i*.35); o.stop(t0 + i*.35 + 1);
+    });
+  } catch {}
+  return sleep(1400);
+}
+const audio = new Audio();
+async function playVoice(fileId){
+  const f = await tg('getFile', {file_id: fileId});
+  audio.src = `https://api.telegram.org/file/bot${cfg.token}/${f.file_path}`;
+  await audio.play();
+  await new Promise(res => { audio.onended = res; audio.onerror = res; });
+}
+function speak(text){
+  return new Promise(res => {
+    if (!('speechSynthesis' in window)) return res();
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = speechSynthesis.getVoices();
+    const want = L().locale.slice(0,2);
+    u.voice = voices.find(v => v.lang.startsWith(want)) || voices.find(v => v.lang.startsWith('ru')) || null;
+    u.lang = u.voice ? u.voice.lang : 'ru-RU'; u.rate = .9;
+    u.onend = res; u.onerror = res; speechSynthesis.speak(u);
+    setTimeout(res, 15000);
+  });
+}
+async function announce(s){
+  await chime();
+  const v = s.voice || cfg.defaultVoice;
+  if (v && cfg.token) { try { return await playVoice(v); } catch (e) { console.warn('voice', e); } }
+  await speak(L().tts(cfg.name, s.med));
+}
+
+/* ====================== напоминание ====================== */
+let active = null;   // {s, test}
+function show(id){ document.querySelectorAll('.screen').forEach(e => e.classList.toggle('on', e.id === id)); }
+
+function startReminder(s, test=false){
+  const back = $('setup').classList.contains('on') ? 'setup' : (active && active.back) || 'home';
+  active = {s, test, back};
+  $('rMed').textContent = s.med;
+  $('rWhen').textContent = `${L().at} ${s.t}`;
+  show('remind');
+  announce(s);
+}
+$('replayBtn').onclick = () => active && announce(active.s);
+
+$('takeBtn').onclick = async () => {
+  if (!active) return;
+  const {s, test, back} = active; active = null;
+  if (window.speechSynthesis) speechSynthesis.cancel(); audio.pause();
+  const now = new Date(), st = dayLog(now)[s.t] || {};
+  if (!test) { st.taken = hm(now); st.late = !!st.alerted; dayLog(now)[s.t] = st; saveLog(); }
+  show('thanks');
+  const verb = cfg.fem ? 'выпила' : 'выпил';
+  const caption = `${test ? '🧪 Проверка: ' : '✅ '}${cfg.name} ${verb} «${s.med}» в ${hm(now)}${test ? '' : ` (приём ${s.t}${st.late ? ', с опозданием' : ''})`}`;
+  let photo = null;
+  if (cfg.photo) photo = await snap().catch(e => (console.warn('camera', e), null));
+  if (photo) send('sendPhoto', {photo, caption}); else say(caption);
+  setTimeout(() => { if (!active) { show(back); if (back === 'home') renderHome(); } }, 4000);
+};
+
+async function snap(){
+  const stream = await navigator.mediaDevices.getUserMedia({video:{facingMode:'user', width:{ideal:1280}}, audio:false});
+  const v = $('cam'); v.srcObject = stream; await v.play(); await sleep(900);
+  const c = $('cnv'); c.width = v.videoWidth; c.height = v.videoHeight;
+  c.getContext('2d').drawImage(v, 0, 0);
+  stream.getTracks().forEach(t => t.stop());
+  return await new Promise(r => c.toBlob(r, 'image/jpeg', .8));
+}
+
+/* ====================== планировщик ====================== */
+function tick(){
+  if ($('setup').classList.contains('on')) return;   // пока открыты настройки, не мешаем
+  const now = new Date(), dl = dayLog(now);
+  for (const s of cfg.slots) {
+    const mins = (now - at(s.t, now)) / 60000;
+    let st = dl[s.t];
+    if (!st) {
+      if (mins >= 0 && mins < 60) { dl[s.t] = st = {fired: hm(now), reminded: Math.floor(mins / cfg.repeatMin)}; saveLog(); if (!active || active.test) startReminder(s); }
+      continue;
+    }
+    if (st.taken || st.missed) continue;
+    // повтор голоса каждые repeatMin минут
+    const due = Math.floor(mins / cfg.repeatMin);
+    if (due > st.reminded && mins < 120) { st.reminded = due; saveLog(); if (!active) startReminder(s); else if (active.s.t === s.t) announce(s); }
+    if (mins >= cfg.alarmMin && !st.alerted) {
+      st.alerted = hm(now); saveLog();
+      say(`⚠️ ${cfg.name} не подтвердила приём «${s.med}» (${s.t}). Прошло ${cfg.alarmMin} мин. Позвоните, пожалуйста.`.replace('подтвердила', cfg.fem ? 'подтвердила' : 'подтвердил'));
+    }
+    if (mins >= 120) {
+      st.missed = true; saveLog();
+      say(`❌ Приём «${s.med}» (${s.t}) так и не подтверждён.`);
+      if (active && active.s.t === s.t) { active = null; show('home'); }
+    }
+  }
+  if (hm(now) >= cfg.reportAt && !log._reported[ymd(now)] && cfg.slots.length) sendReport(false);
+  if (!active && $('home').classList.contains('on')) renderHome();
+}
+
+/* ====================== главный экран ====================== */
+function renderHome(){
+  const now = new Date();
+  $('clk').textContent = hm(now);
+  $('dte').textContent = cfg.lang === 'kk'   // у многих браузеров нет казахской локали — пишем сами
+    ? `${now.getDate()} ${KK_M[now.getMonth()]}, ${KK_D[now.getDay()]}`
+    : now.toLocaleDateString(L().locale, {weekday:'long', day:'numeric', month:'long'});
+  const nxt = cfg.slots.find(s => at(s.t, now) > now);
+  $('nextK').textContent = nxt ? L().next : L().none;
+  $('nextV').textContent = nxt ? nxt.t : '🌙';
+  $('nextM').textContent = nxt ? nxt.med : '';
+  $('day').innerHTML = '';
+  for (const s of cfg.slots) {
+    const k = slotState(s, now), el = document.createElement('span');
+    el.className = 'chip ' + k;
+    el.textContent = `${s.t} · ${L()[k]}`;
+    $('day').appendChild(el);
+  }
+}
+
+/* ====================== экран не гаснет ====================== */
+let lock = null;
+async function keepAwake(){ try { if ('wakeLock' in navigator) lock = await navigator.wakeLock.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+
+/* ====================== настройки ====================== */
+let holdT;
+const gear = $('gear');
+const holdStart = e => { e.preventDefault(); gear.classList.add('hold'); holdT = setTimeout(openSetup, 2000); };
+const holdEnd = () => { gear.classList.remove('hold'); clearTimeout(holdT); };
+gear.addEventListener('pointerdown', holdStart);
+['pointerup','pointerleave','pointercancel'].forEach(ev => gear.addEventListener(ev, holdEnd));
+
+function openSetup(){
+  holdEnd(); polling = false; pollGen++;
+  $('fToken').value = cfg.token; $('fName').value = cfg.name; $('fFem').value = cfg.fem ? '1' : '0';
+  $('fLang').value = cfg.lang; $('fRep').value = cfg.repeatMin; $('fAlarm').value = cfg.alarmMin;
+  $('fRep2').value = cfg.reportAt; $('fPhoto').checked = cfg.photo;
+  $('chats').innerHTML = cfg.chatId ? `<button class="sel">✓ ${esc(cfg.chatTitle || cfg.chatId)}</button>` : '';
+  renderSetupSlots(); show('setup');
+  if (document.fullscreenElement) document.exitFullscreen().catch(()=>{});
+}
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function renderSetupSlots(){
+  const box = $('slots'); if (!box) return;
+  box.innerHTML = '';
+  cfg.slots.forEach((s, i) => {
+    const r = document.createElement('div'); r.className = 'slot';
+    r.innerHTML = `<input type="time" value="${s.t}"><input value="${esc(s.med)}" placeholder="Лекарство и доза">
+      <span class="v">${s.voice ? '🎙 свой голос' : cfg.defaultVoice ? '🎙 общий' : '🗣 синтезатор'}</span><button class="btn x" title="Удалить">×</button>`;
+    const [ti, mi] = r.querySelectorAll('input');
+    ti.onchange = () => { s.t = ti.value || s.t; };
+    mi.oninput = () => { s.med = mi.value; };
+    r.querySelector('button').onclick = () => { cfg.slots.splice(i, 1); renderSetupSlots(); };
+    box.appendChild(r);
+  });
+}
+$('addSlot').onclick = () => { cfg.slots.push({t:'12:00', med:''}); renderSetupSlots(); };
+
+$('findBtn').onclick = async () => {
+  const token = $('fToken').value.trim(), msg = $('tgMsg'), box = $('chats');
+  msg.className = 'msg'; msg.textContent = 'Ищу…'; box.innerHTML = '';
+  try {
+    const me = await tg('getMe', {}, token);
+    let ups;
+    try { ups = await tg('getUpdates', {timeout: 0, allowed_updates: ['message','my_chat_member']}, token); }
+    catch (e) { if (/webhook/i.test(e.message)) { await tg('deleteWebhook', {}, token); ups = await tg('getUpdates', {timeout:0}, token); } else throw e; }
+    const chats = new Map();
+    for (const u of ups) {
+      const c = (u.message && u.message.chat) || (u.my_chat_member && u.my_chat_member.chat);
+      if (c) chats.set(String(c.id), c.title || [c.first_name, c.last_name].filter(Boolean).join(' ') || c.id);
+      cfg.offset = Math.max(cfg.offset, u.update_id + 1);
+    }
+    if (!chats.size) { msg.className = 'msg err'; msg.textContent = `Бот @${me.username} найден, но сообщений пока нет. Напишите что-нибудь в семейной группе и нажмите ещё раз.`; return; }
+    msg.className = 'msg ok'; msg.textContent = `Бот @${me.username}. Выберите семейную группу:`;
+    for (const [id, title] of chats) {
+      const b = document.createElement('button'); b.textContent = `${title}  (${id})`;
+      if (id === String(cfg.chatId)) b.classList.add('sel');
+      b.onclick = () => { cfg.chatId = id; cfg.chatTitle = title; box.querySelectorAll('button').forEach(x => x.classList.remove('sel')); b.classList.add('sel'); };
+      box.appendChild(b);
+    }
+  } catch (e) { msg.className = 'msg err'; msg.textContent = 'Ошибка: ' + e.message + (e.code === 401 ? ' — проверьте токен.' : ''); }
+};
+
+function readForm(){
+  cfg.token = $('fToken').value.trim();
+  cfg.name = $('fName').value.trim() || 'Мама';
+  cfg.fem = $('fFem').value === '1';
+  cfg.lang = $('fLang').value;
+  cfg.repeatMin = Math.max(1, +$('fRep').value || 10);
+  cfg.alarmMin = Math.max(cfg.repeatMin + 1, +$('fAlarm').value || 20);
+  cfg.reportAt = $('fRep2').value || '21:00';
+  cfg.photo = $('fPhoto').checked;
+  cfg.slots = cfg.slots.filter(s => s.t);
+  cfg.slots.forEach(s => { s.med = (s.med || '').trim() || 'Лекарство'; });
+  sortSlots(); applyLang();
+}
+$('testBtn').onclick = () => { readForm(); startReminder({t: hm(new Date()), med: cfg.slots[0] ? cfg.slots[0].med : 'Проверка'}, true); };
+$('saveBtn').onclick = async () => {
+  readForm();
+  const msg = $('saveMsg');
+  if (!cfg.token || !cfg.chatId) { msg.className = 'msg err'; msg.textContent = 'Укажите токен и выберите группу (кнопка «Найти группу»). Без них станция работает, но семья не получит уведомлений.'; }
+  saveCfg();
+  launch(true);
+};
+
+/* ====================== запуск ====================== */
+async function launch(fromSetup){
+  applyLang(); show('home'); renderHome(); keepAwake();
+  try { await document.documentElement.requestFullscreen(); } catch {}
+  try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); actx.resume(); } catch {}
+  if (cfg.token && cfg.chatId) {
+    setNet(true); poll();
+    if (fromSetup) say(`🟢 Станция AYALA запущена.\n${listText()}\n\nНапишите /help, чтобы увидеть команды.`);
+  } else { $('netDot').className = 'dot bad'; $('netTxt').textContent = L().nocfg; }
+}
+$('startBtn').onclick = () => launch(false);
+
+setInterval(tick, 10000);
+setInterval(() => { if ($('home').classList.contains('on')) $('clk').textContent = hm(new Date()); }, 1000);
+if ('speechSynthesis' in window) speechSynthesis.onvoiceschanged = () => {};
+
+applyLang();
+if (cfg.token && cfg.chatId) show('start'); else openSetup();
+</script>
+</body>
+</html>
